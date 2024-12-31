@@ -1,0 +1,10 @@
+services:
+  compliance-ui:
+    image: registry.orbitmoney.com/orbitmoney/compliance-ui:0.0.2-dev
+    container_name: compliance-ui
+    ports:
+      - '3005:3000'
+    environment:
+      - NODE_ENV: production # Directly setting the environment variable
+      - NEXT_PUBLIC_API_BASE_URL:http://dev04.orbitmoney.com:8060/
+    restart: always # Automatically restart the container if it crashes

@@ -1,0 +1,30 @@
+import Cookies from 'js-cookie'
+import {
+  CURRENT_ENVIRONMENT,
+  LIVE_AUTH_DOMAIN,
+  LIVE_DOMAIN,
+  LOCAL_AUTH_DOMAIN,
+  LOCAL_DEV_ENVIRONMENT,
+  LOCAL_DOMAIN,
+  TELLER_REDIRECT_URL
+} from './baseUrls'
+
+export const logout = () => {
+  localStorage.clear()
+  const allCookies = Cookies.get()
+  const base_url = CURRENT_ENVIRONMENT
+
+  // Remove cookies across all domains and paths
+  Object.keys(allCookies).forEach(cookie => {
+    Cookies.remove(cookie, {
+      path: '/',
+      domain: CURRENT_ENVIRONMENT == LOCAL_DEV_ENVIRONMENT ? LOCAL_DOMAIN : LIVE_DOMAIN
+    })
+  })
+
+  if (base_url == LOCAL_DEV_ENVIRONMENT) {
+    window.location.href = LOCAL_AUTH_DOMAIN + `/home?redirectUrl=${TELLER_REDIRECT_URL}`
+  } else {
+    window.location.href = LIVE_AUTH_DOMAIN + `/home?redirectUrl=${TELLER_REDIRECT_URL}`
+  }
+}
