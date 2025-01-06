@@ -1,7 +1,7 @@
 .table {
   inline-size: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: 0.7375rem;
   white-space: nowrap;
 
   [align='right'] > * {
@@ -13,11 +13,11 @@
 
   thead {
     text-transform: uppercase;
-    color: var(--mui-palette-text-primary);
+    color: var(--mui-palette-text-common);
 
     th {
       font-weight: 500;
-      font-size: 0.8125rem;
+      font-size: 0.7325rem;
       letter-spacing: 0.2px;
       line-height: 1.8462;
       text-align: start;
@@ -45,7 +45,7 @@
   }
 
   tbody {
-    color: var(--mui-palette-text-secondary);
+    color: var(--mui-palette-text-common);
 
     th,
     td {

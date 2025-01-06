@@ -1,12 +1,12 @@
 import Cookies from 'js-cookie'
 import {
+  COMPLIANCE_REDIRECT_URL,
   CURRENT_ENVIRONMENT,
   LIVE_AUTH_DOMAIN,
   LIVE_DOMAIN,
   LOCAL_AUTH_DOMAIN,
   LOCAL_DEV_ENVIRONMENT,
-  LOCAL_DOMAIN,
-  TELLER_REDIRECT_URL
+  LOCAL_DOMAIN
 } from './baseUrls'
 
 export const logout = () => {
@@ -23,8 +23,8 @@ export const logout = () => {
   })
 
   if (base_url == LOCAL_DEV_ENVIRONMENT) {
-    window.location.href = LOCAL_AUTH_DOMAIN + `/home?redirectUrl=${TELLER_REDIRECT_URL}`
+    window.location.href = LOCAL_AUTH_DOMAIN + `/home?redirectUrl=${COMPLIANCE_REDIRECT_URL}`
   } else {
-    window.location.href = LIVE_AUTH_DOMAIN + `/home?redirectUrl=${TELLER_REDIRECT_URL}`
+    window.location.href = LIVE_AUTH_DOMAIN + `/home?redirectUrl=${COMPLIANCE_REDIRECT_URL}`
   }
 }
