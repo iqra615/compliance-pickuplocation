@@ -15,7 +15,7 @@ export const LOCAL_AUTH_DOMAIN = 'http://login04.orbitmoney.local:3001'
 export const LOCAL_ACCOUNT_DOMAIN = 'http://account04.orbitmoney.local:3002'
 export const LOCAL_TELLER_DOMAIN = 'http://teller04.orbitmoney.local:3003'
 export const LOCAL_MARKETPLACE_DOMAIN = 'http://market04.orbitmoney.local:3004'
-export const LOCAL_COMPLIANCE_DOMAIN = 'http://compliance04.orbitmoney.local:3004'
+export const LOCAL_COMPLIANCE_DOMAIN = 'http://compliance04.orbitmoney.local:3005'
 
 export const LOCAL_DOMAIN = '.orbitmoney.local'
 
