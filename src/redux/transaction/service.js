@@ -34,3 +34,14 @@ export const getAllTransactionStatus = () => {
       return err?.response
     })
 }
+
+export const transactionCompliaceDecision = payload => {
+  return axiosInstance
+    .post(`transaction/api/transaction/complianceDecision`, payload)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

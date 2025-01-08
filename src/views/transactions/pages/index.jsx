@@ -19,7 +19,8 @@ const AllTransactionStatusPage = ({}) => {
     toDate: null,
     text: '',
     transactionType: '',
-    transactionStatus: ''
+    transactionStatus: '',
+    complianceStatus: ''
   })
   const [isLoading, setIsLoading] = useState(false)
   const [transactionData, setTransactionData] = useState([])
@@ -31,7 +32,7 @@ const AllTransactionStatusPage = ({}) => {
 
   const [isSearchLoading, setIsSearchLoading] = useState(false)
 
-  const fetchData = async (text = '', filterSelection = {}) => {
+  const fetchData = async (text = '', filterSelection = {}, pagination) => {
     setIsLoading(true)
     const { pageNumber, pageSize } = pagination
 
@@ -42,7 +43,8 @@ const AllTransactionStatusPage = ({}) => {
       fromDate: filterSelection?.fromDate ? format(filterSelection.fromDate, 'yyyy-MM-dd') : null,
       toDate: filterSelection?.toDate ? format(filterSelection.toDate, 'yyyy-MM-dd') : null,
       transactionType: filterSelection.transactionType,
-      transactionStatus: filterSelection.transactionStatus
+      transactionStatus: filterSelection.transactionStatus,
+      complianceStatus: filterSelection.complianceStatus
     }
 
     if (payload.fromDate == null) {
@@ -56,6 +58,9 @@ const AllTransactionStatusPage = ({}) => {
     if (!payload.transactionStatus) {
       delete payload.transactionStatus
     }
+    if (!payload.complianceStatus) {
+      delete payload.complianceStatus
+    }
 
     if (payload.toDate == null) {
       delete payload.toDate
@@ -67,19 +72,17 @@ const AllTransactionStatusPage = ({}) => {
     let response = await dispatch(getAllTransactionAction({ requestObj: payload }))
 
     if (response?.payload?.status == 200) {
-      const { records, totalRecords } = response.payload.data
+      const { records, totalRecords } = response?.payload?.data
       setTransactionData(prev => [...records])
-      setPagination(prev => ({
-        ...prev,
-        totalRecords: totalRecords
-      }))
+      setTotalRecords(totalRecords)
     }
     setIsLoading(false)
+    setIsSearchLoading(false)
   }
 
   const handleRefresh = () => {
     setTransactionData([])
-
+    setTotalRecords(0)
     setFilterSelection({
       toDate: null,
       fromDate: null,
@@ -97,30 +100,17 @@ const AllTransactionStatusPage = ({}) => {
   const handleSearch = async text => {
     setIsSearchLoading(true)
     setSearchText(text)
-    setTransactionData([]) // Clear existing data on new search
+    setTransactionData([])
 
     setPagination({
       pageNumber: 1,
       pageSize: 10
     })
-    await fetchData(text, filterSelection)
-
-    setIsSearchLoading(false)
   }
 
-  //   useEffect(() => {
-  //     setTransactionData([])
-  //     fetchData()
-  //   }, [])
-  // useEffect(() => {
-  //   setTransactionData([])
-  //   fetchData(searchText, filterSelection)
-  // }, [filterSelection.fromDate, filterSelection.toDate])
-
   useEffect(() => {
-    setTransactionData([])
-    fetchData('', filterSelection)
-  }, [])
+    fetchData(searchText, filterSelection, pagination)
+  }, [searchText, pagination])
 
   const onPagination = paging => {
     setPagination(paging)
@@ -128,17 +118,6 @@ const AllTransactionStatusPage = ({}) => {
 
   return (
     <Card className='bs-full '>
-      <CardHeader
-        title={
-          <Typography variant='h6' sx={{ color: 'black' }}>
-            Transactions
-          </Typography>
-        }
-        sx={{
-          backgroundColor: '#F3F4F6', // Same background color as in your DashboardStatistics
-          padding: '16px'
-        }}
-      />
       <Divider />
       <CardContent sx={{ padding: '0px' }}>
         <Grid container>
@@ -149,11 +128,6 @@ const AllTransactionStatusPage = ({}) => {
             filterSelection={filterSelection}
             setFilterSelection={setFilterSelection}
           />
-          {/* <SearchFilter
-            onRefreshClicked={handleRefresh}
-            isSearchLoading={isSearchLoading}
-            onSeachClick={handleSearch}
-          /> */}
 
           <Grid item xs={12} sm={12}>
             <AllTransacationTable

@@ -64,10 +64,10 @@ const VerticalMenu = ({ scrollMenu }) => {
         <MenuItem href='/transactions' icon={<DashboardIcon />}>
           Transaction
         </MenuItem>
-        <MenuItem href='/customer' icon={<DashboardIcon />}>
+        <MenuItem href='/customers' icon={<DashboardIcon />}>
           Customer
         </MenuItem>
-        <MenuItem href='/benefiary' icon={<DashboardIcon />}>
+        <MenuItem href='/beneficiary' icon={<DashboardIcon />}>
           Beneficiary
         </MenuItem>
 

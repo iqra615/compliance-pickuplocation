@@ -135,14 +135,6 @@ const SharedTable = ({
                           cursor: 'pointer'
                         }}
                         className={classnames({ selected: row.getIsSelected() })}
-                        onMouseEnter={e => {
-                          e.currentTarget.style.backgroundColor = 'black'
-                          e.currentTarget.style.color = 'white'
-                        }}
-                        onMouseLeave={e => {
-                          e.currentTarget.style.backgroundColor = row.getIsSelected() ? 'gray' : 'transparent'
-                          e.currentTarget.style.color = row.getIsSelected() ? 'white' : 'black'
-                        }}
                         onClick={() => onRowClick(row.original)}
                       >
                         {row.getVisibleCells().map(cell => (

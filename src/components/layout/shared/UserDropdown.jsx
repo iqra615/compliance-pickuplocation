@@ -22,6 +22,9 @@ import Button from '@mui/material/Button'
 
 // Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
+import { useDispatch, useSelector } from 'react-redux'
+import { logoutAction } from '@/redux/user/slice'
+import { logout } from '@/utils/helpers'
 
 // Styled component for badge content
 const BadgeContentSpan = styled('span')({
@@ -36,7 +39,10 @@ const BadgeContentSpan = styled('span')({
 const UserDropdown = () => {
   // States
   const [open, setOpen] = useState(false)
+  const dispatch = useDispatch()
+  const { userInfo } = useSelector(state => state.authUser)
 
+  console.log(userInfo, '===user===')
   // Refs
   const anchorRef = useRef(null)
 
@@ -61,8 +67,7 @@ const UserDropdown = () => {
   }
 
   const handleUserLogout = async () => {
-    // Redirect to login page
-    router.push('/login')
+    logout()
   }
 
   return (
@@ -76,7 +81,6 @@ const UserDropdown = () => {
       >
         <Avatar
           ref={anchorRef}
-          alt='John Doe'
           src='/images/avatars/1.png'
           onClick={handleDropdownOpen}
           className='cursor-pointer bs-[38px] is-[38px]'
@@ -104,30 +108,17 @@ const UserDropdown = () => {
               <ClickAwayListener onClickAway={e => handleDropdownClose(e)}>
                 <MenuList>
                   <div className='flex items-center plb-2 pli-4 gap-2' tabIndex={-1}>
-                    <Avatar alt='' src='/images/avatars/1.png' />
+                    <Avatar alt='John Doe' src='/images/avatars/1.png' />
                     <div className='flex items-start flex-col'>
-                      <Typography variant='body2' className='font-medium' color='text.primary'></Typography>
-                      {/* <Typography variant='caption'>admin@materialize.com</Typography> */}
+                      <Typography variant='body2' className='font-medium' color='text.primary'>
+                        {userInfo.title}
+                      </Typography>
+                      <Typography variant='caption'>{userInfo.email}</Typography>
                     </div>
                   </div>
                   <Divider className='mlb-1' />
-                  {/* <MenuItem className='gap-3 pli-4' onClick={e => handleDropdownClose(e)}>
-                    <i className='ri-user-3-line' />
-                    <Typography color='text.primary'>My Profile</Typography>
-                  </MenuItem>
-                  <MenuItem className='gap-3 pli-4' onClick={e => handleDropdownClose(e)}>
-                    <i className='ri-settings-4-line' />
-                    <Typography color='text.primary'>Settings</Typography>
-                  </MenuItem>
-                  <MenuItem className='gap-3 pli-4' onClick={e => handleDropdownClose(e)}>
-                    <i className='ri-money-dollar-circle-line' />
-                    <Typography color='text.primary'>Pricing</Typography>
-                  </MenuItem>
-                  <MenuItem className='gap-3 pli-4' onClick={e => handleDropdownClose(e)}>
-                    <i className='ri-question-line' />
-                    <Typography color='text.primary'>FAQ</Typography>
-                  </MenuItem> */}
-                  {/* <div className='flex items-center plb-1.5 pli-4'>
+
+                  <div className='flex items-center plb-1.5 pli-4'>
                     <Button
                       fullWidth
                       variant='contained'
@@ -138,7 +129,7 @@ const UserDropdown = () => {
                     >
                       Logout
                     </Button>
-                  </div> */}
+                  </div>
                 </MenuList>
               </ClickAwayListener>
             </Paper>

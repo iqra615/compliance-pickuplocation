@@ -1,0 +1,125 @@
+import React, { useEffect, useMemo, useState } from 'react'
+import { Typography, Chip, Button, CircularProgress } from '@mui/material'
+
+import ComplianceStatusDropDown from '@/components/shared/compliance-status-selection'
+import { getAllComplianceStatusAction } from '@/redux/lookup/action'
+import { useDispatch } from 'react-redux'
+
+const TableColumn = ({}) => {
+  const dispatch = useDispatch()
+  useEffect(() => {
+    dispatch(getAllComplianceStatusAction()).then(res => {
+      if (res?.payload?.status === 200) {
+        const data = res?.payload?.data
+      }
+    })
+  }, [])
+
+  const columns = useMemo(
+    () => [
+      {
+        header: 'Account#',
+        accessorKey: 'accountNumber',
+        cell: ({ getValue }) => {
+          const value = getValue()
+          return <Typography>{value || ''}</Typography>
+        }
+      },
+      {
+        header: 'Type',
+        accessorKey: 'express',
+        cell: ({ getValue }) => {
+          const value = getValue()
+          return (
+            <Chip
+              variant='tonal'
+              label={`${value ? 'Express' : 'Full'}`}
+              size='small'
+              color={value ? 'success' : 'error'}
+            />
+          )
+        }
+      },
+      {
+        header: 'First Name',
+        accessorKey: 'firstName',
+        cell: ({ getValue }) => {
+          const value = getValue()
+          return <Typography>{value || ''}</Typography>
+        }
+      },
+      {
+        header: 'Middle Name',
+        accessorKey: 'middleName',
+        cell: ({ getValue }) => {
+          const value = getValue()
+          return <Typography>{value || ''}</Typography>
+        }
+      },
+      {
+        header: 'Last Name',
+        accessorKey: 'lastName',
+        cell: ({ getValue }) => {
+          const value = getValue()
+          return <Typography>{value || ''}</Typography>
+        }
+      },
+      {
+        header: 'Date of Birth',
+        accessorKey: 'dateOfBirth',
+        cell: ({ getValue }) => {
+          const value = getValue()
+          return <Typography>{value || ''}</Typography>
+        }
+      },
+      {
+        header: 'Phone Number',
+        accessorKey: 'contactNumber',
+        cell: ({ getValue }) => {
+          const value = getValue()
+          return <Typography>{value || ''}</Typography>
+        }
+      },
+      {
+        header: 'Nationality',
+        accessorKey: 'nationality',
+        cell: ({ getValue }) => {
+          const value = getValue()
+          return <Typography>{value || ''}</Typography>
+        }
+      },
+      {
+        header: 'Occupation',
+        accessorKey: 'occupation',
+        cell: ({ getValue }) => {
+          const value = getValue()
+          return <Typography>{value || ''}</Typography>
+        }
+      },
+
+      {
+        header: 'Country',
+        accessorKey: 'country',
+        cell: ({ getValue }) => {
+          const value = getValue()
+          return <Typography>{value || ''}</Typography>
+        }
+      },
+
+      {
+        header: 'Status',
+        accessorKey: 'status',
+        cell: ({ row, getValue }) => {
+          const value = getValue()
+
+          return <ComplianceStatusDropDown defaultvalue={value} />
+        }
+      }
+    ],
+    []
+  )
+
+  return columns
+}
+
+export default TableColumn

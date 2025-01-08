@@ -16,6 +16,7 @@ import { useState } from 'react'
 import toast from 'react-hot-toast'
 import SingleTransactionTypeDropdown from '@/components/shared/single-transaction-types-label-dropdown'
 import SingleTransactionStatusDropDown from '@/components/shared/single-transaction-status-label-dropdown'
+import SingleTransactionComplianceStatusDropDown from '@/components/shared/single-transaction-compliance-status-label-dropdown'
 
 const TransactionFilters = ({
   filterSelection,
@@ -26,7 +27,7 @@ const TransactionFilters = ({
 }) => {
   const [searchText, setSearchText] = useState('')
   const [trasactionTypeState, setTransacionTypeState] = useState('')
-
+  const [transactionComplianceStatus, setTransactionComplianceStatus] = useState('')
   const [transactionStatus, setTransactionStatus] = useState('')
 
   const handleSearchClick = () => {
@@ -66,8 +67,8 @@ const TransactionFilters = ({
     }))
   }
   return (
-    <Grid container spacing={5} sx={{ p: 2 }}>
-      <Grid item xs={12} sm={2}>
+    <Grid container spacing={1} sx={{ p: 2 }}>
+      <Grid item xs={12} sm={2} md={4}>
         <SingleTransactionTypeDropdown
           isMandatory={false}
           label='Transaction Type'
@@ -93,7 +94,7 @@ const TransactionFilters = ({
           }}
         />
       </Grid>
-      <Grid item xs={12} sm={2}>
+      <Grid item xs={12} sm={2} md={4}>
         <SingleTransactionStatusDropDown
           label='Transaction Status'
           isMandatory={false}
@@ -119,10 +120,33 @@ const TransactionFilters = ({
           }}
         />
       </Grid>
-      {/* <Grid item xs={12} sm={2}>
-        <CurrencySelect lable={'Currency'} />
-      </Grid> */}
-      <Grid item xs={12} sm={3} md={2}>
+      <Grid item xs={12} sm={2} md={4}>
+        <SingleTransactionComplianceStatusDropDown
+          label='Transaction Compliance Status'
+          isMandatory={false}
+          selectedState={transactionComplianceStatus}
+          onChange={newItem => {
+            if (newItem) {
+              setTransactionComplianceStatus(newItem.text)
+              setFilterSelection(prev => {
+                return {
+                  ...prev,
+                  complianceStatus: newItem?.id
+                }
+              })
+            } else {
+              setTransactionComplianceStatus('')
+              setFilterSelection(prev => {
+                return {
+                  ...prev,
+                  complianceStatus: ''
+                }
+              })
+            }
+          }}
+        />
+      </Grid>
+      <Grid item xs={12} sm={3} md={3}>
         <Typography variant='body2' sx={{ mb: 1, color: 'black' }}>
           From Date
         </Typography>
@@ -137,7 +161,7 @@ const TransactionFilters = ({
           yearDropdownItemNumber={100}
         />
       </Grid>
-      <Grid item xs={12} sm={3} md={2}>
+      <Grid item xs={12} sm={3} md={3}>
         <Typography variant='body2' sx={{ mb: 1, color: 'black' }}>
           To Date
         </Typography>
@@ -153,7 +177,7 @@ const TransactionFilters = ({
           minDate={filterSelection.fromDate} // Disable dates before `fromDate`
         />
       </Grid>
-      <Grid item xs={12} sm={3} md={2}>
+      <Grid item xs={12} sm={3} md={3}>
         <Typography variant='body2' sx={{ mb: 1, color: 'black' }}>
           Text
         </Typography>
@@ -168,7 +192,7 @@ const TransactionFilters = ({
           onChange={handleInputChange}
         />
       </Grid>
-      <Grid item xs={12} sm={4} md={1}>
+      <Grid item xs={12} sm={4} md={3}>
         <Box className='mt-6' display='flex'>
           <Button disabled={isSearchLoading} variant='contained' onClick={handleSearchClick} size='small'>
             {isSearchLoading ? <CircularProgress size={24} color='inherit' /> : 'Search'}

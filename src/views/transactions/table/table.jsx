@@ -1,6 +1,7 @@
 'use client'
 import SharedTable from '@/components/shared/table-pagination'
 import TableColumn from './table-columns'
+import { useEffect } from 'react'
 
 const AllTransacationTable = ({ data, totalRecords, pagination, onPagination }) => {
   const columns = TableColumn({})
@@ -23,6 +24,8 @@ const AllTransacationTable = ({ data, totalRecords, pagination, onPagination }) 
   }
 
   const onRowClick = () => {}
+
+  useEffect(() => {}, [])
 
   return (
     <>

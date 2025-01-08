@@ -1,7 +1,21 @@
-import React, { useMemo } from 'react'
-import { Typography, Button } from '@mui/material'
+import React, { useEffect, useMemo, useState } from 'react'
+import { Typography } from '@mui/material'
+import ComplianceStatusDropDown from '@/components/shared/compliance-status-selection'
+import { getAllComplianceStatusAction } from '@/redux/lookup/action'
+import { useDispatch } from 'react-redux'
 
 const TableColumn = ({}) => {
+  const [complianceStatusState, setComplianceStatusState] = useState([])
+  const dispatch = useDispatch()
+  useEffect(() => {
+    dispatch(getAllComplianceStatusAction()).then(res => {
+      if (res?.payload?.status === 200) {
+        const data = res?.payload?.data
+        setComplianceStatusState(data)
+      }
+    })
+  }, [])
+
   const columns = useMemo(
     () => [
       {
@@ -50,6 +64,15 @@ const TableColumn = ({}) => {
         cell: ({ getValue }) => {
           const value = getValue()
           return <Typography>{value || ''}</Typography>
+        }
+      },
+      {
+        header: 'Compliance Status',
+        accessorKey: 'complianceStatus',
+        cell: ({ row, getValue }) => {
+          const value = getValue()
+
+          return <ComplianceStatusDropDown defaultvalue={value} />
         }
       }
     ],

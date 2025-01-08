@@ -2,11 +2,13 @@ import { configureStore } from '@reduxjs/toolkit'
 import { persistStore, persistReducer, FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from 'redux-persist'
 import storage from 'redux-persist/lib/storage' // This defaults to localStorage for web
 import AuthUserSlice from './user/slice'
+import LookupSlice from './lookup/slice'
 import { combineReducers } from 'redux'
 
 // Create a rootReducer if you have multiple slices, for now, it's just AuthUserSlice
 const rootReducer = combineReducers({
-  authUser: AuthUserSlice // AuthUserSlice is your slice responsible for user authentication
+  authUser: AuthUserSlice,
+  LookupSlice: LookupSlice
 })
 
 // Persist configuration for redux-persist
