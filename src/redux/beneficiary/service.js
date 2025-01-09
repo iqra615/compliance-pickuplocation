@@ -13,3 +13,14 @@ export const getAllBeneficiaries = data => {
       return err?.response
     })
 }
+
+export const beneficiaryCompliaceDecision = payload => {
+  return axiosInstance
+    .patch(`customer/api/beneficiary/complianceDecision`, payload)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

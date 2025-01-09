@@ -3,6 +3,7 @@ import { Typography } from '@mui/material'
 import ComplianceStatusDropDown from '@/components/shared/compliance-status-selection'
 import { getAllComplianceStatusAction } from '@/redux/lookup/action'
 import { useDispatch } from 'react-redux'
+import { Modules } from '@/utils/enums/enums'
 
 const TableColumn = ({}) => {
   const [complianceStatusState, setComplianceStatusState] = useState([])
@@ -72,7 +73,8 @@ const TableColumn = ({}) => {
         cell: ({ row, getValue }) => {
           const value = getValue()
 
-          return <ComplianceStatusDropDown defaultvalue={value} />
+          const rowId = row.original.id
+          return <ComplianceStatusDropDown module={Modules.TRANSACTION} key={rowId} id={rowId} defaultvalue={value} />
         }
       }
     ],

@@ -13,3 +13,14 @@ export const getAllCustomer = data => {
       return err?.response
     })
 }
+
+export const customerCompliaceDecision = payload => {
+  return axiosInstance
+    .patch(`customer/api/complianceDecision`, payload)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

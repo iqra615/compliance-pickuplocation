@@ -4,14 +4,76 @@ import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import ArrowDownIcon from '@assets/icons/svgs/arrow-down-small.svg'
 import { useSelector } from 'react-redux'
+import ComplianceDecisionModal from '@/views/shared/compliance-decision/modal'
+import { Modules } from '@/utils/enums/enums'
+import { transactionCompliaceDecisionAction } from '@/redux/transaction/action'
+import { customerCompliaceDecisionAction } from '@/redux/customer/action'
+import { beneficiaryCompliaceDecisionAction } from '@/redux/beneficiary/action'
 
-const ComplianceStatusDropDown = ({ defaultvalue = '' }) => {
+const ComplianceStatusDropDown = ({ id, module, defaultvalue = '' }) => {
   const { complianceStatus } = useSelector(state => state.LookupSlice)
+  const [selectedValue, setSelectedValue] = useState(defaultvalue)
+  const [openCompliaceModal, setOpenCompliaceModal] = useState(false)
+  const [isFinalSubmiting, setIsFinalSubmiting] = useState(false)
+  const [newStatus, setnewStatus] = useState('')
+  const dispatch = useDispatch()
 
+  const handleChange = e => {
+    const newValue = e.target.value
+    setnewStatus(newValue)
+    setOpenCompliaceModal(true)
+  }
+
+  const onFinalSubmit = (newStatus, notes) => {
+    setIsFinalSubmiting(true)
+
+    if (module == Modules.TRANSACTION) {
+      const paylaod = {
+        transactionId: id,
+        decision: newStatus,
+        notes: notes
+      }
+      dispatch(transactionCompliaceDecisionAction(paylaod)).then(resp => {
+        if (resp?.payload?.status === 201) {
+          setSelectedValue(newStatus)
+          setnewStatus('')
+        }
+        setIsFinalSubmiting(false)
+      })
+    } else if (module == Modules.CUSTOMER) {
+      const paylaod = {
+        id: id,
+        decision: newStatus,
+        notes: notes
+      }
+      dispatch(customerCompliaceDecisionAction(paylaod)).then(resp => {
+        if (resp?.payload?.status === 201) {
+          setSelectedValue(newStatus)
+          setnewStatus('')
+        }
+        setIsFinalSubmiting(false)
+      })
+    } else if (module == Modules.BENEFICIARY) {
+      const paylaod = {
+        id: id,
+        decision: newStatus,
+        notes: notes
+      }
+      dispatch(beneficiaryCompliaceDecisionAction(paylaod)).then(resp => {
+        if (resp?.payload?.status === 201) {
+          setSelectedValue(newStatus)
+          setnewStatus('')
+        }
+        setIsFinalSubmiting(false)
+      })
+    }
+  }
   return (
     <>
       <Select
+        value={selectedValue}
         defaultValue={defaultvalue}
+        onChange={handleChange}
         size='small'
         sx={{
           height: 25, // Decrease the height of the Select box
@@ -28,6 +90,17 @@ const ComplianceStatusDropDown = ({ defaultvalue = '' }) => {
           )
         })}
       </Select>
+
+      {openCompliaceModal && (
+        <ComplianceDecisionModal
+          isFinalSubmiting={isFinalSubmiting}
+          complianceStatus={complianceStatus}
+          onFinish={onFinalSubmit}
+          open={openCompliaceModal}
+          setOpen={setOpenCompliaceModal}
+          data={{ prevStatus: defaultvalue, newStatus: newStatus }}
+        />
+      )}
     </>
   )
 }
