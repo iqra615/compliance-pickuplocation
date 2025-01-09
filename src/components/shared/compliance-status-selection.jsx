@@ -37,32 +37,35 @@ const ComplianceStatusDropDown = ({ id, module, defaultvalue = '' }) => {
         if (resp?.payload?.status === 201) {
           setSelectedValue(newStatus)
           setnewStatus('')
+          setOpenCompliaceModal(false)
         }
         setIsFinalSubmiting(false)
       })
     } else if (module == Modules.CUSTOMER) {
       const paylaod = {
         id: id,
-        decision: newStatus,
+        status: newStatus,
         notes: notes
       }
       dispatch(customerCompliaceDecisionAction(paylaod)).then(resp => {
-        if (resp?.payload?.status === 201) {
+        if (resp?.payload?.status === 200) {
           setSelectedValue(newStatus)
           setnewStatus('')
+          setOpenCompliaceModal(false)
         }
         setIsFinalSubmiting(false)
       })
     } else if (module == Modules.BENEFICIARY) {
       const paylaod = {
         id: id,
-        decision: newStatus,
+        status: newStatus,
         notes: notes
       }
       dispatch(beneficiaryCompliaceDecisionAction(paylaod)).then(resp => {
-        if (resp?.payload?.status === 201) {
+        if (resp?.payload?.status === 200) {
           setSelectedValue(newStatus)
           setnewStatus('')
+          setOpenCompliaceModal(false)
         }
         setIsFinalSubmiting(false)
       })
