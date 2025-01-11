@@ -1,10 +1,15 @@
 'use client'
 import SharedTable from '@/components/shared/table-pagination'
 import TableColumn from './table-columns'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import CustomerAllInformationModal from '@/views/customer/detail/drawer'
 
 const AllBeneficiariesTable = ({ data, totalRecords, pagination, onPagination }) => {
-  const columns = TableColumn({})
+  const [customerModal, setCustomerModal] = useState({
+    customerId: null,
+    isOpen: false
+  })
+
   const handleChangePage = newPage => {
     const newPag = {
       ...pagination,
@@ -27,6 +32,17 @@ const AllBeneficiariesTable = ({ data, totalRecords, pagination, onPagination })
 
   useEffect(() => {}, [])
 
+  const onCustomerClick = rowData => {
+    if (rowData.customerId) {
+      setCustomerModal({
+        isOpen: true,
+        customerId: rowData.customerId
+      })
+    }
+  }
+
+  const columns = TableColumn({ onCustomerClick })
+
   return (
     <>
       <SharedTable
@@ -38,6 +54,19 @@ const AllBeneficiariesTable = ({ data, totalRecords, pagination, onPagination })
         handleChangeRowsPerPage={handleChangeRowsPerPage}
         onRowClick={onRowClick}
       />
+
+      {customerModal?.customerId && customerModal?.isOpen && (
+        <CustomerAllInformationModal
+          open={customerModal.isOpen}
+          handleReset={() => {
+            setCustomerModal({
+              customerId: null,
+              isOpen: false
+            })
+          }}
+          customerId={customerModal.customerId}
+        />
+      )}
     </>
   )
 }

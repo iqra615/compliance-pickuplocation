@@ -1,0 +1,15 @@
+import axiosInstance from '@/utils/axiosInstance'
+
+export const getAllTellerSuspiciousReports = data => {
+  const { requestObj } = data
+  const queryParams = new URLSearchParams(requestObj).toString()
+
+  return axiosInstance
+    .get(`teller/api/suspiciousReport/findAll?${queryParams}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

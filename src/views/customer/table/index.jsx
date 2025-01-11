@@ -1,8 +1,14 @@
 'use client'
 import SharedTable from '@/components/shared/table-pagination'
 import TableColumn from './table-column'
+import CustomerAllInformationModal from '../detail/drawer'
+import { useState } from 'react'
 
 const CustomerTable = ({ data, totalRecords, pagination, onPagination }) => {
+  const [customerModal, setCustomerModal] = useState({
+    customerId: null,
+    isOpen: false
+  })
   const handleSelect = rowData => {}
 
   const handleChangePage = newPage => {
@@ -23,7 +29,15 @@ const CustomerTable = ({ data, totalRecords, pagination, onPagination }) => {
     onPagination(newPag)
   }
 
-  const columns = TableColumn({})
+  const onCustomerClick = rowData => {
+    if (rowData.id) {
+      setCustomerModal({
+        isOpen: true,
+        customerId: rowData.id
+      })
+    }
+  }
+  const columns = TableColumn({ onCustomerClick })
 
   return (
     <>
@@ -36,6 +50,19 @@ const CustomerTable = ({ data, totalRecords, pagination, onPagination }) => {
         handleChangeRowsPerPage={handleChangeRowsPerPage}
         onRowClick={handleSelect}
       />
+
+      {customerModal?.customerId && customerModal?.isOpen && (
+        <CustomerAllInformationModal
+          open={customerModal.isOpen}
+          handleReset={() => {
+            setCustomerModal({
+              customerId: null,
+              isOpen: false
+            })
+          }}
+          customerId={customerModal.customerId}
+        />
+      )}
     </>
   )
 }

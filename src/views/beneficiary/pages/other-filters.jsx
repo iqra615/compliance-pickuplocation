@@ -61,7 +61,7 @@ const BeneficiariesFilters = ({
               setFilterSelection(prev => {
                 return {
                   ...prev,
-                  country: newItem?.label
+                  country: newItem?.id
                 }
               })
             } else {

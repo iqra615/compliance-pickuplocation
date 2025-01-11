@@ -5,7 +5,7 @@ import { getAllComplianceStatusAction } from '@/redux/lookup/action'
 import { useDispatch } from 'react-redux'
 import { Modules } from '@/utils/enums/enums'
 
-const TableColumn = ({}) => {
+const TableColumn = ({ onCustomerClick }) => {
   const [complianceStatusState, setComplianceStatusState] = useState([])
   const dispatch = useDispatch()
   useEffect(() => {
@@ -25,6 +25,22 @@ const TableColumn = ({}) => {
         cell: ({ getValue }) => {
           const value = getValue()
           return <Typography>{value || ''}</Typography>
+        }
+      },
+      {
+        header: 'Customer',
+        accessorKey: 'customer',
+        cell: ({ row }) => {
+          const value = row.original.customer
+          return (
+            <Typography
+              component='a'
+              onClick={() => onCustomerClick(row.original)}
+              style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+            >
+              {value || ''}
+            </Typography>
+          )
         }
       },
       {

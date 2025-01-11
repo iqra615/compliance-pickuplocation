@@ -24,3 +24,14 @@ export const customerCompliaceDecision = payload => {
       return err?.response
     })
 }
+
+export const getfullCustomerById = id => {
+  return axiosInstance
+    .get(`customer/api/${id}/full`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

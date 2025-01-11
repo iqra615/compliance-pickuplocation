@@ -24,3 +24,14 @@ export const beneficiaryCompliaceDecision = payload => {
       return err?.response
     })
 }
+
+export const getFullBeneficiaryDetailById = id => {
+  return axiosInstance
+    .get(`customer/api/beneficiary/${id}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

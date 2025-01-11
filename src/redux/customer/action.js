@@ -1,5 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
-import { customerCompliaceDecision, getAllCustomer } from './service'
+import { customerCompliaceDecision, getAllCustomer, getfullCustomerById } from './service'
 import toast from 'react-hot-toast'
 import { STATUSCODE } from '@/utils/status-codes'
 
@@ -28,6 +28,24 @@ export const customerCompliaceDecisionAction = createAsyncThunk(
     if (res.status == 200) {
       toast.success('Compliance Status Updated!')
       return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const getFullCustomerByIdAction = createAsyncThunk(
+  'Customer/fullCustomerById',
+  async (id, { dispatch, getState, rejectWithValue }) => {
+    const res = await getfullCustomerById(id)
+    if (res.status === 200) {
+      return { ...res.data, status: res.status }
     } else {
       if (res && res.data && res.data?.message) {
         toast.error(res.data.message)
