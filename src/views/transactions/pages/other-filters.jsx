@@ -68,7 +68,7 @@ const TransactionFilters = ({
   }
   return (
     <Grid container spacing={1} sx={{ p: 2 }}>
-      <Grid item xs={12} sm={2} md={1.7}>
+      <Grid item xs={12} sm={2} md={2}>
         <SingleTransactionTypeDropdown
           isMandatory={false}
           label='Transaction Type'
@@ -94,7 +94,7 @@ const TransactionFilters = ({
           }}
         />
       </Grid>
-      <Grid item xs={12} sm={2} md={1.7}>
+      {/* <Grid item xs={12} sm={2} md={1.7}>
         <SingleTransactionStatusDropDown
           label='Transaction Status'
           isMandatory={false}
@@ -119,8 +119,8 @@ const TransactionFilters = ({
             }
           }}
         />
-      </Grid>
-      <Grid item xs={12} sm={2} md={1.7}>
+      </Grid> */}
+      <Grid item xs={12} sm={2} md={2}>
         <SingleTransactionComplianceStatusDropDown
           label='Compliance Status'
           isMandatory={false}
@@ -146,7 +146,7 @@ const TransactionFilters = ({
           }}
         />
       </Grid>
-      <Grid item xs={12} sm={3} md={1.7}>
+      <Grid item xs={12} sm={3} md={2}>
         <Typography variant='body2' sx={{ mb: 1, color: 'black' }}>
           From Date
         </Typography>
@@ -161,7 +161,7 @@ const TransactionFilters = ({
           yearDropdownItemNumber={100}
         />
       </Grid>
-      <Grid item xs={12} sm={3} md={1.7}>
+      <Grid item xs={12} sm={3} md={2}>
         <Typography variant='body2' sx={{ mb: 1, color: 'black' }}>
           To Date
         </Typography>
@@ -177,7 +177,7 @@ const TransactionFilters = ({
           minDate={filterSelection.fromDate} // Disable dates before `fromDate`
         />
       </Grid>
-      <Grid item xs={12} sm={3} md={1.7}>
+      <Grid item xs={12} sm={3} md={2}>
         <Typography variant='body2' sx={{ mb: 1, color: 'black' }}>
           Text
         </Typography>
@@ -192,7 +192,7 @@ const TransactionFilters = ({
           onChange={handleInputChange}
         />
       </Grid>
-      <Grid item xs={12} sm={4} md={1.7}>
+      <Grid item xs={12} sm={4} md={2}>
         <Box className='mt-6' display='flex'>
           <Button disabled={isSearchLoading} variant='contained' onClick={handleSearchClick} size='small'>
             {isSearchLoading ? <CircularProgress size={24} color='inherit' /> : 'Search'}

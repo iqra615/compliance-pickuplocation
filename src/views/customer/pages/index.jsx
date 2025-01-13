@@ -8,18 +8,19 @@ import { useDispatch } from 'react-redux'
 import { getAllCustomerAction } from '@/redux/customer/action'
 import CustomerTable from '../table'
 
-const AllCustomer = () => {
+const AllCustomer = ({ isDashboardView = false }) => {
   const [customerData, setCustomerData] = useState([])
   const [isLoading, setIsLoading] = useState(false)
   const [isAllLoading, setisAllLoading] = useState(false)
   const [searchText, setSearchText] = useState('')
   const [filterSelection, setFilterSelection] = useState({
-    text: ''
+    text: '',
+    complianceStatus: isDashboardView ? 'Pending' : ''
   })
   const [totalRecords, setTotalRecords] = useState(0)
   const [pagination, setPagination] = useState({
     pageNumber: 1,
-    pageSize: 10
+    pageSize: isDashboardView ? 5 : 10
   })
 
   const [isSearchLoading, setIsSearchLoading] = useState(false)
@@ -30,7 +31,8 @@ const AllCustomer = () => {
     setCustomerData([])
     setTotalRecords(0)
     setFilterSelection({
-      text: ''
+      text: '',
+      complianceStatus: ''
     })
     setSearchText('')
     setPagination({
@@ -46,7 +48,12 @@ const AllCustomer = () => {
     const payload = {
       page: pageNumber,
       pageSize,
-      text
+      text,
+      complianceStatus: filterSelection.complianceStatus
+    }
+
+    if (!payload.complianceStatus) {
+      delete payload.complianceStatus
     }
 
     let response = await dispatch(getAllCustomerAction({ requestObj: payload }))
@@ -80,14 +87,31 @@ const AllCustomer = () => {
 
   return (
     <Card className='bs-full '>
+      {isDashboardView && (
+        <CardHeader
+          title={
+            <Typography variant='h6' sx={{ color: 'black' }}>
+              Pending Customers
+            </Typography>
+          }
+          sx={{
+            backgroundColor: '#F3F4F6',
+            padding: '16px'
+          }}
+        />
+      )}
       <Divider />
       <CardContent sx={{ padding: '0px' }}>
         <Grid container>
-          <CustomerFilter
-            onRefreshCilcked={handleRefershBtn}
-            isSearchLoading={isSearchLoading}
-            onSeachClick={handleSearch}
-          />
+          {!isDashboardView && (
+            <CustomerFilter
+              onRefreshCilcked={handleRefershBtn}
+              isSearchLoading={isSearchLoading}
+              onSeachClick={handleSearch}
+              filterSelection={filterSelection}
+              setFilterSelection={setFilterSelection}
+            />
+          )}
           {isAllLoading ? (
             <Grid item xs={12} sm={12} display='flex' justifyContent='center' alignItems='center'>
               <CircularProgress size={24} sx={{ mt: 3 }} />

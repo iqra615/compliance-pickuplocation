@@ -123,6 +123,7 @@ const TableColumn = ({ onCustomerClick }) => {
           const value = getValue()
 
           const rowId = row.original.id
+
           return <ComplianceStatusDropDown module={Modules.CUSTOMER} key={rowId} id={rowId} defaultvalue={value} />
         }
       }

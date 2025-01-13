@@ -76,6 +76,7 @@ const ComplianceStatusDropDown = ({ id, module, defaultvalue = '' }) => {
       <Select
         value={selectedValue}
         defaultValue={defaultvalue}
+        disabled={defaultvalue == 'Approved' || selectedValue == 'Approved'}
         onChange={handleChange}
         size='small'
         sx={{

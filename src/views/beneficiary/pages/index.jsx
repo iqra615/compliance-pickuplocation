@@ -7,20 +7,21 @@ import { getAllBeneficiariesAction } from '@/redux/beneficiary/action'
 import BeneficiariesFilters from './other-filters'
 import AllBeneficiariesTable from '../table/table'
 
-const AllBeneficiariesPage = ({}) => {
+const AllBeneficiariesPage = ({ isDashboardView = false }) => {
   const dispatch = useDispatch()
   const [searchText, setSearchText] = useState('')
   const [filterSelection, setFilterSelection] = useState({
     text: '',
     country: '',
-    payoutType: ''
+    payoutType: '',
+    complianceStatus: isDashboardView ? 'Pending' : ''
   })
   const [isLoading, setIsLoading] = useState(false)
   const [beneficiariesData, setBeneficiariesData] = useState([])
   const [totalRecords, setTotalRecords] = useState(0)
   const [pagination, setPagination] = useState({
     pageNumber: 1,
-    pageSize: 10
+    pageSize: isDashboardView ? 5 : 10
   })
 
   const [isSearchLoading, setIsSearchLoading] = useState(false)
@@ -34,13 +35,16 @@ const AllBeneficiariesPage = ({}) => {
       pageSize,
       text,
       payoutType: filterSelection.payoutType,
-      country: filterSelection.country
+      country: filterSelection.country,
+      complianceStatus: filterSelection.complianceStatus
     }
 
     if (!payload.country) {
       delete payload.country
     }
-
+    if (!payload.complianceStatus) {
+      delete payload.complianceStatus
+    }
     if (!payload.payoutType) {
       delete payload.payoutType
     }
@@ -66,7 +70,8 @@ const AllBeneficiariesPage = ({}) => {
     setFilterSelection({
       text: '',
       country: '',
-      payoutType: ''
+      payoutType: '',
+      complianceStatus: ''
     })
     setSearchText('')
     setPagination({
@@ -96,16 +101,31 @@ const AllBeneficiariesPage = ({}) => {
 
   return (
     <Card className='bs-full '>
+      {isDashboardView && (
+        <CardHeader
+          title={
+            <Typography variant='h6' sx={{ color: 'black' }}>
+              Pending Beneficiaries
+            </Typography>
+          }
+          sx={{
+            backgroundColor: '#F3F4F6',
+            padding: '16px'
+          }}
+        />
+      )}
       <Divider />
       <CardContent sx={{ padding: '0px' }}>
         <Grid container>
-          <BeneficiariesFilters
-            onRefreshClicked={handleRefresh}
-            isSearchLoading={isSearchLoading}
-            onSeachClick={handleSearch}
-            filterSelection={filterSelection}
-            setFilterSelection={setFilterSelection}
-          />
+          {!isDashboardView && (
+            <BeneficiariesFilters
+              onRefreshClicked={handleRefresh}
+              isSearchLoading={isSearchLoading}
+              onSeachClick={handleSearch}
+              filterSelection={filterSelection}
+              setFilterSelection={setFilterSelection}
+            />
+          )}
 
           <Grid item xs={12} sm={12}>
             <AllBeneficiariesTable

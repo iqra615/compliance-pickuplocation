@@ -29,7 +29,7 @@ const BeneficiariesFilters = ({
 }) => {
   const [searchText, setSearchText] = useState('')
   const [country, setCountry] = useState(null)
-
+  const [ComplianceStatus, setComplianceStatus] = useState('')
   const handleSearchClick = () => {
     onSeachClick(searchText)
   }
@@ -51,6 +51,32 @@ const BeneficiariesFilters = ({
 
   return (
     <Grid container spacing={1} sx={{ p: 2 }}>
+      <Grid item xs={12} sm={2} md={3}>
+        <SingleTransactionComplianceStatusDropDown
+          label='Compliance Status'
+          isMandatory={false}
+          selectedState={ComplianceStatus}
+          onChange={newItem => {
+            if (newItem) {
+              setComplianceStatus(newItem.text)
+              setFilterSelection(prev => {
+                return {
+                  ...prev,
+                  complianceStatus: newItem?.id
+                }
+              })
+            } else {
+              setComplianceStatus('')
+              setFilterSelection(prev => {
+                return {
+                  ...prev,
+                  complianceStatus: ''
+                }
+              })
+            }
+          }}
+        />
+      </Grid>
       <Grid item xs={12} sm={3} md={3}>
         <SingleCountryDropDown
           label='Country'
@@ -103,6 +129,7 @@ const BeneficiariesFilters = ({
             onClick={() => {
               setSearchText('')
               setCountry('')
+              setComplianceStatus('')
               onRefreshClicked()
             }}
             sx={{ marginLeft: '15px' }}

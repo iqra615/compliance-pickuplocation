@@ -61,17 +61,21 @@ const VerticalMenu = ({ scrollMenu }) => {
         <MenuItem href='/home' icon={<DashboardIcon />}>
           Dashboard
         </MenuItem>
-        <MenuItem href='/transactions' icon={<DashboardIcon />}>
-          Transaction
-        </MenuItem>
         <MenuItem href='/customers' icon={<DashboardIcon />}>
           Customer
+        </MenuItem>
+        <MenuItem disabled href='/business' icon={<DashboardIcon />}>
+          Business
         </MenuItem>
         <MenuItem href='/beneficiary' icon={<DashboardIcon />}>
           Beneficiary
         </MenuItem>
+        <MenuItem href='/transactions' icon={<DashboardIcon />}>
+          Transaction
+        </MenuItem>
+
         <MenuItem href='/teller-suspicious-reports' icon={<DashboardIcon />}>
-          Teller Suspicious Reports
+          Suspicious Reports
         </MenuItem>
 
         {/* <MenuItem href='/contacts' icon={<i className='ri-information-line' />}>

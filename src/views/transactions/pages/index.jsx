@@ -11,7 +11,7 @@ import AllTransacationTable from '../table/table'
 import { AllTransactionTypes } from '@/utils/enums/enums'
 import { getAllTransactionAction } from '@/redux/transaction/action'
 
-const AllTransactionStatusPage = ({}) => {
+const AllTransactionStatusPage = ({ isDashboardView = false }) => {
   const dispatch = useDispatch()
   const [searchText, setSearchText] = useState('')
   const [filterSelection, setFilterSelection] = useState({
@@ -20,14 +20,14 @@ const AllTransactionStatusPage = ({}) => {
     text: '',
     transactionType: '',
     transactionStatus: '',
-    complianceStatus: ''
+    complianceStatus: isDashboardView ? 'Pending' : ''
   })
   const [isLoading, setIsLoading] = useState(false)
   const [transactionData, setTransactionData] = useState([])
   const [totalRecords, setTotalRecords] = useState(0)
   const [pagination, setPagination] = useState({
     pageNumber: 1,
-    pageSize: 10
+    pageSize: isDashboardView ? 5 : 10
   })
 
   const [isSearchLoading, setIsSearchLoading] = useState(false)
@@ -87,6 +87,7 @@ const AllTransactionStatusPage = ({}) => {
       toDate: null,
       fromDate: null,
       text: '',
+      complianceStatus: '',
       transactionType: '',
       transactionStatus: ''
     })
@@ -118,16 +119,31 @@ const AllTransactionStatusPage = ({}) => {
 
   return (
     <Card className='bs-full '>
+      {isDashboardView && (
+        <CardHeader
+          title={
+            <Typography variant='h6' sx={{ color: 'black' }}>
+              Pending Transactions
+            </Typography>
+          }
+          sx={{
+            backgroundColor: '#F3F4F6',
+            padding: '16px'
+          }}
+        />
+      )}
       <Divider />
       <CardContent sx={{ padding: '0px' }}>
         <Grid container>
-          <TransactionFilters
-            onRefreshClicked={handleRefresh}
-            isSearchLoading={isSearchLoading}
-            onSeachClick={handleSearch}
-            filterSelection={filterSelection}
-            setFilterSelection={setFilterSelection}
-          />
+          {!isDashboardView && (
+            <TransactionFilters
+              onRefreshClicked={handleRefresh}
+              isSearchLoading={isSearchLoading}
+              onSeachClick={handleSearch}
+              filterSelection={filterSelection}
+              setFilterSelection={setFilterSelection}
+            />
+          )}
 
           <Grid item xs={12} sm={12}>
             <AllTransacationTable

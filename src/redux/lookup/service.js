@@ -21,3 +21,25 @@ export const getAllCountry = () => {
       return err?.response
     })
 }
+
+export const getAllDocumentTypesByCountry = cntry => {
+  return axiosInstance
+    .get(`lookup/api/idTypes/${cntry}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getAllDocumentTypes = () => {
+  return axiosInstance
+    .get(`lookup/api/idTypes`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

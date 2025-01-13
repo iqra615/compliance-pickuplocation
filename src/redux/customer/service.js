@@ -35,3 +35,14 @@ export const getfullCustomerById = id => {
       return err?.response
     })
 }
+
+export const updateOtherDocumentByCustomerId = ({ id, payload }) => {
+  return axiosInstance
+    .put(`customer/api/${id}/otherDocument`, payload)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

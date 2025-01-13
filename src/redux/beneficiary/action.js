@@ -57,3 +57,23 @@ export const getFullBeneficiaryDetailByIdAction = createAsyncThunk(
     }
   }
 )
+
+export const addDocumentByBeneficiaryIdAction = createAsyncThunk(
+  'Beneficiary/addDocumentByBeneficiaryId',
+  async (payload, { dispatch, getState, rejectWithValue }) => {
+    const res = await addDocumentByBeneficiaryId(payload)
+
+    if (res.status === 200) {
+      toast.success('Documents Upload Successfully!')
+      return res
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)

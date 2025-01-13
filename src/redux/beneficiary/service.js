@@ -35,3 +35,14 @@ export const getFullBeneficiaryDetailById = id => {
       return err?.response
     })
 }
+
+export const addDocumentByBeneficiaryId = ({ id, payload }) => {
+  return axiosInstance
+    .put(`customer/api/beneficiary/${id}/document`, payload)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
