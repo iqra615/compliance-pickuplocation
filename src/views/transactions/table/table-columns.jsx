@@ -5,7 +5,7 @@ import { getAllComplianceStatusAction } from '@/redux/lookup/action'
 import { useDispatch } from 'react-redux'
 import { Modules } from '@/utils/enums/enums'
 
-const TableColumn = ({ onCustomerClick = () => {}, onBeneficiaryClick = () => {} }) => {
+const TableColumn = ({ onCustomerClick = () => {}, onBeneficiaryClick = () => {}, isDashboardView }) => {
   const [complianceStatusState, setComplianceStatusState] = useState([])
   const dispatch = useDispatch()
   useEffect(() => {
@@ -18,98 +18,156 @@ const TableColumn = ({ onCustomerClick = () => {}, onBeneficiaryClick = () => {}
   }, [])
 
   const columns = useMemo(
-    () => [
-      {
-        header: 'Transaction#',
-        accessorKey: 'reference',
-        cell: ({ getValue }) => {
-          const value = getValue()
-          return <Typography>{value || ''}</Typography>
-        }
-      },
-      {
-        header: 'Customer',
-        accessorKey: 'customer',
-        cell: ({ row }) => {
-          const value = row.original.customer
-          return (
-            <Typography
-              component='a'
-              onClick={() => onCustomerClick(row.original)}
-              style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
-            >
-              {value || ''}
-            </Typography>
-          )
-        }
-      },
-      {
-        header: 'Beneficiary',
-        accessorKey: 'beneficiary',
-        cell: ({ row }) => {
-          const value = row.original.beneficiary
-          return (
-            <Typography
-              component='a'
-              onClick={() => onBeneficiaryClick(row.original)}
-              style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
-            >
-              {value || ''}
-            </Typography>
-          )
-        }
-      },
-      {
-        header: 'Amount',
-        accessorKey: 'amount',
-        cell: ({ getValue }) => {
-          const value = getValue()
-          return <Typography>{value || ''}</Typography>
-        }
-      },
-      {
-        header: 'Currency',
-        accessorKey: 'currency',
-        cell: ({ getValue }) => {
-          const value = getValue()
-          return <Typography>{value || ''}</Typography>
-        }
-      },
-      {
-        header: 'Date',
-        accessorKey: 'date',
-        cell: ({ getValue }) => {
-          const value = getValue()
-          return <Typography>{value || ''}</Typography>
-        }
-      },
-      {
-        header: 'Type',
-        accessorKey: 'typeText',
-        cell: ({ getValue }) => {
-          const value = getValue()
-          return <Typography>{value || ''}</Typography>
-        }
-      },
-      {
-        header: 'Status',
-        accessorKey: 'status',
-        cell: ({ getValue }) => {
-          const value = getValue()
-          return <Typography>{value || ''}</Typography>
-        }
-      },
-      {
-        header: 'Compliance Status',
-        accessorKey: 'complianceStatus',
-        cell: ({ row, getValue }) => {
-          const value = getValue()
+    () =>
+      !isDashboardView
+        ? [
+            {
+              header: 'Transaction#',
+              accessorKey: 'reference',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Customer',
+              accessorKey: 'customer',
+              cell: ({ row }) => {
+                const value = row.original.customer
+                return (
+                  <Typography
+                    component='a'
+                    onClick={() => onCustomerClick(row.original)}
+                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                  >
+                    {value || ''}
+                  </Typography>
+                )
+              }
+            },
+            {
+              header: 'Beneficiary',
+              accessorKey: 'beneficiary',
+              cell: ({ row }) => {
+                const value = row.original.beneficiary
+                return (
+                  <Typography
+                    component='a'
+                    onClick={() => onBeneficiaryClick(row.original)}
+                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                  >
+                    {value || ''}
+                  </Typography>
+                )
+              }
+            },
+            {
+              header: 'Amount',
+              accessorKey: 'amount',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Currency',
+              accessorKey: 'currency',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Date',
+              accessorKey: 'date',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Type',
+              accessorKey: 'typeText',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Status',
+              accessorKey: 'status',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Compliance Status',
+              accessorKey: 'complianceStatus',
+              cell: ({ row, getValue }) => {
+                const value = getValue()
 
-          const rowId = row.original.id
-          return <ComplianceStatusDropDown module={Modules.TRANSACTION} key={rowId} id={rowId} defaultvalue={value} />
-        }
-      }
-    ],
+                const rowId = row.original.id
+                return (
+                  <ComplianceStatusDropDown module={Modules.TRANSACTION} key={rowId} id={rowId} defaultvalue={value} />
+                )
+              }
+            }
+          ]
+        : [
+            {
+              header: 'Transaction#',
+              accessorKey: 'reference',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Customer',
+              accessorKey: 'customer',
+              cell: ({ row }) => {
+                const value = row.original.customer
+                return (
+                  <Typography
+                    component='a'
+                    onClick={() => onCustomerClick(row.original)}
+                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                  >
+                    {value || ''}
+                  </Typography>
+                )
+              }
+            },
+            {
+              header: 'Beneficiary',
+              accessorKey: 'beneficiary',
+              cell: ({ row }) => {
+                const value = row.original.beneficiary
+                return (
+                  <Typography
+                    component='a'
+                    onClick={() => onBeneficiaryClick(row.original)}
+                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                  >
+                    {value || ''}
+                  </Typography>
+                )
+              }
+            },
+            {
+              header: 'Compliance Status',
+              accessorKey: 'complianceStatus',
+              cell: ({ row, getValue }) => {
+                const value = getValue()
+
+                const rowId = row.original.id
+                return (
+                  <ComplianceStatusDropDown module={Modules.TRANSACTION} key={rowId} id={rowId} defaultvalue={value} />
+                )
+              }
+            }
+          ],
     []
   )
 

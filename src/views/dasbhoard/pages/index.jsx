@@ -17,10 +17,10 @@ const Dashboard = ({}) => {
           </Typography>
         </Box>
       </Grid>
-      <Grid item xs={12} md={12}>
+      <Grid item xs={12} md={6}>
         <AllCustomer isDashboardView={true} />
       </Grid>
-      <Grid item xs={12} md={12}>
+      <Grid item xs={12} md={6}>
         <AllBeneficiariesPage isDashboardView={true} />
       </Grid>
       <Grid item xs={12} md={12}>

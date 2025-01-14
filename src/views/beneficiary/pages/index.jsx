@@ -129,6 +129,7 @@ const AllBeneficiariesPage = ({ isDashboardView = false }) => {
 
           <Grid item xs={12} sm={12}>
             <AllBeneficiariesTable
+              isDashboardView={isDashboardView}
               totalRecords={totalRecords}
               pagination={pagination}
               onPagination={onPagination}

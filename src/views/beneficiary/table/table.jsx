@@ -4,7 +4,7 @@ import TableColumn from './table-columns'
 import { useEffect, useState } from 'react'
 import CustomerAllInformationModal from '@/views/customer/detail/drawer'
 
-const AllBeneficiariesTable = ({ data, totalRecords, pagination, onPagination }) => {
+const AllBeneficiariesTable = ({ isDashboardView, data, totalRecords, pagination, onPagination }) => {
   const [customerModal, setCustomerModal] = useState({
     customerId: null,
     isOpen: false
@@ -41,7 +41,7 @@ const AllBeneficiariesTable = ({ data, totalRecords, pagination, onPagination })
     }
   }
 
-  const columns = TableColumn({ onCustomerClick })
+  const columns = TableColumn({ onCustomerClick, isDashboardView })
 
   return (
     <>

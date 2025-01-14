@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import CustomerAllInformationModal from '@/views/customer/detail/drawer'
 import BeneficiaryAllInformationModal from '@/views/beneficiary/detail/drawer'
 
-const AllTransacationTable = ({ data, totalRecords, pagination, onPagination }) => {
+const AllTransacationTable = ({ isDashboardView, data, totalRecords, pagination, onPagination }) => {
   const [customerModal, setCustomerModal] = useState({
     customerId: null,
     isOpen: false
@@ -32,7 +32,7 @@ const AllTransacationTable = ({ data, totalRecords, pagination, onPagination }) 
       })
     }
   }
-  const columns = TableColumn({ onCustomerClick, onBeneficiaryClick })
+  const columns = TableColumn({ onCustomerClick, onBeneficiaryClick, isDashboardView })
   const handleChangePage = newPage => {
     const newPag = {
       ...pagination,

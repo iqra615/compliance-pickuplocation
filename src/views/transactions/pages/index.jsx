@@ -147,6 +147,7 @@ const AllTransactionStatusPage = ({ isDashboardView = false }) => {
 
           <Grid item xs={12} sm={12}>
             <AllTransacationTable
+              isDashboardView={isDashboardView}
               totalRecords={totalRecords}
               pagination={pagination}
               onPagination={onPagination}

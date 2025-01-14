@@ -119,6 +119,7 @@ const AllCustomer = ({ isDashboardView = false }) => {
           ) : (
             <Grid item xs={12} sm={12}>
               <CustomerTable
+                isDashboardView={isDashboardView}
                 data={customerData}
                 totalRecords={totalRecords}
                 pagination={pagination}

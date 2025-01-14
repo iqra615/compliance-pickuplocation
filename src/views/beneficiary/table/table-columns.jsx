@@ -5,7 +5,7 @@ import { getAllComplianceStatusAction } from '@/redux/lookup/action'
 import { useDispatch } from 'react-redux'
 import { Modules } from '@/utils/enums/enums'
 
-const TableColumn = ({ onCustomerClick }) => {
+const TableColumn = ({ onCustomerClick, isDashboardView }) => {
   const [complianceStatusState, setComplianceStatusState] = useState([])
   const dispatch = useDispatch()
   useEffect(() => {
@@ -18,84 +18,126 @@ const TableColumn = ({ onCustomerClick }) => {
   }, [])
 
   const columns = useMemo(
-    () => [
-      {
-        header: 'Name',
-        accessorKey: 'name',
-        cell: ({ getValue }) => {
-          const value = getValue()
-          return <Typography>{value || ''}</Typography>
-        }
-      },
-      {
-        header: 'Customer',
-        accessorKey: 'customer',
-        cell: ({ row }) => {
-          const value = row.original.customer
-          return (
-            <Typography
-              component='a'
-              onClick={() => onCustomerClick(row.original)}
-              style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
-            >
-              {value || ''}
-            </Typography>
-          )
-        }
-      },
-      {
-        header: 'Phone Number',
-        accessorKey: 'contactNumber',
-        cell: ({ getValue }) => {
-          const value = getValue()
-          return <Typography>{value || ''}</Typography>
-        }
-      },
+    () =>
+      !isDashboardView
+        ? [
+            {
+              header: 'Name',
+              accessorKey: 'name',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Customer',
+              accessorKey: 'customer',
+              cell: ({ row }) => {
+                const value = row.original.customer
+                return (
+                  <Typography
+                    component='a'
+                    onClick={() => onCustomerClick(row.original)}
+                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                  >
+                    {value || ''}
+                  </Typography>
+                )
+              }
+            },
+            {
+              header: 'Phone Number',
+              accessorKey: 'contactNumber',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
 
-      {
-        header: 'Nationality',
-        accessorKey: 'nationality',
-        cell: ({ getValue }) => {
-          const value = getValue()
-          return <Typography>{value || ''}</Typography>
-        }
-      },
-      {
-        header: 'Country',
-        accessorKey: 'country',
-        cell: ({ getValue }) => {
-          const value = getValue()
-          return <Typography>{value || ''}</Typography>
-        }
-      },
-      {
-        header: 'Currency',
-        accessorKey: 'currency',
-        cell: ({ getValue }) => {
-          const value = getValue()
-          return <Typography>{value || ''}</Typography>
-        }
-      },
+            {
+              header: 'Nationality',
+              accessorKey: 'nationality',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Country',
+              accessorKey: 'country',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Currency',
+              accessorKey: 'currency',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
 
-      {
-        header: 'Status',
-        accessorKey: 'status',
-        cell: ({ getValue }) => {
-          const value = getValue()
-          return <Typography>{value || ''}</Typography>
-        }
-      },
-      {
-        header: 'Compliance Status',
-        accessorKey: 'complianceStatus',
-        cell: ({ row, getValue }) => {
-          const value = getValue()
+            {
+              header: 'Status',
+              accessorKey: 'status',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Compliance Status',
+              accessorKey: 'complianceStatus',
+              cell: ({ row, getValue }) => {
+                const value = getValue()
 
-          const rowId = row.original.id
-          return <ComplianceStatusDropDown module={Modules.BENEFICIARY} key={rowId} id={rowId} defaultvalue={value} />
-        }
-      }
-    ],
+                const rowId = row.original.id
+                return (
+                  <ComplianceStatusDropDown module={Modules.BENEFICIARY} key={rowId} id={rowId} defaultvalue={value} />
+                )
+              }
+            }
+          ]
+        : [
+            {
+              header: 'Name',
+              accessorKey: 'name',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Customer',
+              accessorKey: 'customer',
+              cell: ({ row }) => {
+                const value = row.original.customer
+                return (
+                  <Typography
+                    component='a'
+                    onClick={() => onCustomerClick(row.original)}
+                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                  >
+                    {value || ''}
+                  </Typography>
+                )
+              }
+            },
+            {
+              header: 'Compliance Status',
+              accessorKey: 'complianceStatus',
+              cell: ({ row, getValue }) => {
+                const value = getValue()
+
+                const rowId = row.original.id
+                return (
+                  <ComplianceStatusDropDown module={Modules.BENEFICIARY} key={rowId} id={rowId} defaultvalue={value} />
+                )
+              }
+            }
+          ],
     []
   )
 
