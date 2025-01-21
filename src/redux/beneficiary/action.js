@@ -7,7 +7,7 @@ export const getAllBeneficiariesAction = createAsyncThunk(
   'Beneficiaries/getAllBeneficiaries',
   async (data, { dispatch, getState, rejectWithValue }) => {
     const res = await getAllBeneficiaries(data)
-    if (res.status === STATUSCODE.SUCCESS) {
+    if (res.status === 200) {
       return res
     } else {
       if (res && res.data && res.data?.message) {

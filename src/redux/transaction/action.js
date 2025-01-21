@@ -66,7 +66,8 @@ export const transactionCompliaceDecisionAction = createAsyncThunk(
   'Transactions/transactionCompliaceDecision',
   async (payload, { dispatch, getState, rejectWithValue }) => {
     const res = await transactionCompliaceDecision(payload)
-    if (res.status == 201) {
+    if (res.status == 200) {
+      toast.success('Compliance Decision Updated!')
       return { data: res.data, status: res.status }
     } else {
       if (res && res.data && res.data?.message) {

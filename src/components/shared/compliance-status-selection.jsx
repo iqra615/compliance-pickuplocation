@@ -34,7 +34,7 @@ const ComplianceStatusDropDown = ({ id, module, defaultvalue = '' }) => {
         notes: notes
       }
       dispatch(transactionCompliaceDecisionAction(paylaod)).then(resp => {
-        if (resp?.payload?.status === 201) {
+        if (resp?.payload?.status === 200) {
           setSelectedValue(newStatus)
           setnewStatus('')
           setOpenCompliaceModal(false)

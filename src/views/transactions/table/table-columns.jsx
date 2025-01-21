@@ -156,6 +156,14 @@ const TableColumn = ({ onCustomerClick = () => {}, onBeneficiaryClick = () => {}
               }
             },
             {
+              header: 'Compliance Reasons',
+              accessorKey: 'complianceReasons',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
               header: 'Compliance Status',
               accessorKey: 'complianceStatus',
               cell: ({ row, getValue }) => {
