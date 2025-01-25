@@ -27,7 +27,7 @@ pipeline {
                         env.DOCKER_REGISTRY = 'registry.orbitmoney.com'
                         env.DOCKER_TAG = "${env.DOCKER_REGISTRY}/${env.DOCKER_REPO}:${env.APP_IMAGE_VERSION}"
                         env.REMOTE_SERVER_IP = 'dev04.orbitmoney.com'
-                        env.SSH_CREDENTIALS = 'dev04All' // Replace with Jenkins SSH credentials ID
+                        env.SSH_CREDENTIALS = 'dev04All' // Replace with Jenkins SSH credentials
                         env.COMPOSE_FILE_PATH = '/home/ec2-user/stack/frontend/docker-compose.yml'
                     }
                     
@@ -38,7 +38,7 @@ pipeline {
                         env.DOCKER_REGISTRY = 'registry.orbitmoney.com'
                         env.DOCKER_TAG = "${env.DOCKER_REGISTRY}/${env.DOCKER_REPO}:${env.APP_IMAGE_VERSION}"
                         env.REMOTE_SERVER_IP = 'gwprod06.orbitmoney.com'
-                        env.SSH_CREDENTIALS = 'prod06' // Replace with Jenkins SSH credentials ID
+                        env.SSH_CREDENTIALS = 'prod06' // Replace with Jenkins SSH credentials
                         env.COMPOSE_FILE_PATH = '/home/ec2-user/stack/frontend/docker-compose.yml'
                         
                     }
