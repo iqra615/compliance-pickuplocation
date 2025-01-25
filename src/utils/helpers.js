@@ -28,3 +28,17 @@ export const logout = () => {
     window.location.href = LIVE_AUTH_DOMAIN + `/home?redirectUrl=${COMPLIANCE_REDIRECT_URL}`
   }
 }
+
+export const logoutV1 = () => {
+  // Clear all local storage items
+  localStorage.clear()
+  const allCookies = Cookies.get()
+  Object.keys(allCookies).forEach(cookie => {
+    Cookies.remove(cookie, {
+      path: '/',
+      domain: CURRENT_ENVIRONMENT == LOCAL_DEV_ENVIRONMENT ? LOCAL_DOMAIN : LIVE_DOMAIN
+    })
+  })
+
+  window.location.href = '/login'
+}

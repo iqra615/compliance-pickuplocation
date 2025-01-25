@@ -14,6 +14,8 @@ import InputAdornment from '@mui/material/InputAdornment'
 import Button from '@mui/material/Button'
 import { CircularProgress } from '@mui/material'
 
+import EyeOpen from '@assets/icons/svgs/eye-open.svg'
+import EyeClose from '@assets/icons/svgs/eye-close.svg'
 // Third-party Imports
 import classnames from 'classnames'
 
@@ -30,14 +32,14 @@ import { useSettings } from '@core/hooks/useSettings'
 
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
-// import { useDispatch } from 'react-redux'
-// import { loginAction } from '@/redux/user/action'
+import { useDispatch } from 'react-redux'
+import { loginAction } from '@/redux/user/action'
 
 const LoginV2 = ({ mode }) => {
   // States
   const [isPasswordShown, setIsPasswordShown] = useState(false)
   const [isFormSubmitting, setIsFormSubmitting] = useState(false)
-  // const dispatch = useDispatch()
+  const dispatch = useDispatch()
 
   const validationSchema = Yup.object().shape({
     email: Yup.string().email('Invalid email').required('Email is required'),
@@ -49,9 +51,9 @@ const LoginV2 = ({ mode }) => {
     const payload = {
       ...values
     }
-    // dispatch(loginAction(payload)).then(() => {
-    //   setIsFormSubmitting(false)
-    // })
+    dispatch(loginAction(payload)).then(() => {
+      setIsFormSubmitting(false)
+    })
   }
 
   const formik = useFormik({
@@ -117,13 +119,22 @@ const LoginV2 = ({ mode }) => {
                     onClick={handleClickShowPassword}
                     onMouseDown={e => e.preventDefault()}
                   >
-                    <i className={isPasswordShown ? 'ri-eye-off-line' : 'ri-eye-line'} />
+                    {isPasswordShown ? <EyeOpen /> : <EyeClose />}
+                    {/* <i className={isPasswordShown ? 'ri-eye-off-line' : 'ri-eye-line'} /> */}
                   </IconButton>
                 </InputAdornment>
               )
             }}
           />
-          <Button disabled={isFormSubmitting} fullWidth variant='contained' type='submit'>
+          <Button
+            sx={{
+              backgroundColor: '#bd041d'
+            }}
+            disabled={isFormSubmitting}
+            fullWidth
+            variant='contained'
+            type='submit'
+          >
             {isFormSubmitting ? <CircularProgress size={24} color='inherit' /> : 'Log In'}
           </Button>
         </form>

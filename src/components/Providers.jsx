@@ -8,6 +8,7 @@ import { getMode, getSettingsFromCookie, getSystemMode } from '@core/utils/serve
 import ReduxProvider from '@/redux/ReduxProvider'
 import ProtectedRoute from './ProtectedRoute'
 import { Toaster } from 'react-hot-toast'
+import ProtectedRouteV1 from './ProtectedRouteV1'
 
 const Providers = props => {
   // Props
@@ -23,7 +24,7 @@ const Providers = props => {
       <SettingsProvider settingsCookie={settingsCookie} mode={mode}>
         <ThemeProvider direction={direction} systemMode={systemMode}>
           <ReduxProvider>
-            <ProtectedRoute>{children}</ProtectedRoute>
+            <ProtectedRouteV1>{children}</ProtectedRouteV1>
           </ReduxProvider>
           <Toaster />
         </ThemeProvider>

@@ -24,7 +24,7 @@ import Button from '@mui/material/Button'
 import { useSettings } from '@core/hooks/useSettings'
 import { useDispatch, useSelector } from 'react-redux'
 import { logoutAction } from '@/redux/user/slice'
-import { logout } from '@/utils/helpers'
+import { logout, logoutV1 } from '@/utils/helpers'
 
 // Styled component for badge content
 const BadgeContentSpan = styled('span')({
@@ -67,7 +67,8 @@ const UserDropdown = () => {
   }
 
   const handleUserLogout = async () => {
-    logout()
+    // logout()
+    logoutV1()
   }
 
   return (
