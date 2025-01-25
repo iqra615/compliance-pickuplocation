@@ -3,8 +3,8 @@ export const CURRENT_ENVIRONMENT = 'DEV'
 export const LOCAL_DEV_ENVIRONMENT = 'LOCAL_DEV'
 export const DEV_DEV_ENVIRONMENT = 'DEV'
 
-export const BACKEND_SERVICE = 'https://dev04.orbitmoney.com/'
-// export const BACKEND_SERVICE = 'https://gwprod06.orbitmoney.com/'
+// export const BACKEND_SERVICE = 'https://dev04.orbitmoney.com/'
+export const BACKEND_SERVICE = 'https://gwprod06.orbitmoney.com/'
 
 export const LIVE_AUTH_DOMAIN = 'https://login04.orbitmoney.com'
 export const LIVE_ACCOUNT_DOMAIN = 'https://account04.orbitmoney.com'

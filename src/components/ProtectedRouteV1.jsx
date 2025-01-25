@@ -38,8 +38,9 @@ const ProtectedRouteV1 = ({ children }) => {
       // }
       if (window.location.pathname !== '/login') {
         window.location.href = '/login'
+      } else {
+        setIsAuthenticated(true)
       }
-      setIsAuthenticated(true)
     }
   }, [])
 
