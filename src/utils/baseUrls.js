@@ -1,4 +1,4 @@
-export const CURRENT_ENVIRONMENT = 'LOCAL_DEV'
+export const CURRENT_ENVIRONMENT = 'DEV'
 
 export const LOCAL_DEV_ENVIRONMENT = 'LOCAL_DEV'
 export const DEV_DEV_ENVIRONMENT = 'DEV'
