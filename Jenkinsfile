@@ -37,8 +37,8 @@ pipeline {
                         env.DOCKER_REPO = 'orbitmoney/compliance-ui'
                         env.DOCKER_REGISTRY = 'registry.orbitmoney.com'
                         env.DOCKER_TAG = "${env.DOCKER_REGISTRY}/${env.DOCKER_REPO}:${env.APP_IMAGE_VERSION}"
-                        env.REMOTE_SERVER_IP = 'gwprod06.orbitmoney.com'
-                        env.SSH_CREDENTIALS = 'prod06' // Replace with Jenkins SSH credentials
+                        env.REMOTE_SERVER_IP = 'compliance.orbitmoney.com'
+                        env.SSH_CREDENTIALS = 'prod06web' // Replace with Jenkins SSH credentials
                         env.COMPOSE_FILE_PATH = '/home/ec2-user/stack/frontend/docker-compose.yml'
                         
                     }
@@ -80,6 +80,11 @@ pipeline {
             steps {
                 script {
                     echo 'Deploying Docker Compose to EC2...'
+                    echo 'Deploying Docker Compose to EC2...'
+                    echo "Remote Server IP: ${env.REMOTE_SERVER_IP}"
+                    echo "Docker Compose File Path: ${env.COMPOSE_FILE_PATH}"
+                    echo "SSH Credentials: ${env.SSH_CREDENTIALS}"
+
                     sshagent([env.SSH_CREDENTIALS]) {
                         sh """
                         ssh -o StrictHostKeyChecking=no ec2-user@${env.REMOTE_SERVER_IP} "
