@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { logout } from '@/utils/helpers'
+
 import { getAllComplianceStatusAction } from './action'
 
 const initialState = {
