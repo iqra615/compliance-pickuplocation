@@ -1,10 +1,10 @@
 // services/authAxiosInstance.js
 import axios from 'axios'
-import { BACKEND_SERVICE } from './baseUrls'
+import { getGetBackendServerLink } from './baseUrls'
 
 // Axios instance for authentication-related APIs
 const authAxiosInstance = axios.create({
-  baseURL: BACKEND_SERVICE,
+  baseURL: getGetBackendServerLink(),
   headers: {
     'Content-Type': 'application/json'
   }

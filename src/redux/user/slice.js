@@ -1,8 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { loginAction } from './action'
 import Cookies from 'js-cookie'
-import { logout } from '@/utils/helpers'
-import { CURRENT_ENVIRONMENT, LIVE_DOMAIN, LOCAL_DEV_ENVIRONMENT, LOCAL_DOMAIN } from '@/utils/baseUrls'
+import { getCurrentDomain } from '@/utils/baseUrls'
 
 const initialState = {
   userInfo: null,
@@ -19,10 +18,18 @@ export const AuthUserSlice = createSlice({
       Cookies.set('authToken', token, {
         path: '/',
         secure: false,
-        domain: CURRENT_ENVIRONMENT == LOCAL_DEV_ENVIRONMENT ? LOCAL_DOMAIN : LIVE_DOMAIN,
+        domain: getCurrentDomain(),
         SameSite: 'Strict',
         expires: 7
       })
+
+      // Cookies.set('authToken', token, {
+      //   path: '/',
+      //   secure: false,
+      //   domain: CURRENT_ENVIRONMENT == LOCAL_DEV_ENVIRONMENT ? LOCAL_DOMAIN : LIVE_DOMAIN,
+      //   SameSite: 'Strict',
+      //   expires: 7
+      // })
 
       state.userInfo = rest
       localStorage.setItem('userInfo', JSON.stringify(rest))
@@ -40,7 +47,7 @@ export const AuthUserSlice = createSlice({
     },
     logoutAction: (state, { payload }) => {
       state.userInfo = null
-      logout()
+      // logout()
     }
   }
 })

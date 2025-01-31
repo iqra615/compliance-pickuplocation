@@ -9,6 +9,7 @@ import { Modules } from '@/utils/enums/enums'
 import { transactionCompliaceDecisionAction } from '@/redux/transaction/action'
 import { customerCompliaceDecisionAction } from '@/redux/customer/action'
 import { beneficiaryCompliaceDecisionAction } from '@/redux/beneficiary/action'
+import { businessCompliaceDecisionAction } from '@/redux/business/action'
 
 const ComplianceStatusDropDown = ({ id, module, defaultvalue = '' }) => {
   const { complianceStatus } = useSelector(state => state.LookupSlice)
@@ -48,6 +49,20 @@ const ComplianceStatusDropDown = ({ id, module, defaultvalue = '' }) => {
         notes: notes
       }
       dispatch(customerCompliaceDecisionAction(paylaod)).then(resp => {
+        if (resp?.payload?.status === 200) {
+          setSelectedValue(newStatus)
+          setnewStatus('')
+          setOpenCompliaceModal(false)
+        }
+        setIsFinalSubmiting(false)
+      })
+    } else if (module == Modules.BUSINESS) {
+      const paylaod = {
+        id: id,
+        status: newStatus,
+        notes: notes
+      }
+      dispatch(businessCompliaceDecisionAction(paylaod)).then(resp => {
         if (resp?.payload?.status === 200) {
           setSelectedValue(newStatus)
           setnewStatus('')

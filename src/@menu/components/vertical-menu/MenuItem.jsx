@@ -39,6 +39,8 @@ const MenuItem = (props, ref) => {
     disabled = false,
     exactMatch = true,
     activeUrl,
+    whiteIcon = '',
+    blackIcon = '',
     component,
     onActiveChange,
     rootStyles,
@@ -100,6 +102,10 @@ const MenuItem = (props, ref) => {
     onActiveChange?.(active)
   }, [active])
 
+  const newIcon = active
+    ? whiteIcon || icon // If active is true, show whiteIcon, else show icon
+    : blackIcon || icon // If active is false, show blackIcon, else show icon
+
   return (
     <StyledVerticalMenuItem
       ref={ref}
@@ -129,7 +135,7 @@ const MenuItem = (props, ref) => {
       >
         {/* Menu Item Icon */}
         {renderMenuIcon({
-          icon,
+          icon: newIcon,
           level,
           active,
           disabled,

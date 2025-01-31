@@ -20,6 +20,25 @@ import menuSectionStyles from '@core/styles/vertical/menuSectionStyles'
 import DashboardIcon from '@assets/icons/navbar/dashboard.svg'
 import TransactionStatusIcon from '@assets/icons/navbar/transaction-status.svg'
 
+// Icons
+import DashboardWhiteIcon from '@assets/icons/navbar/white/dashboard.svg'
+import DashboardRedIcon from '@assets/icons/navbar/red/dashboard.svg'
+
+import CustomerWhiteIcon from '@assets/icons/navbar/white/customer.svg'
+import CustomerRedIcon from '@assets/icons/navbar/red/customer.svg'
+
+import BeneficiaryWhiteIcon from '@assets/icons/navbar/white/beneficiary.svg'
+import BeneficiaryRedIcon from '@assets/icons/navbar/red/beneficiary.svg'
+
+import BusinessWhiteIcon from '@assets/icons/navbar/white/business.svg'
+import BusinessRedIcon from '@assets/icons/navbar/red/business.svg'
+
+import TransactionWhiteIcon from '@assets/icons/navbar/white/transaction.svg'
+import TransactionRedIcon from '@assets/icons/navbar/red/transaction.svg'
+
+import SuspiciousActivityWhiteIcon from '@assets/icons/navbar/white/suspicious-report.svg'
+import SuspiciousActivityRedIcon from '@assets/icons/navbar/red/suspicious-report.svg'
+
 const RenderExpandIcon = ({ open, transitionDuration }) => (
   <StyledVerticalNavExpandIcon open={open} transitionDuration={transitionDuration}>
     <i className='ri-arrow-right-s-line' />
@@ -58,23 +77,53 @@ const VerticalMenu = ({ scrollMenu }) => {
         renderExpandedMenuItemIcon={{ icon: <i className='ri-circle-fill' /> }}
         menuSectionStyles={menuSectionStyles(verticalNavOptions, theme)}
       >
-        <MenuItem href='/home' icon={<DashboardIcon />}>
+        <MenuItem
+          href='/home'
+          icon={<DashboardIcon />}
+          blackIcon={<DashboardWhiteIcon />}
+          whiteIcon={<DashboardRedIcon />}
+        >
           Dashboard
         </MenuItem>
-        <MenuItem href='/customers' icon={<DashboardIcon />}>
+        <MenuItem
+          href='/customers'
+          icon={<DashboardIcon />}
+          blackIcon={<CustomerWhiteIcon />}
+          whiteIcon={<CustomerRedIcon />}
+        >
           Customer
         </MenuItem>
-        <MenuItem disabled href='/business' icon={<DashboardIcon />}>
+        <MenuItem
+          href='/business'
+          icon={<DashboardIcon />}
+          blackIcon={<BusinessWhiteIcon />}
+          whiteIcon={<BusinessRedIcon />}
+        >
           Business
         </MenuItem>
-        <MenuItem href='/beneficiary' icon={<DashboardIcon />}>
+        <MenuItem
+          href='/beneficiary'
+          icon={<DashboardIcon />}
+          blackIcon={<BeneficiaryWhiteIcon />}
+          whiteIcon={<BeneficiaryRedIcon />}
+        >
           Beneficiary
         </MenuItem>
-        <MenuItem href='/transactions' icon={<DashboardIcon />}>
+        <MenuItem
+          href='/transactions'
+          icon={<DashboardIcon />}
+          blackIcon={<TransactionWhiteIcon />}
+          whiteIcon={<TransactionRedIcon />}
+        >
           Transaction
         </MenuItem>
 
-        <MenuItem href='/teller-suspicious-reports' icon={<DashboardIcon />}>
+        <MenuItem
+          href='/teller-suspicious-reports'
+          icon={<DashboardIcon />}
+          blackIcon={<SuspiciousActivityWhiteIcon />}
+          whiteIcon={<SuspiciousActivityRedIcon />}
+        >
           Suspicious Reports
         </MenuItem>
 

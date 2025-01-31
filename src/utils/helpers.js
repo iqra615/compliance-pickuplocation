@@ -1,33 +1,34 @@
 import Cookies from 'js-cookie'
-import {
-  COMPLIANCE_REDIRECT_URL,
-  CURRENT_ENVIRONMENT,
-  LIVE_AUTH_DOMAIN,
-  LIVE_DOMAIN,
-  LOCAL_AUTH_DOMAIN,
-  LOCAL_DEV_ENVIRONMENT,
-  LOCAL_DOMAIN
-} from './baseUrls'
+import { getCurrentDomain } from './baseUrls'
+// import {
+//   COMPLIANCE_REDIRECT_URL,
+//   CURRENT_ENVIRONMENT,
+//   LIVE_AUTH_DOMAIN,
+//   LIVE_DOMAIN,
+//   LOCAL_AUTH_DOMAIN,
+//   LOCAL_DEV_ENVIRONMENT,
+//   LOCAL_DOMAIN
+// } from './baseUrls'
 
-export const logout = () => {
-  localStorage.clear()
-  const allCookies = Cookies.get()
-  const base_url = CURRENT_ENVIRONMENT
+// export const logout = () => {
+//   localStorage.clear()
+//   const allCookies = Cookies.get()
+//   const base_url = CURRENT_ENVIRONMENT
 
-  // Remove cookies across all domains and paths
-  Object.keys(allCookies).forEach(cookie => {
-    Cookies.remove(cookie, {
-      path: '/',
-      domain: CURRENT_ENVIRONMENT == LOCAL_DEV_ENVIRONMENT ? LOCAL_DOMAIN : LIVE_DOMAIN
-    })
-  })
+//   // Remove cookies across all domains and paths
+//   Object.keys(allCookies).forEach(cookie => {
+//     Cookies.remove(cookie, {
+//       path: '/',
+//       domain: CURRENT_ENVIRONMENT == LOCAL_DEV_ENVIRONMENT ? LOCAL_DOMAIN : LIVE_DOMAIN
+//     })
+//   })
 
-  if (base_url == LOCAL_DEV_ENVIRONMENT) {
-    window.location.href = LOCAL_AUTH_DOMAIN + `/home?redirectUrl=${COMPLIANCE_REDIRECT_URL}`
-  } else {
-    window.location.href = LIVE_AUTH_DOMAIN + `/home?redirectUrl=${COMPLIANCE_REDIRECT_URL}`
-  }
-}
+//   if (base_url == LOCAL_DEV_ENVIRONMENT) {
+//     window.location.href = LOCAL_AUTH_DOMAIN + `/home?redirectUrl=${COMPLIANCE_REDIRECT_URL}`
+//   } else {
+//     window.location.href = LIVE_AUTH_DOMAIN + `/home?redirectUrl=${COMPLIANCE_REDIRECT_URL}`
+//   }
+// }
 
 export const logoutV1 = () => {
   // Clear all local storage items
@@ -36,7 +37,7 @@ export const logoutV1 = () => {
   Object.keys(allCookies).forEach(cookie => {
     Cookies.remove(cookie, {
       path: '/',
-      domain: CURRENT_ENVIRONMENT == LOCAL_DEV_ENVIRONMENT ? LOCAL_DOMAIN : LIVE_DOMAIN
+      domain: getCurrentDomain()
     })
   })
 

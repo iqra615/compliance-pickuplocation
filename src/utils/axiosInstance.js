@@ -1,8 +1,8 @@
 // src/services/axiosInstance.js
 import axios from 'axios'
-import { CURRENT_ENVIRONMENT, LIVE_AUTH_DOMAIN, LOCAL_AUTH_DOMAIN, LOCAL_DEV_ENVIRONMENT } from './baseUrls'
+// import { CURRENT_ENVIRONMENT, LIVE_AUTH_DOMAIN, LOCAL_AUTH_DOMAIN, LOCAL_DEV_ENVIRONMENT } from './baseUrls'
 import Cookies from 'js-cookie'
-import { logout } from './helpers'
+import { logoutV1 } from './helpers'
 
 const axiosInstance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || 'https://dev04.orbitmoney.com/', // Replace with your API URL
@@ -35,7 +35,7 @@ axiosInstance.interceptors.response.use(
   error => {
     // Handle errors like unauthorized or token expiry globally
     if (error.response.status === 401) {
-      logout()
+      logoutV1()
       // if (typeof window !== 'undefined') {
       //   if (CURRENT_ENVIRONMENT == LOCAL_DEV_ENVIRONMENT) {
       //     window.location.href = LOCAL_AUTH_DOMAIN
