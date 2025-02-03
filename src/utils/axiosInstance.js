@@ -3,9 +3,10 @@ import axios from 'axios'
 // import { CURRENT_ENVIRONMENT, LIVE_AUTH_DOMAIN, LOCAL_AUTH_DOMAIN, LOCAL_DEV_ENVIRONMENT } from './baseUrls'
 import Cookies from 'js-cookie'
 import { logoutV1 } from './helpers'
+import { getGetBackendServerLink } from './baseUrls'
 
 const axiosInstance = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || 'https://dev04.orbitmoney.com/', // Replace with your API URL
+  baseURL: getGetBackendServerLink(),
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json'
