@@ -18,6 +18,9 @@ const Dashboard = ({}) => {
           </Typography>
         </Box>
       </Grid>
+      <Grid item xs={12} md={12}>
+        <AllTransactionStatusPage isDashboardView={true} />
+      </Grid>
       <Grid item xs={12} md={6}>
         <AllCustomer isDashboardView={true} />
       </Grid>
@@ -26,9 +29,6 @@ const Dashboard = ({}) => {
       </Grid>
       <Grid item xs={12} md={12}>
         <AllBusinessPage isDashboardView={true} />
-      </Grid>
-      <Grid item xs={12} md={12}>
-        <AllTransactionStatusPage isDashboardView={true} />
       </Grid>
     </Grid>
   )
