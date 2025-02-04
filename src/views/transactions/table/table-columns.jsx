@@ -131,7 +131,8 @@ const TableColumn = ({
               header: 'Report',
               accessorKey: '',
               cell: ({ row }) => {
-                return <ReportBtn />
+                const rowId = row.original.id
+                return <ReportBtn rowData={row.original} key={rowId} rowId={rowId} />
               }
             }
           ]
