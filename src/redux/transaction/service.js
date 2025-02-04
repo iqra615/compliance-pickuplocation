@@ -45,3 +45,58 @@ export const transactionCompliaceDecision = payload => {
       return err?.response
     })
 }
+
+export const getReportById = id => {
+  return axiosInstance
+    .get(`transaction/api/report/${id}/pdf`, { responseType: 'blob' })
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getReportSms = id => {
+  return axiosInstance
+    .get(`transaction/api/report/${id}/sms`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getAllAttachments = id => {
+  return axiosInstance
+    .get(`transaction/api/transaction/fetchAllAttachment/${id}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const addTransactionDocument = ({ id, payload }) => {
+  return axiosInstance
+    .put(`transaction/api/transaction/addDocument/${id}`, payload)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getAllTransactionsDocumentTypes = () => {
+  return axiosInstance
+    .get(`lookup/api/transactionIdTypes`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

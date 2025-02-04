@@ -46,3 +46,14 @@ export const updateOtherDocumentByCustomerId = ({ id, payload }) => {
       return err?.response
     })
 }
+
+export const getMinimalCustomById = id => {
+  return axiosInstance
+    .get(`customer/api/${id}/minimal`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

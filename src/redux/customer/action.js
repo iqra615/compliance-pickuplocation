@@ -3,6 +3,7 @@ import {
   customerCompliaceDecision,
   getAllCustomer,
   getfullCustomerById,
+  getMinimalCustomById,
   updateOtherDocumentByCustomerId
 } from './service'
 import toast from 'react-hot-toast'
@@ -70,6 +71,24 @@ export const updateOtherDocumentByCustomerIdAction = createAsyncThunk(
     if (res.status === 200) {
       toast.success('Documents Updated Successful!')
       return res
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const getMinimalCustomByIdAction = createAsyncThunk(
+  'Customer/getMinimalCustomById',
+  async (id, { dispatch, getState, rejectWithValue }) => {
+    const res = await getMinimalCustomById(id)
+    if (res.status === STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
     } else {
       if (res && res.data && res.data?.message) {
         toast.error(res.data.message)

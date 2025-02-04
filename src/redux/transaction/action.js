@@ -1,8 +1,12 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import {
+  addTransactionDocument,
+  getAllAttachments,
   getAllTransaction,
+  getAllTransactionsDocumentTypes,
   getAllTransactionStatus,
   getAllTransactionTypes,
+  getReportById,
   transactionCompliaceDecision
 } from './service'
 import toast from 'react-hot-toast'
@@ -76,6 +80,94 @@ export const transactionCompliaceDecisionAction = createAsyncThunk(
       } else {
         toast.error('Something Went Wrong!')
         return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const getReportByIdAction = createAsyncThunk(
+  'Transactions/getReportById',
+  async (data, { dispatch, getState, rejectWithValue }) => {
+    const res = await getReportById(data)
+    if (res.status == STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const getAllTransactionsAttachmentsAction = createAsyncThunk(
+  'Transactions/getAllAttachments',
+  async (data, { dispatch, getState, rejectWithValue }) => {
+    const res = await getAllAttachments(data)
+    if (res.status === 200) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        if (res && res.data && res.data?.message) {
+          toast.error(res.data.message)
+          return rejectWithValue({ ...res.data.message })
+        } else {
+          toast.error('Something Went Wrong!')
+          return rejectWithValue('Something Went Wrong!')
+        }
+      }
+    }
+  }
+)
+
+export const addTransactionDocumentAction = createAsyncThunk(
+  'Transactions/addTransactionDocument',
+  async (data, { dispatch, getState, rejectWithValue }) => {
+    const res = await addTransactionDocument(data)
+    if (res.status === 200) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        if (res && res.data && res.data?.message) {
+          toast.error(res.data.message)
+          return rejectWithValue({ ...res.data.message })
+        } else {
+          toast.error('Something Went Wrong!')
+          return rejectWithValue('Something Went Wrong!')
+        }
+      }
+    }
+  }
+)
+
+export const getAllTransactionsDocumentTypesAction = createAsyncThunk(
+  'Type/getAllTransactionsDocumentTypes',
+  async (_, { dispatch, getState, rejectWithValue }) => {
+    const res = await getAllTransactionsDocumentTypes()
+    console.log(res, '==response===')
+    if (res.status === 200) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        if (res && res.data && res.data?.message) {
+          toast.error(res.data.message)
+          return rejectWithValue({ ...res.data.message })
+        } else {
+          toast.error('Something Went Wrong!')
+          return rejectWithValue('Something Went Wrong!')
+        }
       }
     }
   }

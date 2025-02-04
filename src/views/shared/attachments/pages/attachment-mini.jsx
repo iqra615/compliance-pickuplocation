@@ -7,6 +7,8 @@ import CloseIcon from '@assets/icons/svgs/close.svg'
 import AddIcon from '@assets/icons/svgs/add.svg'
 import CloseRISvgIcon from '@assets/icons/svgs/close-line.svg'
 import DocumentTypeLabelSelect from '@/components/shared/document-type-label-dropdown'
+import { Modules } from '@/utils/enums/enums'
+import TransactionsDocumentTypeLabelSelect from '@/components/shared/transaction-document-type-label-dropdown'
 const DocumentAttachmentMini = ({
   country = '',
   attachments,
@@ -15,7 +17,8 @@ const DocumentAttachmentMini = ({
   onRemoveAttachment,
   attachmentErrors,
   firstRemoveAllow = true,
-  isMandatory = true
+  isMandatory = true,
+  module = ''
 }) => {
   console.log(attachmentErrors, 'attachmenerro')
   const handleFileUpload = (index, event) => {
@@ -45,25 +48,53 @@ const DocumentAttachmentMini = ({
             style={{ padding: '16px' }}
           >
             <Grid container spacing={5}>
-              <Grid item xs={12} md={4}>
-                <DocumentTypeLabelSelect
-                  isMandatory={isMandatory}
-                  country={country}
-                  label='Document Type'
-                  selectedDocumentType={attachment.type}
-                  onChange={newItem => {
-                    if (newItem) {
-                      onAttachmentChange(index, 'type', newItem.label)
-                    } else {
-                      onAttachmentChange(index, 'type', null)
-                    }
-                  }}
-                  errorMsg={
-                    attachmentErrors[`attachments[${index}].type`] &&
-                    attachmentErrors[`attachments[${index}].type`].message
-                  }
-                />
-              </Grid>
+              {module == Modules.TRANSACTION ? (
+                <>
+                  <Grid item xs={12} md={4}>
+                    <TransactionsDocumentTypeLabelSelect
+                      isMandatory={isMandatory}
+                      country={country}
+                      label='Document Type'
+                      selectedDocumentType={attachment.type}
+                      onChange={newItem => {
+                        if (newItem) {
+                          onAttachmentChange(index, 'type', newItem.label)
+                        } else {
+                          onAttachmentChange(index, 'type', null)
+                        }
+                      }}
+                      errorMsg={
+                        attachmentErrors[`attachments[${index}].type`] &&
+                        attachmentErrors[`attachments[${index}].type`].message
+                      }
+                    />
+                  </Grid>
+                </>
+              ) : (
+                <>
+                  {' '}
+                  <Grid item xs={12} md={4}>
+                    <DocumentTypeLabelSelect
+                      isMandatory={isMandatory}
+                      country={country}
+                      label='Document Type'
+                      selectedDocumentType={attachment.type}
+                      onChange={newItem => {
+                        if (newItem) {
+                          onAttachmentChange(index, 'type', newItem.label)
+                        } else {
+                          onAttachmentChange(index, 'type', null)
+                        }
+                      }}
+                      errorMsg={
+                        attachmentErrors[`attachments[${index}].type`] &&
+                        attachmentErrors[`attachments[${index}].type`].message
+                      }
+                    />
+                  </Grid>
+                </>
+              )}
+
               <Grid item xs={12} md={4}>
                 <Typography variant='body2' sx={{ mb: 1, color: 'black' }}>
                   Description {isMandatory && <span style={{ color: 'red' }}> *</span>}

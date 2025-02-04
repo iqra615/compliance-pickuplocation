@@ -23,11 +23,20 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
             {
               header: 'Account#',
               accessorKey: 'accountNumber',
-              cell: ({ getValue }) => {
-                const value = getValue()
-                return <Typography>{value || ''}</Typography>
+              cell: ({ row }) => {
+                const value = row.original.accountNumber
+                return (
+                  <Typography
+                    component='a'
+                    onClick={() => onCustomerClick(row.original)}
+                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                  >
+                    {value || ''}
+                  </Typography>
+                )
               }
             },
+
             {
               header: 'Type',
               accessorKey: 'express',
@@ -46,17 +55,9 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
             {
               header: 'Customer',
               accessorKey: 'firstName',
-              cell: ({ row }) => {
-                const value = row.original.firstName
-                return (
-                  <Typography
-                    component='a'
-                    onClick={() => onCustomerClick(row.original)}
-                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
-                  >
-                    {value || ''}
-                  </Typography>
-                )
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
               }
             },
 

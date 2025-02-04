@@ -24,3 +24,14 @@ export const businessCompliaceDecision = payload => {
       return err?.response
     })
 }
+
+export const findMinimalBusinessDetailByBusinessId = businessId => {
+  return axiosInstance
+    .get(`customer/api/business/${businessId}/minimal`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

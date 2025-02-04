@@ -4,11 +4,17 @@ import TableColumn from './table-columns'
 import { useEffect, useState } from 'react'
 import CustomerAllInformationModal from '@/views/customer/detail/drawer'
 import BeneficiaryAllInformationModal from '@/views/beneficiary/detail/drawer'
+import AllTransactionSummaryDrawer from '../detail/drawer'
 
 const AllTransacationTable = ({ isDashboardView, data, totalRecords, pagination, onPagination }) => {
   const [customerModal, setCustomerModal] = useState({
     customerId: null,
     isOpen: false
+  })
+
+  const [isTransacationDetailModal, setIsTransactionDetailModal] = useState({
+    data: null,
+    isAll: false
   })
 
   const [beneficiaryModal, setBeneficiaryModal] = useState({
@@ -32,7 +38,22 @@ const AllTransacationTable = ({ isDashboardView, data, totalRecords, pagination,
       })
     }
   }
-  const columns = TableColumn({ onCustomerClick, onBeneficiaryClick, isDashboardView })
+
+  const onTransactionClick = rowData => {
+    if (rowData) {
+      setIsTransactionDetailModal({
+        data: rowData,
+        isAll: true
+      })
+    }
+  }
+
+  const columns = TableColumn({
+    onTransactionClick,
+    onCustomerClick,
+    onBeneficiaryClick,
+    isDashboardView
+  })
   const handleChangePage = newPage => {
     const newPag = {
       ...pagination,
@@ -66,6 +87,20 @@ const AllTransacationTable = ({ isDashboardView, data, totalRecords, pagination,
         handleChangeRowsPerPage={handleChangeRowsPerPage}
         onRowClick={onRowClick}
       />
+
+      {isTransacationDetailModal.isAll && isTransacationDetailModal.data && (
+        <AllTransactionSummaryDrawer
+          open={isTransacationDetailModal.isAll}
+          data={isTransacationDetailModal.data}
+          handleReset={() => {
+            setIsTransactionDetailModal({
+              ...isTransacationDetailModal,
+              isAll: false,
+              data: null
+            })
+          }}
+        />
+      )}
 
       {customerModal?.customerId && customerModal?.isOpen && (
         <CustomerAllInformationModal

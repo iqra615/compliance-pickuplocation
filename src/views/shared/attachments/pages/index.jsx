@@ -8,6 +8,7 @@ import DocumentAttachmentMini from './attachment-mini'
 import { Modules } from '@/utils/enums/enums'
 import { addDocumentByBeneficiaryIdAction } from '@/redux/beneficiary/action'
 import { updateOtherDocumentByCustomerIdAction } from '@/redux/customer/action'
+import { addTransactionDocumentAction } from '@/redux/transaction/action'
 
 const AttachmentUploadTypeDescription = ({ module = '', id = null, onFinish = () => {} }) => {
   const dispatch = useDispatch()
@@ -93,6 +94,15 @@ const AttachmentUploadTypeDescription = ({ module = '', id = null, onFinish = ()
           setIsFormSubmmiting(false)
         }
       })
+    } else if (module == Modules.TRANSACTION) {
+      dispatch(addTransactionDocumentAction(data)).then(res => {
+        if (res?.payload?.status === 200) {
+          setIsFormSubmmiting(false)
+          onFinish(true)
+        } else {
+          setIsFormSubmmiting(false)
+        }
+      })
     }
   }
   const onError = () => {
@@ -138,6 +148,7 @@ const AttachmentUploadTypeDescription = ({ module = '', id = null, onFinish = ()
               onRemoveAttachment={handleRemoveAttachment}
               attachmentErrors={attachmentErrors}
               firstRemoveAllow={false}
+              module={module}
             />
           </Grid>
           <Grid item xs={12} sm={12}>

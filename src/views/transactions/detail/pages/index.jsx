@@ -1,0 +1,205 @@
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CircularProgress,
+  Divider,
+  Grid,
+  TextField,
+  Typography
+} from '@mui/material'
+import { useEffect, useState } from 'react'
+import { useDispatch } from 'react-redux'
+
+import AllReceiptFormat from '@/views/shared/receipt-format'
+
+import CustomerDetailForTransaction from '@/views/shared/otherDetails/customer-detail'
+import BusinessDetailforTransaction from '@/views/shared/otherDetails/business-detail'
+import BeneficiaryDetailforTransaction from '@/views/shared/otherDetails/beneficiary-detail'
+import TransactionAttachmentList from '../../attachments/attachment-list'
+
+const AllTransactionSummary = ({ data }) => {
+  const dispatch = useDispatch()
+  const [isTransactionLoading, setIsTransactionLoading] = useState(true)
+  const [transactionSummaryData, setTransactionSummaryData] = useState(null)
+
+  const [otherData, setOtherData] = useState([
+    {
+      label: 'OM Transaction ID',
+      value: ''
+    },
+    {
+      label: 'Curreny',
+      value: ''
+    },
+    {
+      label: 'Amount',
+      value: ''
+    },
+    {
+      label: 'Source of funds',
+      value: ''
+    }
+  ])
+  const [statusData, setStatusData] = useState([
+    {
+      lable: 'Retrieve transaction',
+      value: 'Transaction found',
+      color: 'green'
+    },
+    {
+      lable: 'Status',
+      value: ''
+    },
+    {
+      lable: 'Compliance Status',
+      value: ''
+    }
+  ])
+
+  useEffect(() => {
+    if (data) {
+      const statusNewData = [
+        {
+          lable: 'Retrieve transaction',
+          value: 'Transaction found',
+          color: 'green'
+        },
+        {
+          lable: 'Status',
+          value: data?.status
+        },
+        {
+          lable: 'Compliance Status',
+          value: data?.complianceStatus
+        }
+      ]
+      const otherData = [
+        {
+          label: 'OM Transaction ID',
+          value: data?.reference
+        },
+        {
+          label: 'Receiver Amount',
+          value: data?.amount
+        },
+        {
+          label: 'Currency',
+          value: data?.currency
+        }
+      ]
+
+      setOtherData(otherData)
+      setStatusData(statusNewData)
+      setIsTransactionLoading(false)
+    }
+  }, [data])
+
+  if (isTransactionLoading)
+    return (
+      <Grid
+        item
+        xs={12}
+        md={12}
+        style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%' }}
+      >
+        <CircularProgress size={24} color='inherit' />
+      </Grid>
+    )
+  return (
+    <>
+      <Grid container spacing={2} className='p-3'>
+        <Grid item xs={12} sm={12}>
+          <Card>
+            <CardHeader
+              sx={{ padding: '8px', backgroundColor: '#F3F4F6' }}
+              title={
+                <Typography variant='h6' sx={{ color: 'black' }}>
+                  Transaction Detail
+                </Typography>
+              }
+            />
+            <Divider />
+            <CardContent>
+              <Grid container spacing={2}>
+                <Grid item xs={12} sm={12} md={12}>
+                  <div className='card mb-1 rounded-xl'>
+                    <div className='card-body'>
+                      <div className='grid grid-cols-3 gap-4 dark:divide-gray-700'>
+                        {statusData.map((stat, index) => (
+                          <div className='flex items-center space-x-3 p-4' key={index}>
+                            <div className='flex-grow text-left'>
+                              <span className='block text-sm text-gray-500 dark:text-gray-400'>{stat.lable}</span>
+                              <div className='flex items-center'>
+                                <span style={{ color: stat?.color ? stat?.color : '#FFA500', fontWeight: 'bold' }}>
+                                  {stat.value}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </Grid>
+                <Grid item xs={12} sm={12} md={12}>
+                  <div className='card mb-1 rounded-xl'>
+                    <div className='card-body'>
+                      <div className='grid grid-cols-3 gap-4 dark:divide-gray-700'>
+                        {otherData.map((stat, index) => (
+                          <div className='flex items-center space-x-3 p-4' key={index}>
+                            <div className='flex-grow text-left'>
+                              <span className='block text-sm text-gray-500 dark:text-gray-400'>{stat.label}</span>
+                              <div className='flex items-center'>
+                                <span style={{ color: 'black', fontWeight: 'bold' }}>{stat.value}</span>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </Grid>
+              </Grid>
+            </CardContent>
+          </Card>
+        </Grid>
+
+        {data?.customerId && (
+          <Grid item xs={12} sm={12}>
+            <CustomerDetailForTransaction customerId={data.customerId} />
+          </Grid>
+        )}
+        {data?.businessId && (
+          <Grid item xs={12} sm={12}>
+            <BusinessDetailforTransaction businessId={data.businessId} />
+          </Grid>
+        )}
+        {data?.beneficiaryId && (
+          <Grid item xs={12} sm={12}>
+            <BeneficiaryDetailforTransaction beneficiaryId={data.beneficiaryId} />
+          </Grid>
+        )}
+        <Grid
+          item
+          xs={12}
+          sm={12}
+          sx={{
+            paddingLeft: '5px'
+          }}
+        >
+          <TransactionAttachmentList transactionId={data?.id} />
+        </Grid>
+        {/* <Grid item xs={12} sm={12}>
+          <Grid container spacing={2} className='mt-3'>
+            <AllReceiptFormat transactionId={data?.id} />
+          </Grid>
+        </Grid> */}
+      </Grid>
+    </>
+  )
+}
+
+export default AllTransactionSummary

@@ -1,11 +1,17 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Typography } from '@mui/material'
+import { Button, Typography } from '@mui/material'
 import ComplianceStatusDropDown from '@/components/shared/compliance-status-selection'
 import { getAllComplianceStatusAction } from '@/redux/lookup/action'
 import { useDispatch } from 'react-redux'
 import { Modules } from '@/utils/enums/enums'
+import ReportBtn from '@/components/shared/reportbtn'
 
-const TableColumn = ({ onCustomerClick = () => {}, onBeneficiaryClick = () => {}, isDashboardView }) => {
+const TableColumn = ({
+  onTransactionClick = () => {},
+  onCustomerClick = () => {},
+  onBeneficiaryClick = () => {},
+  isDashboardView
+}) => {
   const [complianceStatusState, setComplianceStatusState] = useState([])
   const dispatch = useDispatch()
   useEffect(() => {
@@ -24,9 +30,17 @@ const TableColumn = ({ onCustomerClick = () => {}, onBeneficiaryClick = () => {}
             {
               header: 'Transaction#',
               accessorKey: 'reference',
-              cell: ({ getValue }) => {
-                const value = getValue()
-                return <Typography>{value || ''}</Typography>
+              cell: ({ row }) => {
+                const value = row.original.reference
+                return (
+                  <Typography
+                    component='a'
+                    onClick={() => onTransactionClick(row.original)}
+                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                  >
+                    {value || ''}
+                  </Typography>
+                )
               }
             },
             {
@@ -112,15 +126,30 @@ const TableColumn = ({ onCustomerClick = () => {}, onBeneficiaryClick = () => {}
                   <ComplianceStatusDropDown module={Modules.TRANSACTION} key={rowId} id={rowId} defaultvalue={value} />
                 )
               }
+            },
+            {
+              header: 'Report',
+              accessorKey: '',
+              cell: ({ row }) => {
+                return <ReportBtn />
+              }
             }
           ]
         : [
             {
               header: 'Transaction#',
               accessorKey: 'reference',
-              cell: ({ getValue }) => {
-                const value = getValue()
-                return <Typography>{value || ''}</Typography>
+              cell: ({ row }) => {
+                const value = row.original.reference
+                return (
+                  <Typography
+                    component='a'
+                    onClick={() => onTransactionClick(row.original)}
+                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                  >
+                    {value || ''}
+                  </Typography>
+                )
               }
             },
             {
@@ -173,6 +202,14 @@ const TableColumn = ({ onCustomerClick = () => {}, onBeneficiaryClick = () => {}
                 return (
                   <ComplianceStatusDropDown module={Modules.TRANSACTION} key={rowId} id={rowId} defaultvalue={value} />
                 )
+              }
+            },
+            {
+              header: 'Report',
+              accessorKey: '',
+              cell: ({ row }) => {
+                const rowId = row.original.id
+                return <ReportBtn rowData={row.original} key={rowId} rowId={rowId} />
               }
             }
           ],
