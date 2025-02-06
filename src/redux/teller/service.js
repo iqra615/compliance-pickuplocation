@@ -13,3 +13,15 @@ export const getAllTellerSuspiciousReports = data => {
       return err?.response
     })
 }
+
+export const getFullTellerDetail = id => {
+  return axiosInstance
+    .get(`teller/api/${id}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+;/api/

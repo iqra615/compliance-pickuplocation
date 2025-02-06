@@ -5,6 +5,7 @@ import { getAllComplianceStatusAction } from '@/redux/lookup/action'
 import { useDispatch } from 'react-redux'
 import { Modules } from '@/utils/enums/enums'
 import ReportBtn from '@/components/shared/reportbtn'
+import { formatNumber } from '@/utils/contants/constants'
 
 const TableColumn = ({
   onTransactionClick = () => {},
@@ -80,15 +81,24 @@ const TableColumn = ({
               accessorKey: 'amount',
               cell: ({ getValue }) => {
                 const value = getValue()
-                return <Typography>{value || ''}</Typography>
+                return <Typography>{formatNumber(value) || ''}</Typography>
               }
             },
+
             {
               header: 'Currency',
               accessorKey: 'currency',
               cell: ({ getValue }) => {
                 const value = getValue()
                 return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Commission',
+              accessorKey: 'commission',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{formatNumber(value) || ''}</Typography>
               }
             },
             {
@@ -110,6 +120,14 @@ const TableColumn = ({
             {
               header: 'Status',
               accessorKey: 'status',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Compliance Reasons',
+              accessorKey: 'complianceReasons',
               cell: ({ getValue }) => {
                 const value = getValue()
                 return <Typography>{value || ''}</Typography>
@@ -183,6 +201,55 @@ const TableColumn = ({
                     {value || ''}
                   </Typography>
                 )
+              }
+            },
+            {
+              header: 'Amount',
+              accessorKey: 'amount',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{formatNumber(value) || ''}</Typography>
+              }
+            },
+
+            {
+              header: 'Currency',
+              accessorKey: 'currency',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Commission',
+              accessorKey: 'commission',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{formatNumber(value) || ''}</Typography>
+              }
+            },
+            {
+              header: 'Date',
+              accessorKey: 'date',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Type',
+              accessorKey: 'typeText',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
+              }
+            },
+            {
+              header: 'Status',
+              accessorKey: 'status',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || ''}</Typography>
               }
             },
             {

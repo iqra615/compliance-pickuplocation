@@ -1,4 +1,4 @@
-import { Box, Button, CircularProgress, Grid, InputLabel, MenuItem, Select, TextField } from '@mui/material'
+import { Box, Button, CircularProgress, Grid, IconButton, InputLabel, MenuItem, Select, TextField } from '@mui/material'
 import ArrowDownIcon from '@assets/icons/svgs/arrow-down-small.svg'
 import { useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
@@ -20,6 +20,30 @@ const ComplianceDecisionDetail = ({ isFinalSubmiting, data, complianceStatus, on
     }
     onFinish(status, notes)
   }
+
+  const renderStatusIcon = status => {
+    const statusColors = {
+      Approved: 'green',
+      OnHold: 'orange',
+      Rejected: 'red',
+      Pending: 'orange'
+    }
+
+    return (
+      <IconButton
+        sx={{
+          backgroundColor: statusColors[status],
+          width: 15,
+          height: 15,
+          borderRadius: '50%',
+          display: 'inline-flex',
+          justifyContent: 'center',
+          alignItems: 'center'
+        }}
+      />
+    )
+  }
+
   return (
     <>
       <Grid container spacing={5} sx={{ p: '15px' }}>
@@ -43,7 +67,10 @@ const ComplianceDecisionDetail = ({ isFinalSubmiting, data, complianceStatus, on
             {complianceStatus.map((value, index) => {
               return (
                 <MenuItem key={index} value={value}>
-                  {value}
+                  <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                    {renderStatusIcon(value)}
+                    <Box sx={{ ml: 1 }}>{value}</Box>
+                  </Box>
                 </MenuItem>
               )
             })}

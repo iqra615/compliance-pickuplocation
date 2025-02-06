@@ -1,5 +1,5 @@
 import { getAllComplianceStatusAction } from '@/redux/lookup/action'
-import { MenuItem, Select } from '@mui/material'
+import { Box, IconButton, MenuItem, Select } from '@mui/material'
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import ArrowDownIcon from '@assets/icons/svgs/arrow-down-small.svg'
@@ -86,6 +86,30 @@ const ComplianceStatusDropDown = ({ id, module, defaultvalue = '' }) => {
       })
     }
   }
+
+  const renderStatusIcon = status => {
+    const statusColors = {
+      Approved: 'green',
+      OnHold: 'orange',
+      Rejected: 'red',
+      Pending: 'orange'
+    }
+
+    return (
+      <IconButton
+        sx={{
+          backgroundColor: statusColors[status],
+          width: 15,
+          height: 15,
+          borderRadius: '50%',
+          display: 'inline-flex',
+          justifyContent: 'center',
+          alignItems: 'center'
+        }}
+      />
+    )
+  }
+
   return (
     <>
       <Select
@@ -104,7 +128,10 @@ const ComplianceStatusDropDown = ({ id, module, defaultvalue = '' }) => {
         {complianceStatus.map((value, index) => {
           return (
             <MenuItem key={index} value={value}>
-              {value}
+              <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                {renderStatusIcon(value)}
+                <Box sx={{ ml: 1 }}>{value}</Box>
+              </Box>
             </MenuItem>
           )
         })}

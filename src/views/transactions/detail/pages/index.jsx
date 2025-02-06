@@ -19,6 +19,7 @@ import CustomerDetailForTransaction from '@/views/shared/otherDetails/customer-d
 import BusinessDetailforTransaction from '@/views/shared/otherDetails/business-detail'
 import BeneficiaryDetailforTransaction from '@/views/shared/otherDetails/beneficiary-detail'
 import TransactionAttachmentList from '../../attachments/attachment-list'
+import TellerDetail from '@/views/shared/otherDetails/teller-detail'
 
 const AllTransactionSummary = ({ data }) => {
   const dispatch = useDispatch()
@@ -172,6 +173,12 @@ const AllTransactionSummary = ({ data }) => {
             <CustomerDetailForTransaction customerId={data.customerId} />
           </Grid>
         )}
+        {data?.customerId && (
+          <Grid item xs={12} sm={12}>
+            <TellerDetail tellerId={data?.createBy} />
+          </Grid>
+        )}
+
         {data?.businessId && (
           <Grid item xs={12} sm={12}>
             <BusinessDetailforTransaction businessId={data.businessId} />
