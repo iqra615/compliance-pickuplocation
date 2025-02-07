@@ -24,4 +24,3 @@ export const getFullTellerDetail = id => {
       return err?.response
     })
 }
-;/api/

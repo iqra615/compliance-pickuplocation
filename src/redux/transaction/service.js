@@ -100,3 +100,25 @@ export const getAllTransactionsDocumentTypes = () => {
       return err?.response
     })
 }
+
+export const getReceiveMoneyTransacton = id => {
+  return axiosInstance
+    .get(`transaction/api/receiveMoney/findById/${id}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getSendMoneyTransacton = id => {
+  return axiosInstance
+    .get(`transaction/api/sendMoney/${id}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

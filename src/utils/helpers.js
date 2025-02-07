@@ -43,3 +43,44 @@ export const logoutV1 = () => {
 
   window.location.href = '/login'
 }
+
+export const getStatusColor = status => {
+  switch (status) {
+    case 'OnHold':
+      return 'red'
+    case 'Available':
+      return 'yellow'
+    case 'Completed':
+      return 'green'
+    case 'Cancelled':
+      return 'red'
+    case 'Refunded':
+      return 'red'
+    default:
+      return ''
+  }
+}
+
+export const getComplianceStatusColor = status => {
+  switch (status) {
+    case 'Pending':
+      return 'red'
+    case 'Rejected':
+      return 'red'
+    case 'OnHold':
+      return 'red'
+    case 'Approved':
+      return 'green'
+    //all lower
+    case 'pending':
+      return 'red'
+    case 'rejected':
+      return 'red'
+    case 'onhold':
+      return 'red'
+    case 'approved':
+      return 'green'
+    default:
+      return ''
+  }
+}

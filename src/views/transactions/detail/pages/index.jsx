@@ -20,6 +20,9 @@ import BusinessDetailforTransaction from '@/views/shared/otherDetails/business-d
 import BeneficiaryDetailforTransaction from '@/views/shared/otherDetails/beneficiary-detail'
 import TransactionAttachmentList from '../../attachments/attachment-list'
 import TellerDetail from '@/views/shared/otherDetails/teller-detail'
+import { TransactionTypeEnum } from '@/utils/enums/enums'
+import SendMoneyTransactionDetail from '../type-based-detail/send-meney'
+import ReceiveMoneyTransactionDetail from '../type-based-detail/receive-money'
 
 const AllTransactionSummary = ({ data }) => {
   const dispatch = useDispatch()
@@ -112,7 +115,7 @@ const AllTransactionSummary = ({ data }) => {
   return (
     <>
       <Grid container spacing={2} className='p-3'>
-        <Grid item xs={12} sm={12}>
+        {/* <Grid item xs={12} sm={12}>
           <Card>
             <CardHeader
               sx={{ padding: '8px', backgroundColor: '#F3F4F6' }}
@@ -166,18 +169,28 @@ const AllTransactionSummary = ({ data }) => {
               </Grid>
             </CardContent>
           </Card>
-        </Grid>
-
+        </Grid> */}
+        {(data?.type == TransactionTypeEnum.SEND_BANK_TRANSFER ||
+          data?.type == TransactionTypeEnum.SEND_CASH_PICKUP) && (
+          <Grid item xs={12} sm={12}>
+            <SendMoneyTransactionDetail transactionId={data.id} />
+          </Grid>
+        )}
+        {data?.type == TransactionTypeEnum.RECEIVE_CASH && (
+          <Grid item xs={12} sm={12}>
+            <ReceiveMoneyTransactionDetail transactionId={data.id} />
+          </Grid>
+        )}
         {data?.customerId && (
           <Grid item xs={12} sm={12}>
             <CustomerDetailForTransaction customerId={data.customerId} />
           </Grid>
         )}
-        {data?.customerId && (
+        {/* {data?.createdBy && (
           <Grid item xs={12} sm={12}>
-            <TellerDetail tellerId={data?.createBy} />
+            <TellerDetail tellerId={data?.createdBy} />
           </Grid>
-        )}
+        )} */}
 
         {data?.businessId && (
           <Grid item xs={12} sm={12}>

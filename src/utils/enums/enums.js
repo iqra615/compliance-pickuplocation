@@ -9,3 +9,9 @@ export const Modules = {
   BENEFICIARY: 3,
   BUSINESS: 4
 }
+
+export const TransactionTypeEnum = {
+  SEND_CASH_PICKUP: 'SEND_CASH_PICKUP',
+  SEND_BANK_TRANSFER: 'SEND_BANK_TRANSFER',
+  RECEIVE_CASH: 'RECEIVE_CASH'
+}
