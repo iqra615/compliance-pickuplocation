@@ -1,6 +1,6 @@
 import { getReceiveMoneyTransactonAction } from '@/redux/transaction/action'
 import { getComplianceStatusColor, getStatusColor } from '@/utils/helpers'
-import { Card, CardContent, CardHeader, Divider, Grid, Typography } from '@mui/material'
+import { Card, CardContent, CardHeader, CircularProgress, Divider, Grid, Typography } from '@mui/material'
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 
@@ -74,6 +74,20 @@ const ReceiveMoneyTransactionDetail = ({ transactionId }) => {
               }
             />
             <Divider />
+            {isTransactionLoading && (
+              <CardContent>
+                <Grid container spacing={2}>
+                  <Grid
+                    item
+                    xs={12}
+                    md={12}
+                    style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%' }}
+                  >
+                    <CircularProgress size={24} color='inherit' />
+                  </Grid>
+                </Grid>{' '}
+              </CardContent>
+            )}
             <CardContent>
               <Grid container spacing={2}>
                 <Grid item xs={12} sm={12} md={12}>

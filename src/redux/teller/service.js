@@ -16,11 +16,11 @@ export const getAllTellerSuspiciousReports = data => {
 
 export const getFullTellerDetail = id => {
   return axiosInstance
-    .get(`teller/api/${id}`)
-    .then(res => {
-      return res
+    .get(`teller/api/minimum`, {
+      headers: {
+        parent: id
+      }
     })
-    .catch(err => {
-      return err?.response
-    })
+    .then(res => res)
+    .catch(err => err?.response)
 }

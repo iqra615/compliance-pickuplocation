@@ -5,19 +5,19 @@ import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { getAMLDocumentByCustomerIdAction } from '@/redux/customer/action'
 
-const AMLReportBtn = ({ rowData, rowId = null }) => {
+const AMLReportBtn = ({ fileName = '', requesterId = null }) => {
   const [isPdfDownload, setIsPdfDownload] = useState(false)
 
   const dispatch = useDispatch()
   const handlePdfBtnClick = () => {
     setIsPdfDownload(true)
-    dispatch(getAMLDocumentByCustomerIdAction(rowId)).then(res => {
+    dispatch(getAMLDocumentByCustomerIdAction(requesterId)).then(res => {
       if (res?.payload?.status == 200) {
         const pdfData = res?.payload?.data
         if (pdfData instanceof Blob) {
           const link = document.createElement('a')
           link.href = URL.createObjectURL(pdfData)
-          link.download = `${rowData?.accountNumber}_AML_report.pdf`
+          link.download = `${fileName}_AML_report.pdf`
           link.click()
         } else {
           console.error('Unexpected response format: not a Blob')

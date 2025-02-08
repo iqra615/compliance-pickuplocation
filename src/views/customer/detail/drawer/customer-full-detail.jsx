@@ -11,32 +11,32 @@ import {
   Modal,
   Chip,
   CircularProgress,
-  Box
+  Box,
+  CardHeader,
+  Divider
 } from '@mui/material'
 import AttachmentIcon from '@assets/icons/svgs/attachment.svg'
-import { getFullCustomerByIdAction } from '@/redux/customer/action'
+import { getCustomerAttachmentsAction, getFullCustomerByIdAction } from '@/redux/customer/action'
 import { useDispatch } from 'react-redux'
 import { useSelector } from 'react-redux'
 import AttachmentUploadModal from '@/views/shared/attachments/modal'
 import { Modules } from '@/utils/enums/enums'
-const CustomerAllInformationDetail = ({ customerId }) => {
+import AttachmentList from '@/views/shared/attachments/list'
+import AMLReportBtn from '../../ui/aml-report-btn'
+import TellerDetail from '@/views/shared/otherDetails/teller-detail'
+const CustomerAllInformationDetail = ({ createdBy = null, customerId }) => {
   const dispatch = useDispatch()
   const [isCustomerLoading, setIsCustomerLoading] = useState(false)
   const [customerData, setCustomerData] = useState({})
 
-  const [uploadDocument, setUploadDocument] = useState({
-    isUpload: false,
-    customerId: null
-  })
+  const [attachment, setAttachments] = useState([])
 
-  const onAddDocumentsClicked = id => {
-    console.log('here', id)
-    setUploadDocument({
-      customerId: id,
-      isUpload: true
-    })
+  const fetchDocuments = async () => {
+    const res = await dispatch(getCustomerAttachmentsAction(customerId))
+    if (res?.payload?.status === 200) {
+      setAttachments(res?.payload?.data || [])
+    }
   }
-
   const fetchCustomerData = async customerId => {
     try {
       setIsCustomerLoading(true)
@@ -45,6 +45,7 @@ const CustomerAllInformationDetail = ({ customerId }) => {
         setCustomerData({
           ...res.payload
         })
+        setAttachments(res?.payload?.documents || [])
       }
       setIsCustomerLoading(false)
     } catch (e) {}
@@ -57,6 +58,43 @@ const CustomerAllInformationDetail = ({ customerId }) => {
   }, [customerId])
   console.log(customerId, 'sfsd')
 
+  const customerDetails = [
+    { key: 'firstName', label: 'First Name', value: customerData?.firstName },
+    { key: 'lastName', label: 'Last Name', value: customerData?.lastName },
+    { key: 'dateOfBirth', label: 'Date of Birth', value: customerData?.dateOfBirth },
+    { key: 'placeOfBirth', label: 'Place of Birth', value: customerData?.placeOfBirth },
+    { key: 'gender', label: 'Gender', value: customerData?.gender },
+    { key: 'nationality', label: 'Nationality', value: customerData?.nationality },
+    { key: 'contactNo', label: 'Contact Number', value: customerData?.contactNumber },
+    { key: 'email', label: 'Email', value: customerData?.email || 'Not Available' },
+    { key: 'postalCode', label: 'Postal Code', value: customerData?.postalCode },
+    { key: 'occupation', label: 'Occupation', value: customerData?.occupation },
+    { key: 'occupationDetail', label: 'Occupation Details', value: customerData?.occupationDetails },
+    { key: 'address', label: 'Address', value: customerData?.address }
+  ]
+
+  const idDocumentDetails = customerData?.idDocument
+    ? [
+        { key: 'idDocType', label: 'ID Document Type', value: customerData?.idDocument?.type },
+        { key: 'idOocNum', label: 'ID Document Number', value: customerData?.idDocument?.idNumber },
+        { key: 'placeOfBirth', label: 'Place of Issue', value: customerData?.idDocument?.placeIssue },
+        { key: 'issueDate', label: 'Issue Date', value: customerData?.idDocument?.issueDate },
+        { key: 'expiryDate', label: 'Expiry Date', value: customerData?.idDocument?.expiryDate }
+      ]
+    : []
+
+  const getSmGridSize = key => {
+    switch (key) {
+      case 'email':
+        return 6
+      case 'address':
+        return 12
+      case 'idDocType':
+        return 6
+      default:
+        return 4
+    }
+  }
   if (isCustomerLoading)
     return (
       <Grid
@@ -73,324 +111,129 @@ const CustomerAllInformationDetail = ({ customerId }) => {
   return (
     <>
       <div className='p-2'>
-        {/* Personal Information */}
-        <Grid container spacing={2} className='mt-4'>
-          <Grid item xs={12} sm={6}>
-            <TextField
-              size='small'
-              fullWidth
-              label='First Name'
-              value={customerData?.firstName || ''}
-              InputProps={{ readOnly: true }}
-            />
-          </Grid>
-          <Grid item xs={12} sm={6}>
-            <TextField
-              size='small'
-              fullWidth
-              label='Last Name'
-              value={customerData?.lastName || ''}
-              InputProps={{ readOnly: true }}
-            />
-          </Grid>
-        </Grid>
-        <Grid container spacing={2} className='mt-4'>
-          <Grid item xs={12} sm={6}>
-            <TextField
-              size='small'
-              fullWidth
-              label='Date of Birth'
-              value={customerData?.dateOfBirth || ''}
-              InputProps={{ readOnly: true }}
-            />
-          </Grid>
-          <Grid item xs={12} sm={6}>
-            <TextField
-              size='small'
-              fullWidth
-              label='Place of Birth'
-              value={customerData?.placeOfBirth || ''}
-              InputProps={{ readOnly: true }}
-            />
-          </Grid>
-        </Grid>
-        <Grid container spacing={2} className='mt-4'>
-          <Grid item xs={12} sm={6}>
-            <TextField
-              size='small'
-              fullWidth
-              label='Gender'
-              value={customerData?.gender || ''}
-              InputProps={{ readOnly: true }}
-            />
-          </Grid>
-          <Grid item xs={12} sm={6}>
-            <TextField
-              size='small'
-              fullWidth
-              label='Nationality'
-              value={customerData?.nationality || ''}
-              InputProps={{ readOnly: true }}
-            />
-          </Grid>
-        </Grid>
-
-        {/* Contact Information */}
-        <Grid container spacing={2} className='mt-4'>
-          <Grid item xs={12} sm={6}>
-            <TextField
-              size='small'
-              fullWidth
-              label='Email'
-              value={customerData?.email || 'Not Available'}
-              InputProps={{ readOnly: true }}
-            />
-          </Grid>
-          <Grid item xs={12} sm={6}>
-            <TextField
-              size='small'
-              fullWidth
-              label='Contact Number'
-              value={customerData?.contactNumber || ''}
-              InputProps={{ readOnly: true }}
-            />
-          </Grid>
-        </Grid>
-        <Grid container spacing={2} className='mt-4'>
-          <Grid item xs={12} sm={6}>
-            <TextField
-              size='small'
-              fullWidth
-              label='Address'
-              value={customerData?.address || ''}
-              InputProps={{ readOnly: true }}
-            />
-          </Grid>
-          <Grid item xs={12} sm={6}>
-            <TextField
-              size='small'
-              fullWidth
-              label='Postal Code'
-              value={customerData?.postalCode || ''}
-              InputProps={{ readOnly: true }}
-            />
-          </Grid>
-        </Grid>
-
-        {/* Occupation Information */}
-        <Grid container spacing={2} className='mt-4'>
-          <Grid item xs={12} sm={6}>
-            <TextField
-              size='small'
-              fullWidth
-              label='Occupation'
-              value={customerData?.occupation || ''}
-              InputProps={{ readOnly: true }}
-            />
-          </Grid>
-          <Grid item xs={12} sm={6}>
-            <TextField
-              size='small'
-              fullWidth
-              label='Occupation Details'
-              value={customerData?.occupationDetails || ''}
-              InputProps={{ readOnly: true }}
-            />
-          </Grid>
-        </Grid>
-
-        {!customerData?.express && (
-          <>
-            <Grid container spacing={2} className='mt-4'>
-              <Grid item xs={12}>
-                <TextField
-                  size='small'
-                  fullWidth
-                  label='ID Document Type'
-                  value={customerData?.idDocument?.type || ''}
-                  InputProps={{ readOnly: true }}
-                />
-              </Grid>
+        <Grid container spacing={2}>
+          {createdBy && (
+            <Grid item xs={12} sm={12}>
+              <TellerDetail tellerId={createdBy} />
             </Grid>
+          )}
+          <Grid item xs={12}>
+            <Card>
+              <CardHeader
+                sx={{ padding: '8px', backgroundColor: '#F3F4F6' }}
+                title={<Typography variant='h6'>Customer Information</Typography>}
+                action={
+                  <>
+                    <AMLReportBtn requesterId={customerId} fileName={customerData?.firstName} />
+                  </>
+                }
+              />
+              <Divider />
 
-            {/* ID Document Information */}
-            <Grid container spacing={2} className='mt-4'>
-              <Grid item xs={12} sm={6}>
-                <TextField
-                  size='small'
-                  fullWidth
-                  label='ID Document Number'
-                  value={customerData?.idDocument?.idNumber || ''}
-                  InputProps={{ readOnly: true }}
-                />
-              </Grid>
-              <Grid item xs={12} sm={6}>
-                <TextField
-                  size='small'
-                  fullWidth
-                  label='Place of Issue'
-                  value={customerData?.idDocument?.placeIssue || ''}
-                  InputProps={{ readOnly: true }}
-                />
-              </Grid>
-            </Grid>
-
-            <Grid container spacing={2} className='mt-4'>
-              <Grid item xs={12} sm={6}>
-                <TextField
-                  size='small'
-                  fullWidth
-                  label='Issue Date'
-                  value={customerData?.idDocument?.issueDate || ''}
-                  InputProps={{ readOnly: true }}
-                />
-              </Grid>
-              <Grid item xs={12} sm={6}>
-                <TextField
-                  size='small'
-                  fullWidth
-                  label='Expiry Date'
-                  value={customerData?.idDocument?.expiryDate || ''}
-                  InputProps={{ readOnly: true }}
-                />
-              </Grid>
-
-              <Grid container spacing={2} className='mt-4'>
-                <Grid item xs={12}>
-                  <Typography variant='h6' gutterBottom>
-                    ID Document
-                  </Typography>
-                  <div
-                    className='flex items-center gap-4 border p-2 rounded-lg shadow-sm w-full' // Full width
-                    style={{ width: '100%' }} // Ensures full width
-                  >
-                    <div>
-                      <AttachmentIcon width={'25px'} height={'25px'} />
-                    </div>
-                    <div className='flex justify-between items-center gap-4 is-full w-full'>
-                      {' '}
-                      {/* Full width for content */}
-                      <Typography className='font-medium' color='text.primary'>
-                        {customerData?.idDocument?.type}
-                      </Typography>
-                      <Chip
-                        label={`View Document`}
-                        variant='tonal'
-                        size='small'
-                        onClick={() => window.open(customerData?.idDocument?.link, '_blank')}
-                      />
-                    </div>
-                  </div>
-                </Grid>
-              </Grid>
-            </Grid>
-          </>
-        )}
-
-        <Grid item xs={12}>
-          <Grid container spacing={2} className='mt-4'>
-            {customerData?.documents?.length == 0 && (
-              <Grid item xs={12}>
-                <Grid container spacing={2} mt={5}>
-                  <Grid xs={12}>
-                    <div
-                      className='flex items-center gap-4 border p-2 rounded-lg shadow-sm w-full' // Full width
-                      style={{ width: '100%' }} // Ensures full width
-                    >
-                      <div className='flex justify-between items-center gap-4 is-full w-full'>
-                        <Typography className='font-medium' color='text.primary'>
-                          Documents Not Available
-                        </Typography>
-                        <Button
-                          onClick={() => {
-                            onAddDocumentsClicked(customerData.id)
-                          }}
-                          variant='contained'
-                          size='small'
-                          sx={{
-                            height: '25px',
-                            borderRadius: '8px'
-                          }}
-                        >
-                          Add Documents
-                        </Button>
-                      </div>
-                    </div>
+              <CardContent>
+                <Grid container spacing={2}>
+                  <Grid container item spacing={2} xs={12}>
+                    {customerDetails.map((detail, index) => (
+                      <Grid item xs={12} sm={getSmGridSize(detail.key)} md={getSmGridSize(detail.key)} key={index}>
+                        <div className='card mb-1 rounded-xl'>
+                          <div className='card-body'>
+                            <div className='flex items-center space-x-3 p-2'>
+                              <div className='flex-grow text-left'>
+                                <span className='block text-sm text-gray-500 dark:text-gray-400'>{detail.label}</span>
+                                <div className='flex items-center'>
+                                  <span
+                                    style={{
+                                      color: detail?.color ? detail?.color : 'black',
+                                      fontWeight: 'bold'
+                                    }}
+                                  >
+                                    {detail.value || 'N/A'}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </Grid>
+                    ))}
                   </Grid>
-                </Grid>
-              </Grid>
-            )}
-            <Grid container spacing={2}>
-              {customerData?.documents?.length != 0 && (
-                <Grid item xs={12}>
-                  <Box display='flex' justifyContent='space-between' alignItems='center'>
-                    <Typography variant='h6' gutterBottom>
-                      Documents
-                    </Typography>
-                    <Button
-                      onClick={() => {
-                        onAddDocumentsClicked(customerData.id)
-                      }}
-                      variant='contained'
-                      size='small'
-                      sx={{
-                        height: '25px', // Adjust height as needed
-                        borderRadius: '8px' // Set the desired border radius
-                      }}
-                    >
-                      Add More Documents
-                    </Button>
-                  </Box>
-                </Grid>
-              )}
 
-              <Grid item xs={12}>
-                {customerData?.documents?.map((document, i) => (
-                  <div
-                    key={i}
-                    className='flex items-center gap-4 border p-2 rounded-lg shadow-sm w-full' // Full width
-                    style={{ width: '100%' }} // Ensures full width
-                  >
-                    <div>
-                      <AttachmentIcon width={'25px'} height={'25px'} />
-                    </div>
-                    <div className='flex justify-between items-center gap-4 is-full w-full'>
-                      <Typography className='font-medium' color='text.primary'>
-                        {document.type}
+                  {idDocumentDetails.length > 0 && (
+                    <>
+                      <Grid container item spacing={2} xs={12}>
+                        {idDocumentDetails.map((detail, index) => (
+                          <Grid item xs={12} sm={getSmGridSize(detail.key)} md={getSmGridSize(detail.key)} key={index}>
+                            <div className='card mb-1 rounded-xl'>
+                              <div className='card-body'>
+                                <div className='flex items-center space-x-3 p-2'>
+                                  <div className='flex-grow text-left'>
+                                    <span className='block text-sm text-gray-500 dark:text-gray-400'>
+                                      {detail.label}
+                                    </span>
+                                    <div className='flex items-center'>
+                                      <span
+                                        style={{
+                                          color: detail?.color ? detail?.color : 'black',
+                                          fontWeight: 'bold'
+                                        }}
+                                      >
+                                        {detail.value || 'N/A'}
+                                      </span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </Grid>
+                        ))}
+                      </Grid>
+                    </>
+                  )}
+                  {idDocumentDetails.length > 0 && (
+                    <Grid item xs={12}>
+                      <Typography variant='h6' gutterBottom>
+                        ID Documents
                       </Typography>
-                      <div>
-                        <Chip
-                          label={`View`}
-                          color={'primary'}
-                          size='small'
-                          onClick={() => window.open(document.link, '_blank')}
-                        />
+                      <div
+                        className='flex items-center gap-4 border p-2 rounded-lg shadow-sm w-full' // Full width
+                        style={{ width: '100%' }}
+                      >
+                        <div>
+                          <AttachmentIcon width={'25px'} height={'25px'} />
+                        </div>
+                        <div className='flex justify-between items-center gap-4 is-full w-full'>
+                          <Typography className='font-medium' color='text.primary'>
+                            {customerData?.idDocument?.type}
+                          </Typography>
+                          <div>
+                            <Chip
+                              label={`View`}
+                              color={'primary'}
+                              size='small'
+                              onClick={() => window.open(document.link, '_blank')}
+                            />
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                ))}
-              </Grid>
-            </Grid>
+                    </Grid>
+                  )}
+                  <Grid item xs={12}>
+                    <Divider />
+                  </Grid>
+                  <AttachmentList
+                    onFinalFinish={() => {
+                      fetchDocuments()
+                    }}
+                    documents={attachment}
+                    module={Modules.CUSTOMER}
+                    requeserId={customerId}
+                  />
+                </Grid>
+              </CardContent>
+            </Card>
           </Grid>
         </Grid>
       </div>
-      {uploadDocument.isUpload && uploadDocument.customerId && (
-        <AttachmentUploadModal
-          id={uploadDocument.customerId}
-          open={uploadDocument.isUpload}
-          module={Modules.CUSTOMER}
-          title='Upload Documents'
-          onFinish={hasSubmited => {
-            if (hasSubmited) {
-              fetchCustomerData(uploadDocument.customerId)
-            }
-            setUploadDocument({
-              isUpload: false,
-              customerId: null
-            })
-          }}
-        />
-      )}
     </>
   )
 }

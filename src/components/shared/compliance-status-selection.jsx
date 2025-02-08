@@ -19,6 +19,7 @@ const ComplianceStatusDropDown = ({ id, module, defaultvalue = '' }) => {
   const [newStatus, setnewStatus] = useState('')
   const dispatch = useDispatch()
 
+  const isDisabled = module == Modules.TRANSACTION && (defaultvalue == 'Approved' || selectedValue == 'Approved')
   const handleChange = e => {
     const newValue = e.target.value
     setnewStatus(newValue)
@@ -115,7 +116,7 @@ const ComplianceStatusDropDown = ({ id, module, defaultvalue = '' }) => {
       <Select
         value={selectedValue}
         defaultValue={defaultvalue}
-        disabled={defaultvalue == 'Approved' || selectedValue == 'Approved'}
+        disabled={isDisabled}
         onChange={handleChange}
         size='small'
         sx={{

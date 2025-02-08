@@ -4,6 +4,7 @@ import ComplianceStatusDropDown from '@/components/shared/compliance-status-sele
 import { getAllComplianceStatusAction } from '@/redux/lookup/action'
 import { useDispatch } from 'react-redux'
 import { Modules } from '@/utils/enums/enums'
+import AMLReportBtn from '@/views/customer/ui/aml-report-btn'
 
 const TableColumn = ({ onCustomerClick, isDashboardView }) => {
   const [complianceStatusState, setComplianceStatusState] = useState([])
@@ -98,6 +99,15 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
                   <ComplianceStatusDropDown module={Modules.BENEFICIARY} key={rowId} id={rowId} defaultvalue={value} />
                 )
               }
+            },
+            {
+              header: 'AML Report',
+              accessorKey: '',
+              cell: ({ row }) => {
+                const rowId = row.original.id
+                const fileName = row.original?.name
+                return <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
+              }
             }
           ]
         : [
@@ -135,6 +145,15 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
                 return (
                   <ComplianceStatusDropDown module={Modules.BENEFICIARY} key={rowId} id={rowId} defaultvalue={value} />
                 )
+              }
+            },
+            {
+              header: 'AML Report',
+              accessorKey: '',
+              cell: ({ row }) => {
+                const rowId = row.original.id
+                const fileName = row.original?.name
+                return <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
               }
             }
           ],

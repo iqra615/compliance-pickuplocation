@@ -11,11 +11,6 @@ const CustomerFilter = ({ filterSelection, setFilterSelection, onRefreshCilcked,
   const [ComplianceStatus, setComplianceStatus] = useState('')
 
   const handleSearchClick = () => {
-    if (searchText.length < 3) {
-      toast.error('Must be at least 3 characters')
-      return
-    }
-
     onSeachClick(searchText)
   }
 

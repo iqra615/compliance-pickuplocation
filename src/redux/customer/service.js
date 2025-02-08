@@ -68,3 +68,14 @@ export const getAMLDocumentByCustomerId = id => {
       return err?.response
     })
 }
+
+export const getCustomerAttachments = id => {
+  return axiosInstance
+    .get(`customer/api/fetchAllAttachment/${id}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

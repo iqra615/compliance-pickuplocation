@@ -1,15 +1,17 @@
 'use client'
 
 import { getMinimalCustomByIdAction } from '@/redux/customer/action'
-import { Card, CardContent, CardHeader, Divider, Grid, Typography } from '@mui/material'
+import { Card, CardContent, CardHeader, CircularProgress, Divider, Grid, Typography } from '@mui/material'
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 
 const CustomerDetailForTransaction = ({ customerId = null }) => {
   const [customerData, setCustomerData] = useState([])
+  const [isCustomerLoading, setIsCustomerLoading] = useState(false)
   const dispatch = useDispatch()
   useEffect(() => {
     const fetchData = async () => {
+      setIsCustomerLoading(true)
       const res = await dispatch(getMinimalCustomByIdAction(customerId))
 
       if (res?.payload?.status == 200) {
@@ -36,6 +38,7 @@ const CustomerDetailForTransaction = ({ customerId = null }) => {
         ]
         setCustomerData(basicDetailFormating)
       }
+      setIsCustomerLoading(false)
     }
 
     if (customerId) {
@@ -54,6 +57,20 @@ const CustomerDetailForTransaction = ({ customerId = null }) => {
           }
         />
         <Divider />
+        {isCustomerLoading && (
+          <CardContent>
+            <Grid container spacing={2}>
+              <Grid
+                item
+                xs={12}
+                md={12}
+                style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%' }}
+              >
+                <CircularProgress size={24} color='inherit' />
+              </Grid>
+            </Grid>{' '}
+          </CardContent>
+        )}
         <CardContent>
           <Grid container spacing={2}>
             <Grid container item spacing={2} xs={12}>

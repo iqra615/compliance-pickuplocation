@@ -7,7 +7,8 @@ import { useState } from 'react'
 const CustomerTable = ({ isDashboardView, data, totalRecords, pagination, onPagination }) => {
   const [customerModal, setCustomerModal] = useState({
     customerId: null,
-    isOpen: false
+    isOpen: false,
+    createdBy: null
   })
   const handleSelect = rowData => {}
 
@@ -33,7 +34,8 @@ const CustomerTable = ({ isDashboardView, data, totalRecords, pagination, onPagi
     if (rowData.id) {
       setCustomerModal({
         isOpen: true,
-        customerId: rowData.id
+        customerId: rowData.id,
+        createdBy: rowData.createdBy
       })
     }
   }
@@ -60,6 +62,7 @@ const CustomerTable = ({ isDashboardView, data, totalRecords, pagination, onPagi
               isOpen: false
             })
           }}
+          createdBy={customerModal.createdBy}
           customerId={customerModal.customerId}
         />
       )}

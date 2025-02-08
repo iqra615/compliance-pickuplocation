@@ -3,7 +3,7 @@ import { Divider, Drawer, Grid, IconButton, Typography, TextField, CircularProgr
 import CloseIcon from '@assets/icons/svgs/close.svg'
 import CustomerAllInformationDetail from './customer-full-detail'
 
-const CustomerAllInformationModal = ({ isLoading = false, customerId, open, handleReset }) => {
+const CustomerAllInformationModal = ({ createdBy = null, isLoading = false, customerId, open, handleReset }) => {
   return (
     <Drawer
       open={open}
@@ -21,7 +21,7 @@ const CustomerAllInformationModal = ({ isLoading = false, customerId, open, hand
         </IconButton>
       </div>
       <Divider />
-      <CustomerAllInformationDetail customerId={customerId} />
+      <CustomerAllInformationDetail createdBy={createdBy} customerId={customerId} />
     </Drawer>
   )
 }

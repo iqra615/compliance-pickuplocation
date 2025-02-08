@@ -2,15 +2,17 @@
 import { getFullBeneficiaryDetailByIdAction } from '@/redux/beneficiary/action'
 import { getMinimalCustomByIdAction } from '@/redux/customer/action'
 
-import { Card, CardContent, CardHeader, Divider, Grid, Typography } from '@mui/material'
+import { Card, CardContent, CardHeader, CircularProgress, Divider, Grid, Typography } from '@mui/material'
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 
 const BeneficiaryDetailforTransaction = ({ beneficiaryId = null }) => {
   const [beneficiaryData, setBeneficiaryData] = useState([])
+  const [isBeneficiaryLoading, setIsBeneficiaryLoading] = useState(false)
   const dispatch = useDispatch()
   useEffect(() => {
     const fetchData = async () => {
+      setIsBeneficiaryLoading(true)
       const res = await dispatch(getFullBeneficiaryDetailByIdAction(beneficiaryId))
 
       if (res?.payload?.status == 200) {
@@ -29,6 +31,7 @@ const BeneficiaryDetailforTransaction = ({ beneficiaryId = null }) => {
         ]
         setBeneficiaryData(basicDetailFormating)
       }
+      setIsBeneficiaryLoading(false)
     }
 
     if (beneficiaryId) {
@@ -47,6 +50,20 @@ const BeneficiaryDetailforTransaction = ({ beneficiaryId = null }) => {
           }
         />
         <Divider />
+        {isBeneficiaryLoading && (
+          <CardContent>
+            <Grid container spacing={2}>
+              <Grid
+                item
+                xs={12}
+                md={12}
+                style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%' }}
+              >
+                <CircularProgress size={24} color='inherit' />
+              </Grid>
+            </Grid>{' '}
+          </CardContent>
+        )}
         <CardContent>
           <Grid container spacing={2}>
             <Grid container item spacing={2} xs={12}>

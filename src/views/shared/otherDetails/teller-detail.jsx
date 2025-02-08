@@ -3,24 +3,26 @@ import { getFullBeneficiaryDetailByIdAction } from '@/redux/beneficiary/action'
 import { getMinimalCustomByIdAction } from '@/redux/customer/action'
 import { getFullTellerDetailAction } from '@/redux/teller/action'
 
-import { Card, CardContent, CardHeader, Divider, Grid, Typography } from '@mui/material'
+import { Card, CardContent, CardHeader, CircularProgress, Divider, Grid, Typography } from '@mui/material'
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 
 const TellerDetail = ({ tellerId = null }) => {
   const [tellerData, setTellerData] = useState([])
+  const [isTellerLoading, setIsTellerLoading] = useState(false)
   const dispatch = useDispatch()
   useEffect(() => {
     const fetchData = async () => {
+      setIsTellerLoading(true)
       const res = await dispatch(getFullTellerDetailAction(tellerId))
 
       if (res?.payload?.status == 200) {
         const data = res?.payload?.data
-        const { name = '', middleName = '', lastName = '', contactNumber = '' } = data
+        const { title = '', middleName = '', lastName = '', contactNumber = '' } = data
         const basicDetailFormating = [
           {
             label: 'Name',
-            value: name
+            value: title
           },
 
           {
@@ -30,6 +32,7 @@ const TellerDetail = ({ tellerId = null }) => {
         ]
         setTellerData(basicDetailFormating)
       }
+      setIsTellerLoading(false)
     }
 
     if (tellerId) {
@@ -48,6 +51,20 @@ const TellerDetail = ({ tellerId = null }) => {
           }
         />
         <Divider />
+        {isTellerLoading && (
+          <CardContent>
+            <Grid container spacing={2}>
+              <Grid
+                item
+                xs={12}
+                md={12}
+                style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%' }}
+              >
+                <CircularProgress size={24} color='inherit' />
+              </Grid>
+            </Grid>{' '}
+          </CardContent>
+        )}
         <CardContent>
           <Grid container spacing={2}>
             <Grid container item spacing={2} xs={12}>

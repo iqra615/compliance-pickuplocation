@@ -181,16 +181,16 @@ const AllTransactionSummary = ({ data }) => {
             <ReceiveMoneyTransactionDetail transactionId={data.id} />
           </Grid>
         )}
+        {data?.createdBy && (
+          <Grid item xs={12} sm={12}>
+            <TellerDetail tellerId={data?.createdBy} />
+          </Grid>
+        )}
         {data?.customerId && (
           <Grid item xs={12} sm={12}>
             <CustomerDetailForTransaction customerId={data.customerId} />
           </Grid>
         )}
-        {/* {data?.createdBy && (
-          <Grid item xs={12} sm={12}>
-            <TellerDetail tellerId={data?.createdBy} />
-          </Grid>
-        )} */}
 
         {data?.businessId && (
           <Grid item xs={12} sm={12}>

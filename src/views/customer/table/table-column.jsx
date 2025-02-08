@@ -32,7 +32,7 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
                     onClick={() => onCustomerClick(row.original)}
                     style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
                   >
-                    {value || ''}
+                    {value || 'N/A'}
                   </Typography>
                 )
               }
@@ -58,7 +58,7 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
               accessorKey: 'firstName',
               cell: ({ getValue }) => {
                 const value = getValue()
-                return <Typography>{value || ''}</Typography>
+                return <Typography>{value || 'N/A'}</Typography>
               }
             },
 
@@ -67,7 +67,7 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
               accessorKey: 'middleName',
               cell: ({ getValue }) => {
                 const value = getValue()
-                return <Typography>{value || ''}</Typography>
+                return <Typography>{value || 'N/A'}</Typography>
               }
             },
             {
@@ -75,7 +75,7 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
               accessorKey: 'lastName',
               cell: ({ getValue }) => {
                 const value = getValue()
-                return <Typography>{value || ''}</Typography>
+                return <Typography>{value || 'N/A'}</Typography>
               }
             },
             {
@@ -83,15 +83,24 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
               accessorKey: 'dateOfBirth',
               cell: ({ getValue }) => {
                 const value = getValue()
-                return <Typography>{value || ''}</Typography>
+                return <Typography>{value || 'N/A'}</Typography>
               }
             },
+            {
+              header: 'Date',
+              accessorKey: 'date',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || 'N/A'}</Typography>
+              }
+            },
+
             {
               header: 'Phone Number',
               accessorKey: 'contactNumber',
               cell: ({ getValue }) => {
                 const value = getValue()
-                return <Typography>{value || ''}</Typography>
+                return <Typography>{value || 'N/A'}</Typography>
               }
             },
             {
@@ -99,7 +108,7 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
               accessorKey: 'nationality',
               cell: ({ getValue }) => {
                 const value = getValue()
-                return <Typography>{value || ''}</Typography>
+                return <Typography>{value || 'N/A'}</Typography>
               }
             },
             {
@@ -107,7 +116,7 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
               accessorKey: 'occupation',
               cell: ({ getValue }) => {
                 const value = getValue()
-                return <Typography>{value || ''}</Typography>
+                return <Typography>{value || 'N/A'}</Typography>
               }
             },
 
@@ -116,7 +125,7 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
               accessorKey: 'country',
               cell: ({ getValue }) => {
                 const value = getValue()
-                return <Typography>{value || ''}</Typography>
+                return <Typography>{value || 'N/A'}</Typography>
               }
             },
 
@@ -138,7 +147,8 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
               accessorKey: '',
               cell: ({ row }) => {
                 const rowId = row.original.id
-                return <AMLReportBtn rowData={row.original} key={rowId} rowId={rowId} />
+                const fileName = row.original?.firstName + '_' + row.original?.accountNumber
+                return <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
               }
             }
           ]
@@ -148,7 +158,7 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
               accessorKey: 'accountNumber',
               cell: ({ getValue }) => {
                 const value = getValue()
-                return <Typography>{value || ''}</Typography>
+                return <Typography>{value || 'N/A'}</Typography>
               }
             },
             {
@@ -200,7 +210,8 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
               accessorKey: '',
               cell: ({ row }) => {
                 const rowId = row.original.id
-                return <AMLReportBtn rowData={row.original} key={rowId} rowId={rowId} />
+                const fileName = row.original?.firstName + '_' + row.original?.accountNumber
+                return <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
               }
             }
           ],
