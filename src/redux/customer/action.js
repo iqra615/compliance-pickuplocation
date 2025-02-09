@@ -2,7 +2,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit'
 import {
   customerCompliaceDecision,
   getAllCustomer,
-  getAMLDocumentByCustomerId,
+  getAMLDocumentId,
   getCustomerAttachments,
   getfullCustomerById,
   getMinimalCustomById,
@@ -103,10 +103,10 @@ export const getMinimalCustomByIdAction = createAsyncThunk(
   }
 )
 
-export const getAMLDocumentByCustomerIdAction = createAsyncThunk(
-  'Customer/getAMLDocumentByCustomerId',
+export const getAMLDocumentByIdAction = createAsyncThunk(
+  'Customer/getAMLDocumentId',
   async (id, { dispatch, getState, rejectWithValue }) => {
-    const res = await getAMLDocumentByCustomerId(id)
+    const res = await getAMLDocumentId(id)
     if (res.status === STATUSCODE.SUCCESS) {
       return { data: res.data, status: res.status }
     } else {

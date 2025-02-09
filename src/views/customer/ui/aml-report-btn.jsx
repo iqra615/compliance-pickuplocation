@@ -3,7 +3,7 @@ import { Button, CircularProgress } from '@mui/material'
 import DownloadIcon from '@assets/icons/svgs/download.svg'
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { getAMLDocumentByCustomerIdAction } from '@/redux/customer/action'
+import { getAMLDocumentByIdAction } from '@/redux/customer/action'
 
 const AMLReportBtn = ({ fileName = '', requesterId = null }) => {
   const [isPdfDownload, setIsPdfDownload] = useState(false)
@@ -11,7 +11,7 @@ const AMLReportBtn = ({ fileName = '', requesterId = null }) => {
   const dispatch = useDispatch()
   const handlePdfBtnClick = () => {
     setIsPdfDownload(true)
-    dispatch(getAMLDocumentByCustomerIdAction(requesterId)).then(res => {
+    dispatch(getAMLDocumentByIdAction(requesterId)).then(res => {
       if (res?.payload?.status == 200) {
         const pdfData = res?.payload?.data
         if (pdfData instanceof Blob) {

@@ -132,15 +132,6 @@ const TableColumn = ({ onBusinessClick, onCustomerClick, isDashboardView }) => {
                   <ComplianceStatusDropDown module={Modules.BUSINESS} key={rowId} id={rowId} defaultvalue={value} />
                 )
               }
-            },
-            {
-              header: 'AML Report',
-              accessorKey: '',
-              cell: ({ row }) => {
-                const rowId = row.original.id
-                const fileName = row.original?.title + '_' + row.original?.accountNumber
-                return <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
-              }
             }
           ]
         : [
@@ -255,15 +246,6 @@ const TableColumn = ({ onBusinessClick, onCustomerClick, isDashboardView }) => {
                 return (
                   <ComplianceStatusDropDown module={Modules.BUSINESS} key={rowId} id={rowId} defaultvalue={value} />
                 )
-              }
-            },
-            {
-              header: 'AML Report',
-              accessorKey: '',
-              cell: ({ row }) => {
-                const rowId = row.original.id
-                const fileName = row.original?.title + '_' + row.original?.accountNumber
-                return <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
               }
             }
           ],

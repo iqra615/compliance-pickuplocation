@@ -97,11 +97,6 @@ const BusinessFullDetailPage = ({ businessData }) => {
               <CardHeader
                 sx={{ padding: '8px', backgroundColor: '#F3F4F6' }}
                 title={<Typography variant='h6'>Business Information</Typography>}
-                action={
-                  <>
-                    <AMLReportBtn requesterId={businessDetailState?.id} fileName={businessDetailState?.title} />
-                  </>
-                }
               />
               <Divider />
 

@@ -58,9 +58,9 @@ export const getMinimalCustomById = id => {
     })
 }
 
-export const getAMLDocumentByCustomerId = id => {
+export const getAMLDocumentId = id => {
   return axiosInstance
-    .get(`customer/api/${id}/amlDocument`, { responseType: 'blob' })
+    .get(`customer/api/aml/${id}`, { responseType: 'blob' })
     .then(res => {
       return res
     })
