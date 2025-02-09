@@ -1,6 +1,7 @@
 'use client'
 import { getFullBeneficiaryDetailByIdAction } from '@/redux/beneficiary/action'
 import { getMinimalCustomByIdAction } from '@/redux/customer/action'
+import AMLReportBtn from '@/views/customer/ui/aml-report-btn'
 
 import { Card, CardContent, CardHeader, CircularProgress, Divider, Grid, Typography } from '@mui/material'
 import { useEffect, useState } from 'react'
@@ -9,6 +10,7 @@ import { useDispatch } from 'react-redux'
 const BeneficiaryDetailforTransaction = ({ beneficiaryId = null }) => {
   const [beneficiaryData, setBeneficiaryData] = useState([])
   const [isBeneficiaryLoading, setIsBeneficiaryLoading] = useState(false)
+  const [beneficiaryDetail, setBeneficiaryDetail] = useState(null)
   const dispatch = useDispatch()
   useEffect(() => {
     const fetchData = async () => {
@@ -17,6 +19,7 @@ const BeneficiaryDetailforTransaction = ({ beneficiaryId = null }) => {
 
       if (res?.payload?.status == 200) {
         const data = res?.payload?.data
+        setBeneficiaryDetail(data)
         const { name = '', middleName = '', lastName = '', contactNumber = '' } = data
         const basicDetailFormating = [
           {
@@ -47,6 +50,11 @@ const BeneficiaryDetailforTransaction = ({ beneficiaryId = null }) => {
             <Typography variant='h6' sx={{ color: 'black' }}>
               Beneficiary Detail
             </Typography>
+          }
+          action={
+            <>
+              <AMLReportBtn requesterId={beneficiaryId} fileName={beneficiaryDetail?.name} />
+            </>
           }
         />
         <Divider />

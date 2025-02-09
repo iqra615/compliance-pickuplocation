@@ -1,30 +1,23 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Typography } from '@mui/material'
-import ComplianceStatusDropDown from '@/components/shared/compliance-status-selection'
-import { getAllComplianceStatusAction } from '@/redux/lookup/action'
-import { useDispatch } from 'react-redux'
-import { Modules } from '@/utils/enums/enums'
 
-const TableColumn = ({ onCustomerClick = () => {}, onBeneficiaryClick = () => {} }) => {
-  const [complianceStatusState, setComplianceStatusState] = useState([])
-  const dispatch = useDispatch()
-  useEffect(() => {
-    dispatch(getAllComplianceStatusAction()).then(res => {
-      if (res?.payload?.status === 200) {
-        const data = res?.payload?.data
-        setComplianceStatusState(data)
-      }
-    })
-  }, [])
-
+const TableColumn = ({ onSuspiciousReportClick }) => {
   const columns = useMemo(
     () => [
       {
         header: 'Issue Type',
         accessorKey: 'issueType',
-        cell: ({ getValue }) => {
-          const value = getValue()
-          return <Typography>{value || ''}</Typography>
+        cell: ({ row }) => {
+          const value = row.original.issueType
+          return (
+            <Typography
+              component='a'
+              onClick={() => onSuspiciousReportClick(row.original)}
+              style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+            >
+              {value || 'N/A'}
+            </Typography>
+          )
         }
       },
       {
@@ -32,7 +25,7 @@ const TableColumn = ({ onCustomerClick = () => {}, onBeneficiaryClick = () => {}
         accessorKey: 'incidentDescription',
         cell: ({ getValue }) => {
           const value = getValue()
-          return <Typography>{value || ''}</Typography>
+          return <Typography>{value || 'N/A'}</Typography>
         }
       },
       {
@@ -40,7 +33,7 @@ const TableColumn = ({ onCustomerClick = () => {}, onBeneficiaryClick = () => {}
         accessorKey: 'incidentDate',
         cell: ({ getValue }) => {
           const value = getValue()
-          return <Typography>{value || ''}</Typography>
+          return <Typography>{value || 'N/A'}</Typography>
         }
       },
 
@@ -49,7 +42,7 @@ const TableColumn = ({ onCustomerClick = () => {}, onBeneficiaryClick = () => {}
         accessorKey: 'status',
         cell: ({ getValue }) => {
           const value = getValue()
-          return <Typography>{value || ''}</Typography>
+          return <Typography>{value || 'N/A'}</Typography>
         }
       }
     ],

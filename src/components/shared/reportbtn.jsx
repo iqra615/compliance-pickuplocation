@@ -5,19 +5,19 @@ import { getReportByIdAction } from '@/redux/transaction/action'
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 
-const ReportBtn = ({ rowData, rowId = null }) => {
+const ReportBtn = ({ fileName = '', reportId = null }) => {
   const [isPdfDownload, setIsPdfDownload] = useState(false)
 
   const dispatch = useDispatch()
   const handlePdfBtnClick = () => {
     setIsPdfDownload(true)
-    dispatch(getReportByIdAction(rowId)).then(res => {
+    dispatch(getReportByIdAction(reportId)).then(res => {
       if (res?.payload?.status == 200) {
         const pdfData = res?.payload?.data
         if (pdfData instanceof Blob) {
           const link = document.createElement('a')
           link.href = URL.createObjectURL(pdfData)
-          link.download = `${rowData?.reference}_report.pdf`
+          link.download = `${fileName}_report.pdf`
           link.click()
         } else {
           console.error('Unexpected response format: not a Blob')

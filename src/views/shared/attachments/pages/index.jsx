@@ -9,6 +9,7 @@ import { Modules } from '@/utils/enums/enums'
 import { addDocumentByBeneficiaryIdAction } from '@/redux/beneficiary/action'
 import { updateOtherDocumentByCustomerIdAction } from '@/redux/customer/action'
 import { addTransactionDocumentAction } from '@/redux/transaction/action'
+import { updateOtherDocumentofBusinessDirectorsAction } from '@/redux/business/action'
 
 const AttachmentUploadTypeDescription = ({ module = '', id = null, onFinish = () => {} }) => {
   const dispatch = useDispatch()
@@ -96,6 +97,24 @@ const AttachmentUploadTypeDescription = ({ module = '', id = null, onFinish = ()
       })
     } else if (module == Modules.TRANSACTION) {
       dispatch(addTransactionDocumentAction(data)).then(res => {
+        if (res?.payload?.status === 200) {
+          setIsFormSubmmiting(false)
+          onFinish(true)
+        } else {
+          setIsFormSubmmiting(false)
+        }
+      })
+    } else if (module == Modules.DIRECTOR) {
+      const directorPayload = attachments.filter(
+        attachment => attachment.type !== null && attachment.base64 !== null && attachment.fileName !== ''
+      )
+
+      const directorDate = {
+        id: id,
+        payload: directorPayload
+      }
+
+      dispatch(updateOtherDocumentofBusinessDirectorsAction(directorDate)).then(res => {
         if (res?.payload?.status === 200) {
           setIsFormSubmmiting(false)
           onFinish(true)

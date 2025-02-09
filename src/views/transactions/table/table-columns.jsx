@@ -150,7 +150,8 @@ const TableColumn = ({
               accessorKey: '',
               cell: ({ row }) => {
                 const rowId = row.original.id
-                return <ReportBtn rowData={row.original} key={rowId} rowId={rowId} />
+                const fileName = row.original?.reference
+                return <ReportBtn fileName={fileName} key={rowId} reportId={rowId} />
               }
             }
           ]
@@ -277,7 +278,8 @@ const TableColumn = ({
               accessorKey: '',
               cell: ({ row }) => {
                 const rowId = row.original.id
-                return <ReportBtn rowData={row.original} key={rowId} rowId={rowId} />
+                const fileName = row.original?.reference
+                return <ReportBtn fileName={fileName} key={rowId} reportId={rowId} />
               }
             }
           ],

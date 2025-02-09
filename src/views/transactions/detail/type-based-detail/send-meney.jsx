@@ -1,3 +1,4 @@
+import ReportBtn from '@/components/shared/reportbtn'
 import { getSendMoneyTransactonAction } from '@/redux/transaction/action'
 import { formatNumber } from '@/utils/contants/constants'
 import { getComplianceStatusColor, getStatusColor } from '@/utils/helpers'
@@ -8,6 +9,7 @@ import { useDispatch } from 'react-redux'
 const SendMoneyTransactionDetail = ({ transactionId }) => {
   const [isTransactionLoading, setIsTransactionLoading] = useState(false)
   const [transactionDetail, setTransactionDetail] = useState([])
+  const [transactionData, setTransactionData] = useState(null)
   const dispatch = useDispatch()
 
   const fetchTransaction = transactionId => {
@@ -17,6 +19,7 @@ const SendMoneyTransactionDetail = ({ transactionId }) => {
       dispatch(getSendMoneyTransactonAction(transactionId)).then(res => {
         if (res?.payload?.status == 200) {
           const data = res?.payload?.data
+          setTransactionData(data)
           const otherData = [
             {
               label: 'Retrieve transaction',
@@ -34,6 +37,10 @@ const SendMoneyTransactionDetail = ({ transactionId }) => {
               color: getComplianceStatusColor(data?.complianceStatus)
             },
             {
+              label: 'Payment Status',
+              value: data?.paymentStatus || 'N/A'
+            },
+            {
               label: 'OM Transaction ID',
               value: data?.reference || 'N/A'
             },
@@ -42,13 +49,22 @@ const SendMoneyTransactionDetail = ({ transactionId }) => {
               value: data?.spReference || 'N/A'
             },
             {
-              label: 'Receiver Amount',
+              label: 'Amount',
               value: formatNumber(data?.amount) || 'N/A'
             },
             {
-              label: 'Currency',
-              value: data?.currency || 'N/A'
+              label: 'Beneficiary Amount',
+              value: data?.beneficiaryGets ? formatNumber(data?.beneficiaryGets) : 'N/A'
             },
+            {
+              label: 'Target Currency',
+              value: data?.targetCurrency || 'N/A'
+            },
+            {
+              label: 'Target Country',
+              value: data?.targetCountry || 'N/A'
+            },
+
             {
               label: 'Date',
               value: data?.date || 'N/A'
@@ -60,6 +76,46 @@ const SendMoneyTransactionDetail = ({ transactionId }) => {
             {
               label: 'Source of Fund',
               value: data?.foundSource || 'N/A'
+            },
+
+            {
+              label: 'Payment Method',
+              value: data?.paymentMethod || 'N/A'
+            },
+            {
+              label: 'Transaction Type',
+              value: data?.transactionType || 'N/A'
+            },
+
+            {
+              label: 'Share Creator',
+              value: data?.shareCreator ? formatNumber(data?.shareCreator) : 'N/A'
+            },
+            {
+              label: 'Rate',
+              value: data?.rate ? formatNumber(data?.rate) : 'N/A'
+            },
+
+            {
+              label: 'Fees',
+              value: data?.fees ? formatNumber(data?.fees) : 'N/A'
+            },
+            {
+              label: 'Payment Purpose',
+              value: data?.paymentPurpose || 'N/A'
+            },
+            {
+              label: 'Service Provider ID',
+              value: data?.spId || 'N/A'
+            },
+
+            {
+              label: 'We will Convert',
+              value: data?.weConvert ? formatNumber(data?.weConvert) : 'N/A'
+            },
+            {
+              label: 'By Express',
+              value: data?.byExpress ? 'Yes' : 'No'
             }
           ]
           setTransactionDetail(otherData)
@@ -88,6 +144,11 @@ const SendMoneyTransactionDetail = ({ transactionId }) => {
                 <Typography variant='h6' sx={{ color: 'black' }}>
                   Transaction Detail
                 </Typography>
+              }
+              action={
+                <>
+                  <ReportBtn reportId={transactionId} fileName={transactionData?.reference} />
+                </>
               }
             />
             <Divider />

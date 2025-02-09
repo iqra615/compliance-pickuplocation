@@ -2,7 +2,14 @@ import { Divider, Drawer, Grid, IconButton, Typography, TextField, CircularProgr
 import CloseIcon from '@assets/icons/svgs/close.svg'
 import BeneficiaryAllInformation from './beneficiary-full-detail'
 
-const BeneficiaryAllInformationModal = ({ isLoading = false, beneficiaryId, open, handleReset }) => {
+const BeneficiaryAllInformationModal = ({
+  type = null,
+  createdBy = null,
+  isLoading = false,
+  beneficiaryId,
+  open,
+  handleReset
+}) => {
   return (
     <Drawer
       open={open}
@@ -20,7 +27,7 @@ const BeneficiaryAllInformationModal = ({ isLoading = false, beneficiaryId, open
         </IconButton>
       </div>
       <Divider />
-      <BeneficiaryAllInformation beneficiaryId={beneficiaryId} />
+      <BeneficiaryAllInformation type={type} createdBy={createdBy} beneficiaryId={beneficiaryId} />
     </Drawer>
   )
 }

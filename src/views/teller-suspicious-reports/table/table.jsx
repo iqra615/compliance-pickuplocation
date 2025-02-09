@@ -2,37 +2,13 @@
 import SharedTable from '@/components/shared/table-pagination'
 import TableColumn from './table-columns'
 import { useEffect, useState } from 'react'
-import CustomerAllInformationModal from '@/views/customer/detail/drawer'
-import BeneficiaryAllInformationModal from '@/views/beneficiary/detail/drawer'
+import SuspiciousReportDetailDrawer from '../detail/drawer'
 
 const TellerSuspiciousReportsTable = ({ data, totalRecords, pagination, onPagination }) => {
-  const [customerModal, setCustomerModal] = useState({
-    customerId: null,
-    isOpen: false
+  const [suspiciousDetailModal, setSuspiciousDetailModal] = useState({
+    isOpen: false,
+    susReportId: null
   })
-
-  const [beneficiaryModal, setBeneficiaryModal] = useState({
-    beneficiaryId: null,
-    isOpen: false
-  })
-
-  const onCustomerClick = rowData => {
-    if (rowData.customerId) {
-      setCustomerModal({
-        isOpen: true,
-        customerId: rowData.customerId
-      })
-    }
-  }
-  const onBeneficiaryClick = rowData => {
-    if (rowData.beneficiaryId) {
-      setBeneficiaryModal({
-        isOpen: true,
-        beneficiaryId: rowData.beneficiaryId
-      })
-    }
-  }
-  const columns = TableColumn({ onCustomerClick, onBeneficiaryClick })
   const handleChangePage = newPage => {
     const newPag = {
       ...pagination,
@@ -53,7 +29,16 @@ const TellerSuspiciousReportsTable = ({ data, totalRecords, pagination, onPagina
 
   const onRowClick = () => {}
 
-  useEffect(() => {}, [])
+  const onSuspiciousReportClick = rowData => {
+    if (rowData.id) {
+      setSuspiciousDetailModal({
+        isOpen: true,
+        susReportId: rowData.id,
+        createdBy: rowData.createdBy
+      })
+    }
+  }
+  const columns = TableColumn({ onSuspiciousReportClick })
 
   return (
     <>
@@ -67,28 +52,17 @@ const TellerSuspiciousReportsTable = ({ data, totalRecords, pagination, onPagina
         onRowClick={onRowClick}
       />
 
-      {customerModal?.customerId && customerModal?.isOpen && (
-        <CustomerAllInformationModal
-          open={customerModal.isOpen}
+      {suspiciousDetailModal.isOpen && suspiciousDetailModal.susReportId && (
+        <SuspiciousReportDetailDrawer
+          susReportId={suspiciousDetailModal.susReportId}
+          open={suspiciousDetailModal.isOpen}
           handleReset={() => {
-            setCustomerModal({
-              customerId: null,
-              isOpen: false
+            setSuspiciousDetailModal({
+              isOpen: false,
+              susReportId: null,
+              createdBy: null
             })
           }}
-          customerId={customerModal.customerId}
-        />
-      )}
-      {beneficiaryModal?.beneficiaryId && beneficiaryModal?.isOpen && (
-        <BeneficiaryAllInformationModal
-          open={beneficiaryModal.isOpen}
-          handleReset={() => {
-            setBeneficiaryModal({
-              beneficiaryId: null,
-              isOpen: false
-            })
-          }}
-          beneficiaryId={beneficiaryModal.beneficiaryId}
         />
       )}
     </>

@@ -3,7 +3,7 @@ import AttachmentUploadModal from '../modal'
 import AttachmentIcon from '@assets/icons/svgs/attachment.svg'
 import { Box, Button, Chip, Grid, Typography } from '@mui/material'
 
-const AttachmentList = ({ onFinalFinish, documents = [], module, requeserId }) => {
+const AttachmentList = ({ allowAddNewDocument = true, onFinalFinish, documents = [], module, requeserId }) => {
   const [uploadDocument, setUploadDocument] = useState({
     isUpload: false,
     requeserId: requeserId
@@ -20,7 +20,7 @@ const AttachmentList = ({ onFinalFinish, documents = [], module, requeserId }) =
     <>
       <Grid item xs={12}>
         <Grid container spacing={2} className='mt-4'>
-          {documents?.length == 0 && (
+          {allowAddNewDocument && documents?.length == 0 && (
             <Grid item xs={12}>
               <Grid container spacing={2} mt={5}>
                 <Grid xs={12}>
@@ -58,19 +58,21 @@ const AttachmentList = ({ onFinalFinish, documents = [], module, requeserId }) =
                   <Typography variant='h6' gutterBottom>
                     Other Documents
                   </Typography>
-                  <Button
-                    onClick={() => {
-                      onAddDocumentsClicked(requeserId)
-                    }}
-                    variant='contained'
-                    size='small'
-                    sx={{
-                      height: '25px', // Adjust height as needed
-                      borderRadius: '8px' // Set the desired border radius
-                    }}
-                  >
-                    Add More Documents
-                  </Button>
+                  {allowAddNewDocument && (
+                    <Button
+                      onClick={() => {
+                        onAddDocumentsClicked(requeserId)
+                      }}
+                      variant='contained'
+                      size='small'
+                      sx={{
+                        height: '25px', // Adjust height as needed
+                        borderRadius: '8px' // Set the desired border radius
+                      }}
+                    >
+                      Add More Documents
+                    </Button>
+                  )}
                 </Box>
               </Grid>
             )}

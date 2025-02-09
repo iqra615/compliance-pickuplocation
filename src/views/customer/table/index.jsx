@@ -59,7 +59,8 @@ const CustomerTable = ({ isDashboardView, data, totalRecords, pagination, onPagi
           handleReset={() => {
             setCustomerModal({
               customerId: null,
-              isOpen: false
+              isOpen: false,
+              createdBy: null
             })
           }}
           createdBy={customerModal.createdBy}

@@ -1,8 +1,22 @@
 'use client'
 import SharedTable from '@/components/shared/table-pagination'
 import TableColumn from './table-column'
+import { useState } from 'react'
+import CustomerAllInformationModal from '@/views/customer/detail/drawer'
+import BusinessFullDetailDrawer from '../detail/drawer'
 
 const BusinessTable = ({ isDashboardView, data, totalRecords, pagination, onPagination }) => {
+  const [businessFullDetailModal, setBusinessFullDetailModal] = useState({
+    isOpen: false,
+    detail: false
+  })
+
+  const [customerModal, setCustomerModal] = useState({
+    customerId: null,
+    isOpen: false,
+    createdBy: null
+  })
+
   const handleSelect = rowData => {}
 
   const handleChangePage = newPage => {
@@ -24,10 +38,22 @@ const BusinessTable = ({ isDashboardView, data, totalRecords, pagination, onPagi
   }
 
   const onCustomerClick = rowData => {
-    if (rowData.id) {
+    if (rowData.customerId) {
+      setCustomerModal({
+        isOpen: true,
+        customerId: rowData.customerId
+      })
     }
   }
-  const columns = TableColumn({ onCustomerClick, isDashboardView })
+
+  const onBusinessClick = rowData => {
+    setBusinessFullDetailModal({
+      isOpen: true,
+      detail: rowData
+    })
+  }
+
+  const columns = TableColumn({ onBusinessClick, onCustomerClick, isDashboardView })
 
   return (
     <>
@@ -40,6 +66,31 @@ const BusinessTable = ({ isDashboardView, data, totalRecords, pagination, onPagi
         handleChangeRowsPerPage={handleChangeRowsPerPage}
         onRowClick={handleSelect}
       />
+
+      {customerModal?.customerId && customerModal?.isOpen && (
+        <CustomerAllInformationModal
+          open={customerModal.isOpen}
+          handleReset={() => {
+            setCustomerModal({
+              customerId: null,
+              isOpen: false
+            })
+          }}
+          customerId={customerModal.customerId}
+        />
+      )}
+      {businessFullDetailModal.isOpen && businessFullDetailModal.detail && (
+        <BusinessFullDetailDrawer
+          businessData={businessFullDetailModal.detail}
+          open={businessFullDetailModal.isOpen}
+          handleReset={() => {
+            setBusinessFullDetailModal({
+              isOpen: false,
+              detail: null
+            })
+          }}
+        />
+      )}
     </>
   )
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { getMinimalCustomByIdAction } from '@/redux/customer/action'
+import AMLReportBtn from '@/views/customer/ui/aml-report-btn'
 import { Card, CardContent, CardHeader, CircularProgress, Divider, Grid, Typography } from '@mui/material'
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
@@ -8,6 +9,7 @@ import { useDispatch } from 'react-redux'
 const CustomerDetailForTransaction = ({ customerId = null }) => {
   const [customerData, setCustomerData] = useState([])
   const [isCustomerLoading, setIsCustomerLoading] = useState(false)
+  const [customerDetail, setCustomerDetail] = useState(null)
   const dispatch = useDispatch()
   useEffect(() => {
     const fetchData = async () => {
@@ -16,6 +18,7 @@ const CustomerDetailForTransaction = ({ customerId = null }) => {
 
       if (res?.payload?.status == 200) {
         const data = res?.payload?.data
+        setCustomerDetail(data)
         const { accountNumber = '', firstName = '', middleName = '', lastName = '', contactNumber = '' } = data
         const basicDetailFormating = [
           {
@@ -54,6 +57,14 @@ const CustomerDetailForTransaction = ({ customerId = null }) => {
             <Typography variant='h6' sx={{ color: 'black' }}>
               Customer Detail
             </Typography>
+          }
+          action={
+            <>
+              <AMLReportBtn
+                requesterId={customerId}
+                fileName={customerDetail?.accountNumber + '_' + customerDetail?.firstName}
+              />
+            </>
           }
         />
         <Divider />

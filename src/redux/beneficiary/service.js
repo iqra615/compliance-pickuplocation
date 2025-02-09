@@ -46,3 +46,36 @@ export const addDocumentByBeneficiaryId = ({ id, payload }) => {
       return err?.response
     })
 }
+
+export const getBankPayoutByBeneficiaryId = id => {
+  return axiosInstance
+    .get(`customer/api/beneficiary/${id}/bankPayout`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getCashPayoutByBeneficiaryId = id => {
+  return axiosInstance
+    .get(`customer/api/beneficiary/${id}/cashPayout`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getAllBeneficiaryAttachments = id => {
+  return axiosInstance
+    .get(`customer/api/beneficiary/fetchAllAttachment/${id}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

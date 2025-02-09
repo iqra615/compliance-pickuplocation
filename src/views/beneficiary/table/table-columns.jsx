@@ -6,7 +6,7 @@ import { useDispatch } from 'react-redux'
 import { Modules } from '@/utils/enums/enums'
 import AMLReportBtn from '@/views/customer/ui/aml-report-btn'
 
-const TableColumn = ({ onCustomerClick, isDashboardView }) => {
+const TableColumn = ({ onBeneficiaryClick, onCustomerClick, isDashboardView }) => {
   const [complianceStatusState, setComplianceStatusState] = useState([])
   const dispatch = useDispatch()
   useEffect(() => {
@@ -25,9 +25,17 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
             {
               header: 'Name',
               accessorKey: 'name',
-              cell: ({ getValue }) => {
-                const value = getValue()
-                return <Typography>{value || ''}</Typography>
+              cell: ({ row }) => {
+                const value = row.original.name
+                return (
+                  <Typography
+                    component='a'
+                    onClick={() => onBeneficiaryClick(row.original)}
+                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                  >
+                    {value || ''}
+                  </Typography>
+                )
               }
             },
             {
@@ -114,9 +122,17 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
             {
               header: 'Name',
               accessorKey: 'name',
-              cell: ({ getValue }) => {
-                const value = getValue()
-                return <Typography>{value || ''}</Typography>
+              cell: ({ row }) => {
+                const value = row.original.name
+                return (
+                  <Typography
+                    component='a'
+                    onClick={() => onBeneficiaryClick(row.original)}
+                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                  >
+                    {value || ''}
+                  </Typography>
+                )
               }
             },
             {

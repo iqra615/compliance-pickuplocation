@@ -3,6 +3,7 @@ import SharedTable from '@/components/shared/table-pagination'
 import TableColumn from './table-columns'
 import { useEffect, useState } from 'react'
 import CustomerAllInformationModal from '@/views/customer/detail/drawer'
+import BeneficiaryAllInformationModal from '../detail/drawer'
 
 const AllBeneficiariesTable = ({ isDashboardView, data, totalRecords, pagination, onPagination }) => {
   const [customerModal, setCustomerModal] = useState({
@@ -10,6 +11,12 @@ const AllBeneficiariesTable = ({ isDashboardView, data, totalRecords, pagination
     isOpen: false
   })
 
+  const [beneficiaryDetail, setBeneficiaryDetail] = useState({
+    isOPen: false,
+    beneficiaryId: null,
+    createdBy: null,
+    type: null
+  })
   const handleChangePage = newPage => {
     const newPag = {
       ...pagination,
@@ -41,7 +48,18 @@ const AllBeneficiariesTable = ({ isDashboardView, data, totalRecords, pagination
     }
   }
 
-  const columns = TableColumn({ onCustomerClick, isDashboardView })
+  const onBeneficiaryClick = rowData => {
+    if (rowData.id) {
+      setBeneficiaryDetail({
+        isOPen: true,
+        beneficiaryId: rowData.id,
+        createdBy: rowData.createdBy,
+        type: rowData.type
+      })
+    }
+  }
+
+  const columns = TableColumn({ onBeneficiaryClick, onCustomerClick, isDashboardView })
 
   return (
     <>
@@ -65,6 +83,22 @@ const AllBeneficiariesTable = ({ isDashboardView, data, totalRecords, pagination
             })
           }}
           customerId={customerModal.customerId}
+        />
+      )}
+      {beneficiaryDetail?.beneficiaryId && beneficiaryDetail?.isOPen && (
+        <BeneficiaryAllInformationModal
+          open={beneficiaryDetail.isOPen}
+          createdBy={beneficiaryDetail.createdBy}
+          type={beneficiaryDetail.type}
+          handleReset={() => {
+            setBeneficiaryDetail({
+              beneficiaryId: null,
+              isOpen: false,
+              createdBy: null,
+              type: null
+            })
+          }}
+          beneficiaryId={beneficiaryDetail.beneficiaryId}
         />
       )}
     </>

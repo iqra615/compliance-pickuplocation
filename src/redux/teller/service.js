@@ -24,3 +24,10 @@ export const getFullTellerDetail = id => {
     .then(res => res)
     .catch(err => err?.response)
 }
+
+export const getSuspiciousReportById = id => {
+  return axiosInstance
+    .get(`teller/api/suspiciousReport/${id}`)
+    .then(res => res)
+    .catch(err => err?.response)
+}

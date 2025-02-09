@@ -5,8 +5,9 @@ import ComplianceStatusDropDown from '@/components/shared/compliance-status-sele
 import { getAllComplianceStatusAction } from '@/redux/lookup/action'
 import { useDispatch } from 'react-redux'
 import { Modules } from '@/utils/enums/enums'
+import AMLReportBtn from '@/views/customer/ui/aml-report-btn'
 
-const TableColumn = ({ onCustomerClick, isDashboardView }) => {
+const TableColumn = ({ onBusinessClick, onCustomerClick, isDashboardView }) => {
   const dispatch = useDispatch()
   useEffect(() => {
     dispatch(getAllComplianceStatusAction()).then(res => {
@@ -23,6 +24,22 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
             {
               header: 'Account#',
               accessorKey: 'accountNumber',
+              cell: ({ row }) => {
+                const value = row.original.accountNumber
+                return (
+                  <Typography
+                    component='a'
+                    onClick={() => onBusinessClick(row.original)}
+                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                  >
+                    {value || ''}
+                  </Typography>
+                )
+              }
+            },
+            {
+              header: 'Title',
+              accessorKey: 'title',
               cell: ({ getValue }) => {
                 const value = getValue()
                 return <Typography>{value || 'N/A'}</Typography>
@@ -60,7 +77,14 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
                 )
               }
             },
-
+            {
+              header: 'Date',
+              accessorKey: 'date',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || 'N/A'}</Typography>
+              }
+            },
             {
               header: 'Tax ID Number',
               accessorKey: 'taxIdNumber',
@@ -107,6 +131,15 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
                 return (
                   <ComplianceStatusDropDown module={Modules.BUSINESS} key={rowId} id={rowId} defaultvalue={value} />
                 )
+              }
+            },
+            {
+              header: 'AML Report',
+              accessorKey: '',
+              cell: ({ row }) => {
+                const rowId = row.original.id
+                const fileName = row.original?.title + '_' + row.original?.accountNumber
+                return <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
               }
             }
           ]
@@ -114,6 +147,22 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
             {
               header: 'Account#',
               accessorKey: 'accountNumber',
+              cell: ({ row }) => {
+                const value = row.original.accountNumber
+                return (
+                  <Typography
+                    component='a'
+                    onClick={() => onBusinessClick(row.original)}
+                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                  >
+                    {value || ''}
+                  </Typography>
+                )
+              }
+            },
+            {
+              header: 'Title',
+              accessorKey: 'title',
               cell: ({ getValue }) => {
                 const value = getValue()
                 return <Typography>{value || 'N/A'}</Typography>
@@ -149,6 +198,14 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
                     {value || ''}
                   </Typography>
                 )
+              }
+            },
+            {
+              header: 'Date',
+              accessorKey: 'date',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || 'N/A'}</Typography>
               }
             },
 
@@ -198,6 +255,15 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
                 return (
                   <ComplianceStatusDropDown module={Modules.BUSINESS} key={rowId} id={rowId} defaultvalue={value} />
                 )
+              }
+            },
+            {
+              header: 'AML Report',
+              accessorKey: '',
+              cell: ({ row }) => {
+                const rowId = row.original.id
+                const fileName = row.original?.title + '_' + row.original?.accountNumber
+                return <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
               }
             }
           ],
