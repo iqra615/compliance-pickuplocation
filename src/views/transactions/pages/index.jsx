@@ -20,7 +20,7 @@ const AllTransactionStatusPage = ({ isDashboardView = false }) => {
     text: '',
     transactionType: '',
     transactionStatus: '',
-    complianceStatus: isDashboardView ? 'Pending' : ''
+    complianceStatus: isDashboardView ? 'OnHold' : ''
   })
   const [isLoading, setIsLoading] = useState(false)
   const [transactionData, setTransactionData] = useState([])

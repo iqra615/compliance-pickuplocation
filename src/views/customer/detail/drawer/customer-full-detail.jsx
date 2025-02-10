@@ -211,7 +211,7 @@ const CustomerAllInformationDetail = ({ createdBy = null, customerId }) => {
                               label={`View`}
                               color={'primary'}
                               size='small'
-                              onClick={() => window.open(document.link, '_blank')}
+                              onClick={() => window.open(customerData?.idDocument?.link, '_blank')}
                             />
                           </div>
                         </div>
