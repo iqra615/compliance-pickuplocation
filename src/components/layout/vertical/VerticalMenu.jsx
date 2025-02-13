@@ -79,6 +79,7 @@ const VerticalMenu = ({ scrollMenu }) => {
       >
         <MenuItem
           href='/home'
+          activeUrl='/home'
           icon={<DashboardIcon />}
           blackIcon={<DashboardWhiteIcon />}
           whiteIcon={<DashboardRedIcon />}
@@ -125,6 +126,15 @@ const VerticalMenu = ({ scrollMenu }) => {
           whiteIcon={<SuspiciousActivityRedIcon />}
         >
           Suspicious Reports
+        </MenuItem>
+        <MenuItem
+          href='/region-pricing'
+          activeUrl='/region-pricing'
+          icon={<DashboardIcon />}
+          blackIcon={<SuspiciousActivityWhiteIcon />}
+          whiteIcon={<SuspiciousActivityRedIcon />}
+        >
+          Region Pricing
         </MenuItem>
 
         {/* <MenuItem href='/contacts' icon={<i className='ri-information-line' />}>

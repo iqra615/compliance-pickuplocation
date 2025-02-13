@@ -37,7 +37,7 @@ const MenuItem = (props, ref) => {
     suffix,
     level = 0,
     disabled = false,
-    exactMatch = true,
+    exactMatch = false,
     activeUrl,
     whiteIcon = '',
     blackIcon = '',
