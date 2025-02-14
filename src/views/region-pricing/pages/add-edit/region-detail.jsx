@@ -1,6 +1,7 @@
-import { Card, CardContent, CardHeader, Divider, Grid, Typography } from '@mui/material'
+import { Card, CardContent, CardHeader, Divider, Grid, TextField, Typography } from '@mui/material'
+import { Controller } from 'react-hook-form'
 
-const RegionInformation = () => {
+const RegionInformation = ({ control = null, errors = null, setValue = null }) => {
   return (
     <Card className='bs-full'>
       <CardHeader
@@ -17,7 +18,28 @@ const RegionInformation = () => {
       <Divider />
       <CardContent>
         <Grid container spacing={5}>
-          <Grid item xs={12} sm={4}></Grid>{' '}
+          <Grid item xs={12} sm={6}>
+            <Typography variant='body2' sx={{ mb: 1, color: 'black' }}>
+              Region Name<span style={{ color: 'red' }}> *</span>
+            </Typography>
+            <Controller
+              name='firstName'
+              control={control}
+              rules={{ required: true }}
+              render={({ field }) => (
+                <TextField
+                  {...field}
+                  size='small'
+                  fullWidth
+                  onKeyPress={e => {}}
+                  inputProps={{}}
+                  InputProps={{}}
+                  // {...(errors.firstName && { error: true, helperText: 'This field is required.' })}
+                />
+              )}
+            />
+            {/* <TextField fullWidth placeholder='' size='small' /> */}
+          </Grid>
         </Grid>
       </CardContent>
     </Card>

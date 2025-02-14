@@ -31,8 +31,12 @@ const PaymentTypeTabs = () => {
           <TabPanel value='quick_view'>
             <RegionPricingPaymentCrossBorder />
           </TabPanel>
-          <TabPanel value='market_news'></TabPanel>
-          <TabPanel value='detlivery_status'></TabPanel>
+          <TabPanel value='market_news'>
+            <RegionPricingPaymentCrossBorder />
+          </TabPanel>
+          <TabPanel value='detlivery_status'>
+            <RegionPricingPaymentCrossBorder />
+          </TabPanel>
         </CardContent>
       </TabContext>
     </Card>
