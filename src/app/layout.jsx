@@ -8,8 +8,8 @@ import '@/app/globals.css'
 // import '@assets/iconify-icons/generated-icons.css'
 
 export const metadata = {
-  title: 'Orbit',
-  description: 'Orbit'
+  title: 'Orbit Money - Compliance',
+  description: 'Orbit Money - Compliance'
 }
 
 const RootLayout = ({ children }) => {
