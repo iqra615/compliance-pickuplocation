@@ -90,6 +90,7 @@ const VerticalMenu = ({ scrollMenu }) => {
         </MenuItem>
         <MenuItem
           href='/customers'
+          activeUrl='/customers'
           icon={<DashboardIcon />}
           blackIcon={<CustomerWhiteIcon />}
           whiteIcon={<CustomerRedIcon />}
@@ -98,6 +99,7 @@ const VerticalMenu = ({ scrollMenu }) => {
         </MenuItem>
         <MenuItem
           href='/business'
+          activeUrl='/business'
           icon={<DashboardIcon />}
           blackIcon={<BusinessWhiteIcon />}
           whiteIcon={<BusinessRedIcon />}
@@ -106,6 +108,7 @@ const VerticalMenu = ({ scrollMenu }) => {
         </MenuItem>
         <MenuItem
           href='/beneficiary'
+          activeUrl='/beneficiary'
           icon={<DashboardIcon />}
           blackIcon={<BeneficiaryWhiteIcon />}
           whiteIcon={<BeneficiaryRedIcon />}
