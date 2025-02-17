@@ -39,9 +39,11 @@ import TransactionRedIcon from '@assets/icons/navbar/red/transaction.svg'
 import SuspiciousActivityWhiteIcon from '@assets/icons/navbar/white/suspicious-report.svg'
 import SuspiciousActivityRedIcon from '@assets/icons/navbar/red/suspicious-report.svg'
 
+import RightArrowIcon from '@assets/icons/svgs/ri-arrow-right-line.svg'
+
 const RenderExpandIcon = ({ open, transitionDuration }) => (
   <StyledVerticalNavExpandIcon open={open} transitionDuration={transitionDuration}>
-    <i className='ri-arrow-right-s-line' />
+    <RightArrowIcon />
   </StyledVerticalNavExpandIcon>
 )
 
