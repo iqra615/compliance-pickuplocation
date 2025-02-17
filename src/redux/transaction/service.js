@@ -122,3 +122,36 @@ export const getSendMoneyTransacton = id => {
       return err?.response
     })
 }
+
+export const getTopUpPayment = id => {
+  return axiosInstance
+    .get(`transaction/api/topUpPayment/${id}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getConversionById = id => {
+  return axiosInstance
+    .get(`transaction/api/conversion/${id}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getWithdrawlPayment = id => {
+  return axiosInstance
+    .get(`transaction/api/withdrawPayment/${id}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

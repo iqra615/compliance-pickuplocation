@@ -6,9 +6,12 @@ import {
   getAllTransactionsDocumentTypes,
   getAllTransactionStatus,
   getAllTransactionTypes,
+  getConversionById,
   getReceiveMoneyTransacton,
   getReportById,
   getSendMoneyTransacton,
+  getTopUpPayment,
+  getWithdrawlPayment,
   transactionCompliaceDecision
 } from './service'
 import toast from 'react-hot-toast'
@@ -203,6 +206,60 @@ export const getSendMoneyTransactonAction = createAsyncThunk(
   'Transactions/getSendMoneyTransacton',
   async (id, { dispatch, getState, rejectWithValue }) => {
     const res = await getSendMoneyTransacton(id)
+    if (res.status == STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const getWithdrawlPaymentAction = createAsyncThunk(
+  'Transactions/getWithdrawlPayment',
+  async (data, { dispatch, getState, rejectWithValue }) => {
+    const res = await getWithdrawlPayment(data)
+    if (res.status == STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const getConversionByIdAction = createAsyncThunk(
+  'Transactions/getConversionById',
+  async (data, { dispatch, getState, rejectWithValue }) => {
+    const res = await getConversionById(data)
+    if (res.status == STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const getTopUpPaymentAction = createAsyncThunk(
+  'Transactions/getTopUpPayment',
+  async (data, { dispatch, getState, rejectWithValue }) => {
+    const res = await getTopUpPayment(data)
     if (res.status == STATUSCODE.SUCCESS) {
       return { data: res.data, status: res.status }
     } else {

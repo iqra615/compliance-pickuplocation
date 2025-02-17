@@ -17,16 +17,19 @@ import toast from 'react-hot-toast'
 import SingleTransactionTypeDropdown from '@/components/shared/single-transaction-types-label-dropdown'
 import SingleTransactionStatusDropDown from '@/components/shared/single-transaction-status-label-dropdown'
 import SingleTransactionComplianceStatusDropDown from '@/components/shared/single-transaction-compliance-status-label-dropdown'
+import SendMoneySingleTransactionTypeDropdown from '@/components/shared/send-money-transaction-types-label-dropdown'
+import { TransactionTypeEnum } from '@/utils/enums/enums'
 
 const TransactionFilters = ({
   filterSelection,
   setFilterSelection,
   onRefreshClicked,
   isSearchLoading,
-  onSeachClick
+  onSeachClick,
+  transactionType
 }) => {
   const [searchText, setSearchText] = useState('')
-  const [trasactionTypeState, setTransacionTypeState] = useState('')
+  const [trasactionTypeState, setTransacionTypeState] = useState(transactionType)
   const [transactionComplianceStatus, setTransactionComplianceStatus] = useState('')
   const [transactionStatus, setTransactionStatus] = useState('')
 
@@ -68,32 +71,62 @@ const TransactionFilters = ({
   }
   return (
     <Grid container spacing={1} sx={{ p: 2 }}>
-      <Grid item xs={12} sm={2} md={2}>
-        <SingleTransactionTypeDropdown
-          isMandatory={false}
-          label='Transaction Type'
-          selectedState={trasactionTypeState}
-          onChange={newItem => {
-            if (newItem) {
-              setTransacionTypeState(newItem.text)
-              setFilterSelection(prev => {
-                return {
-                  ...prev,
-                  transactionType: newItem?.id
-                }
-              })
-            } else {
-              setTransacionTypeState('')
-              setFilterSelection(prev => {
-                return {
-                  ...prev,
-                  transactionType: ''
-                }
-              })
-            }
-          }}
-        />
-      </Grid>
+      {transactionType == TransactionTypeEnum.SEND_BANK_TRANSFER && (
+        <Grid item xs={12} sm={2} md={2}>
+          <SendMoneySingleTransactionTypeDropdown
+            isMandatory={false}
+            label='Transaction Type'
+            selectedState={trasactionTypeState}
+            onChange={newItem => {
+              if (newItem) {
+                setTransacionTypeState(newItem.text)
+                setFilterSelection(prev => {
+                  return {
+                    ...prev,
+                    transactionType: newItem?.id
+                  }
+                })
+              } else {
+                setTransacionTypeState('')
+                setFilterSelection(prev => {
+                  return {
+                    ...prev,
+                    transactionType: ''
+                  }
+                })
+              }
+            }}
+          />
+        </Grid>
+      )}
+      {!transactionType && (
+        <Grid item xs={12} sm={2} md={2}>
+          <SingleTransactionTypeDropdown
+            isMandatory={false}
+            label='Transaction Type'
+            selectedState={trasactionTypeState}
+            onChange={newItem => {
+              if (newItem) {
+                setTransacionTypeState(newItem.text)
+                setFilterSelection(prev => {
+                  return {
+                    ...prev,
+                    transactionType: newItem?.id
+                  }
+                })
+              } else {
+                setTransacionTypeState('')
+                setFilterSelection(prev => {
+                  return {
+                    ...prev,
+                    transactionType: ''
+                  }
+                })
+              }
+            }}
+          />
+        </Grid>
+      )}
       {/* <Grid item xs={12} sm={2} md={1.7}>
         <SingleTransactionStatusDropDown
           label='Transaction Status'

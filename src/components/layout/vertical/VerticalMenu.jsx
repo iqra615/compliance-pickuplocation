@@ -110,14 +110,112 @@ const VerticalMenu = ({ scrollMenu }) => {
         >
           Beneficiary
         </MenuItem>
-        <MenuItem
+        {/* <MenuItem
           href='/transactions'
           icon={<DashboardIcon />}
           blackIcon={<TransactionWhiteIcon />}
           whiteIcon={<TransactionRedIcon />}
         >
           Transaction
-        </MenuItem>
+        </MenuItem> */}
+
+        <SubMenu
+          label={'Transactions Status'}
+          icon={<DashboardIcon />}
+          blackIcon={<TransactionWhiteIcon />}
+          whiteIcon={<TransactionRedIcon />}
+        >
+          <MenuItem
+            href='/transactions/all'
+            activeUrl='/transactions/all'
+            style={{
+              // fontSize: '0.75rem',
+              paddingTop: '4px',
+              paddingBottom: '4px',
+              marginLeft: '5px'
+            }}
+            icon={<DashboardIcon />}
+            blackIcon={<TransactionWhiteIcon />}
+            whiteIcon={<TransactionRedIcon />}
+          >
+            {'All Transactions'}
+          </MenuItem>
+          <MenuItem
+            href='/transactions/sendmoneytransaction'
+            activeUrl='/transactions/sendmoneytransaction'
+            style={{
+              // fontSize: '0.75rem',
+              paddingTop: '4px',
+              paddingBottom: '4px',
+              marginLeft: '5px'
+            }}
+            icon={<DashboardIcon />}
+            blackIcon={<TransactionWhiteIcon />}
+            whiteIcon={<TransactionRedIcon />}
+          >
+            {'Send Money'}
+          </MenuItem>
+          <MenuItem
+            href='/transactions/receivemoneytransaction'
+            activeUrl='/transactions/receivemoneytransaction'
+            style={{
+              // fontSize: '0.75rem',
+              paddingTop: '4px',
+              paddingBottom: '4px',
+              marginLeft: '5px'
+            }}
+            icon={<DashboardIcon />}
+            blackIcon={<TransactionWhiteIcon />}
+            whiteIcon={<TransactionRedIcon />}
+          >
+            {'Receive Money'}
+          </MenuItem>
+          <MenuItem
+            href='/transactions/conversion-transaction'
+            activeUrl='/transactions/conversion-transaction'
+            style={{
+              // fontSize: '0.75rem',
+              paddingTop: '4px',
+              paddingBottom: '4px',
+              marginLeft: '5px'
+            }}
+            icon={<DashboardIcon />}
+            blackIcon={<TransactionWhiteIcon />}
+            whiteIcon={<TransactionRedIcon />}
+          >
+            Conversion
+          </MenuItem>
+          <MenuItem
+            href='/transactions/topup-transaction'
+            activeUrl='/transactions/topup-transaction'
+            icon={<DashboardIcon />}
+            blackIcon={<TransactionWhiteIcon />}
+            whiteIcon={<TransactionRedIcon />}
+            style={{
+              // fontSize: '0.75rem',
+              paddingTop: '4px',
+              paddingBottom: '4px',
+              marginLeft: '5px'
+            }}
+          >
+            {'Topup'}
+          </MenuItem>
+          <MenuItem
+            href='/transactions/withdrawl-transaction'
+            activeUrl='/transactions/withdrawl-transaction'
+            icon={<DashboardIcon />}
+            blackIcon={<TransactionWhiteIcon />}
+            whiteIcon={<TransactionRedIcon />}
+            style={{
+              // fontSize: '0.75rem',
+              paddingTop: '4px',
+              paddingBottom: '4px',
+              marginLeft: '5px'
+            }}
+          >
+            {'Withdrawal'}
+          </MenuItem>
+        </SubMenu>
 
         <MenuItem
           href='/teller-suspicious-reports'

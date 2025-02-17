@@ -23,6 +23,9 @@ import TellerDetail from '@/views/shared/otherDetails/teller-detail'
 import { TransactionTypeEnum } from '@/utils/enums/enums'
 import SendMoneyTransactionDetail from '../type-based-detail/send-meney'
 import ReceiveMoneyTransactionDetail from '../type-based-detail/receive-money'
+import ConversionTransactionDetailComponent from '../type-based-detail/conversion'
+import IncomingFundsTransactionDetailComponent from '../type-based-detail/incoming-funds'
+import WithdrawFundsTransactionDetailComponent from '../type-based-detail/withdraw-funds'
 
 const AllTransactionSummary = ({ data }) => {
   const dispatch = useDispatch()
@@ -180,6 +183,15 @@ const AllTransactionSummary = ({ data }) => {
           <Grid item xs={12} sm={12}>
             <ReceiveMoneyTransactionDetail transactionId={data.id} />
           </Grid>
+        )}
+        {data?.type == TransactionTypeEnum.CONVERSION && (
+          <ConversionTransactionDetailComponent transactionId={data.id} />
+        )}
+        {data?.type == TransactionTypeEnum.TOP_UP_PAYMENT && (
+          <IncomingFundsTransactionDetailComponent transactionId={data.id} />
+        )}
+        {data?.type == TransactionTypeEnum.WITHDRAW_PAYMENT && (
+          <WithdrawFundsTransactionDetailComponent transactionId={data.id} />
         )}
         {data?.createdBy && (
           <Grid item xs={12} sm={12}>

@@ -11,14 +11,14 @@ import AllTransacationTable from '../table/table'
 import { AllTransactionTypes } from '@/utils/enums/enums'
 import { getAllTransactionAction } from '@/redux/transaction/action'
 
-const AllTransactionStatusPage = ({ isDashboardView = false }) => {
+const AllTransactionStatusPage = ({ isDashboardView = false, transactionType = null }) => {
   const dispatch = useDispatch()
   const [searchText, setSearchText] = useState('')
   const [filterSelection, setFilterSelection] = useState({
     fromDate: null,
     toDate: null,
     text: '',
-    transactionType: '',
+    transactionType: transactionType ? transactionType : '',
     transactionStatus: '',
     complianceStatus: isDashboardView ? 'OnHold' : ''
   })
@@ -137,6 +137,7 @@ const AllTransactionStatusPage = ({ isDashboardView = false }) => {
         <Grid container>
           {!isDashboardView && (
             <TransactionFilters
+              transactionType={transactionType}
               onRefreshClicked={handleRefresh}
               isSearchLoading={isSearchLoading}
               onSeachClick={handleSearch}
