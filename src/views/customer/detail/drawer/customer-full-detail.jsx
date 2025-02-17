@@ -42,10 +42,8 @@ const CustomerAllInformationDetail = ({ createdBy = null, customerId }) => {
       setIsCustomerLoading(true)
       const res = await dispatch(getFullCustomerByIdAction(customerId))
       if (res.payload.status === 200) {
-        setCustomerData({
-          ...res.payload
-        })
-        setAttachments(res?.payload?.documents || [])
+        setCustomerData(res?.payload?.data)
+        setAttachments(res?.payload?.data?.documents || [])
       }
       setIsCustomerLoading(false)
     } catch (e) {}
@@ -59,6 +57,7 @@ const CustomerAllInformationDetail = ({ createdBy = null, customerId }) => {
   console.log(customerId, 'sfsd')
 
   const customerDetails = [
+    { key: 'status', label: 'Compliance Status', value: customerData?.status },
     { key: 'firstName', label: 'First Name', value: customerData?.firstName },
     { key: 'lastName', label: 'Last Name', value: customerData?.lastName },
     { key: 'express', label: 'Type', value: customerData?.express ? 'Express Customer' : 'Full Customer' },

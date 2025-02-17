@@ -35,12 +35,12 @@ const AllBeneficiariesPage = ({ isDashboardView = false }) => {
       pageSize,
       text,
       payoutType: filterSelection.payoutType,
-      country: filterSelection.country,
+      beneficiaryCountry: filterSelection.country,
       complianceStatus: filterSelection.complianceStatus
     }
 
-    if (!payload.country) {
-      delete payload.country
+    if (!payload.beneficiaryCountry) {
+      delete payload.beneficiaryCountry
     }
     if (!payload.complianceStatus) {
       delete payload.complianceStatus

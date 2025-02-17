@@ -53,7 +53,7 @@ export const getFullCustomerByIdAction = createAsyncThunk(
   async (id, { dispatch, getState, rejectWithValue }) => {
     const res = await getfullCustomerById(id)
     if (res.status === 200) {
-      return { ...res.data, status: res.status }
+      return { data: res.data, status: res.status }
     } else {
       if (res && res.data && res.data?.message) {
         toast.error(res.data.message)

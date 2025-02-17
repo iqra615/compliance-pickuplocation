@@ -3,7 +3,7 @@ import { Typography } from '@mui/material'
 import ComplianceStatusDropDown from '@/components/shared/compliance-status-selection'
 import { getAllComplianceStatusAction } from '@/redux/lookup/action'
 import { useDispatch } from 'react-redux'
-import { Modules } from '@/utils/enums/enums'
+import { BeneficiaryTypeEnum, Modules } from '@/utils/enums/enums'
 import AMLReportBtn from '@/views/customer/ui/aml-report-btn'
 
 const TableColumn = ({ onBeneficiaryClick, onCustomerClick, isDashboardView }) => {
@@ -114,7 +114,9 @@ const TableColumn = ({ onBeneficiaryClick, onCustomerClick, isDashboardView }) =
               cell: ({ row }) => {
                 const rowId = row.original.id
                 const fileName = row.original?.name
-                return <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
+                const isShowAml =
+                  row.original?.beneficiaryType?.toLowerCase() == BeneficiaryTypeEnum.PERSONAL.toLowerCase()
+                return isShowAml ? <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} /> : <></>
               }
             }
           ]
@@ -169,7 +171,9 @@ const TableColumn = ({ onBeneficiaryClick, onCustomerClick, isDashboardView }) =
               cell: ({ row }) => {
                 const rowId = row.original.id
                 const fileName = row.original?.name
-                return <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
+                const isShowAml =
+                  row.original?.beneficiaryType?.toLowerCase() == BeneficiaryTypeEnum.PERSONAL.toLowerCase()
+                return isShowAml ? <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} /> : <></>
               }
             }
           ],

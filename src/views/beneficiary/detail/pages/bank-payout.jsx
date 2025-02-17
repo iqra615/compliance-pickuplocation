@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CircularProgress, Divider, Grid, Typogra
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import BeneficiaryAttachmentList from './attachment-list'
+import { BeneficiaryTypeEnum } from '@/utils/enums/enums'
 
 const BankPayoutBeneficiaryDetail = ({ onBankPayoutBeneficiryDetail = () => {}, beneficiaryId = null }) => {
   const [beneficiaryDetailState, setBeneficiaryDetailState] = useState(null)
@@ -40,7 +41,7 @@ const BankPayoutBeneficiaryDetail = ({ onBankPayoutBeneficiryDetail = () => {}, 
     )
 
   const beneficiaryDetail = [
-    { key: 'type', label: 'Beneficiary Type', value: 'Company' },
+    { key: 'type', label: 'Beneficiary Type', value: beneficiaryDetailState?.beneficiaryType },
     { key: 'complianceStatus', label: 'Compliance Status', value: beneficiaryDetailState?.complianceStatus },
     { key: 'status', label: 'Status', value: beneficiaryDetailState?.status },
     { key: 'nameLocal', label: 'Name', value: beneficiaryDetailState?.name },
@@ -87,7 +88,9 @@ const BankPayoutBeneficiaryDetail = ({ onBankPayoutBeneficiryDetail = () => {}, 
           title={<Typography variant='h6'>Beneficiary Information</Typography>}
           action={
             <>
-              <AMLReportBtn requesterId={beneficiaryId} fileName={beneficiaryDetailState?.nameLocal} />
+              {beneficiaryDetailState?.beneficiaryType?.toLowerCase() == BeneficiaryTypeEnum.PERSONAL.toLowerCase() && (
+                <AMLReportBtn requesterId={beneficiaryId} fileName={beneficiaryDetailState?.nameLocal} />
+              )}
             </>
           }
         />

@@ -11,6 +11,10 @@ export const Modules = {
   DIRECTOR: 5
 }
 
+export const BeneficiaryTypeEnum = {
+  COMPANY: 'Company',
+  PERSONAL: 'Personal'
+}
 export const TransactionTypeEnum = {
   SEND_CASH_PICKUP: 'SEND_CASH_PICKUP',
   SEND_BANK_TRANSFER: 'SEND_BANK_TRANSFER',
