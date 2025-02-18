@@ -100,11 +100,11 @@ const SingleTransactionStatusDropDown = ({
             <li
               key={key}
               {...otherProps}
+              style={{ padding: '2px', paddingLeft: '8px' }}
               className={`flex items-center mb-1 cursor-pointer ${
                 selectedValue?.id === option.id ? 'bg-gray-200' : ''
               }`}
             >
-              <Avatar className='me-2 ml-2' src={''} alt={`${option.text} Flag`} sx={{ width: 24, height: 24 }} />
               {option.text}
               {selectedValue?.id === option.id && (
                 <i style={{ color: 'blue', marginLeft: 'auto' }} className='ri-check-line mr-1'></i>

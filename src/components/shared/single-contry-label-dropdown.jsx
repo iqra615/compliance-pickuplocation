@@ -105,7 +105,12 @@ const SingleCountryDropDown = ({
                 selectedValue?.id === option.id ? 'bg-gray-200' : ''
               }`}
             >
-              <Avatar className='me-2 ml-2' src={''} alt={`${option.label} Flag`} sx={{ width: 24, height: 24 }} />
+              <Avatar
+                className='me-2 ml-2'
+                src={`https://orbitco.ca/flags-iso3/${option.id}.svg`}
+                alt={`${option.label} Flag`}
+                sx={{ width: 24, height: 24 }}
+              />
               {option.label}
               {selectedValue?.id === option.id && (
                 <i style={{ color: 'blue', marginLeft: 'auto' }} className='ri-check-line mr-1'></i>
@@ -124,7 +129,12 @@ const SingleCountryDropDown = ({
               startAdornment: (
                 <>
                   {loading && <CircularProgress size={20} sx={{ mr: 2 }} />}
-                  {params.InputProps.startAdornment}
+                  {selectedValue?.id && (
+                    <Avatar
+                      src={`https://orbitco.ca/flags-iso3/${selectedValue?.id}.svg`}
+                      sx={{ width: 24, height: 24, marginRight: 1 }} // Flag icon
+                    />
+                  )}
                 </>
               )
             }}

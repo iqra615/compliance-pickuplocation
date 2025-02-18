@@ -50,7 +50,8 @@ const CashPayoutBeneficiaryDetail = ({ onBankPayoutBeneficiryDetail = () => {}, 
     { key: 'country', label: 'Country', value: beneficiaryDetailState?.country },
     { key: 'nationality', label: 'Nationality', value: beneficiaryDetailState?.nationality },
     { key: 'city', label: 'City', value: beneficiaryDetailState?.city },
-    { key: 'state', label: 'State', value: beneficiaryDetailState?.state }
+    { key: 'state', label: 'State', value: beneficiaryDetailState?.state },
+    { key: 'address', label: 'Address', value: beneficiaryDetailState?.address }
   ]
 
   const getSmGridSize = key => {

@@ -1,6 +1,16 @@
 'use client'
 
-import { Box, Button, Grid, IconButton, InputAdornment, TextField, Typography, useMediaQuery } from '@mui/material'
+import {
+  Box,
+  Button,
+  Grid,
+  IconButton,
+  InputAdornment,
+  TextField,
+  Tooltip,
+  Typography,
+  useMediaQuery
+} from '@mui/material'
 import classNames from 'classnames'
 
 import CloseIcon from '@assets/icons/svgs/close.svg'
@@ -9,6 +19,8 @@ import CloseRISvgIcon from '@assets/icons/svgs/close-line.svg'
 import DocumentTypeLabelSelect from '@/components/shared/document-type-label-dropdown'
 import { Modules } from '@/utils/enums/enums'
 import TransactionsDocumentTypeLabelSelect from '@/components/shared/transaction-document-type-label-dropdown'
+import { allowedFileTypes, allowedMbSize, maxFileSize } from '@/utils/contants/constants'
+import toast from 'react-hot-toast'
 const DocumentAttachmentMini = ({
   country = '',
   attachments,
@@ -18,14 +30,30 @@ const DocumentAttachmentMini = ({
   attachmentErrors,
   firstRemoveAllow = true,
   isMandatory = true,
-  module = ''
+  module = '',
+  maxAttachmentAllowed = 4
 }) => {
   console.log(attachmentErrors, 'attachmenerro')
   const handleFileUpload = (index, event) => {
     const { files } = event.target
     if (files && files.length > 0) {
       const file = files[0]
+
+      const fileType = file.name.split('.').pop()?.toLowerCase()
+
       const reader = new FileReader()
+
+      if (!allowedFileTypes.includes(fileType)) {
+        toast.error('Unsupported file type. Allowed types: ' + allowedFileTypes.join(', '))
+        return
+      }
+
+      // Validate file size
+      if (file.size > maxFileSize) {
+        toast.error(`File exceeds the maximum size of ${allowedMbSize}`)
+        return
+      }
+
       reader.onloadend = () => {
         const base64String = reader.result.split(',')[1]
         onAttachmentChange(index, 'base64', base64String)
@@ -113,7 +141,7 @@ const DocumentAttachmentMini = ({
               </Grid>
               <Grid item xs={12} md={4}>
                 <Typography variant='body2' sx={{ mb: 1, color: 'black' }}>
-                  Document (Maximum Size: 1.5MB) {isMandatory && <span style={{ color: 'red' }}> *</span>}
+                  Document (Maximum Size: {allowedMbSize}) {isMandatory && <span style={{ color: 'red' }}> *</span>}
                 </Typography>
                 <Box display='flex' alignItems='center' sx={{ mb: 1 }}>
                   <TextField
@@ -161,11 +189,27 @@ const DocumentAttachmentMini = ({
             </div>
           </div>
         ))}
-        <Grid item xs={12}>
-          <Button size='small' variant='contained' onClick={onAddAttachment} startIcon={<AddIcon />}>
-            Add Item
-          </Button>
-        </Grid>
+
+        {maxAttachmentAllowed == attachments.length ? (
+          <>
+            <Grid item xs={12}>
+              <Tooltip arrow placement='right' title={`Only ${maxAttachmentAllowed} attachements are allowed`}>
+                <Button size='small' variant='outlined' onClick={() => {}} startIcon={<AddIcon />}>
+                  Add Item
+                </Button>
+              </Tooltip>
+            </Grid>
+          </>
+        ) : (
+          <>
+            {' '}
+            <Grid item xs={12}>
+              <Button size='small' variant='outlined' onClick={onAddAttachment} startIcon={<AddIcon />}>
+                Add Item
+              </Button>
+            </Grid>{' '}
+          </>
+        )}
       </Grid>
     </Grid>
   )

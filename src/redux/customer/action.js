@@ -108,6 +108,7 @@ export const getAMLDocumentByIdAction = createAsyncThunk(
   async (id, { dispatch, getState, rejectWithValue }) => {
     const res = await getAMLDocumentId(id)
     if (res.status === STATUSCODE.SUCCESS) {
+      console.log(res, '===response===')
       return { data: res.data, status: res.status }
     } else {
       if (res && res.data && res.data?.message) {

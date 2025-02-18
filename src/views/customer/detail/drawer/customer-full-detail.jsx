@@ -58,12 +58,15 @@ const CustomerAllInformationDetail = ({ createdBy = null, customerId }) => {
 
   const customerDetails = [
     { key: 'status', label: 'Compliance Status', value: customerData?.status },
+    // { key: 'date', label: 'Date', value: customerData?.date },
+
     { key: 'firstName', label: 'First Name', value: customerData?.firstName },
     { key: 'lastName', label: 'Last Name', value: customerData?.lastName },
     { key: 'express', label: 'Type', value: customerData?.express ? 'Express Customer' : 'Full Customer' },
     { key: 'dateOfBirth', label: 'Date of Birth', value: customerData?.dateOfBirth },
     { key: 'placeOfBirth', label: 'Place of Birth', value: customerData?.placeOfBirth },
     { key: 'gender', label: 'Gender', value: customerData?.gender },
+
     { key: 'nationality', label: 'Nationality', value: customerData?.nationality },
     { key: 'contactNo', label: 'Contact Number', value: customerData?.contactNumber },
     { key: 'email', label: 'Email', value: customerData?.email },

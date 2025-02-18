@@ -98,7 +98,7 @@ const SingleCountrySelect = ({ label = '', selectedCountry = {}, onChange = () =
             >
               <Avatar
                 className='me-2 ml-2'
-                src={`/icons/countries/${option.id}.svg`} // Path to your SVGs
+                src={`https://orbitco.ca/flags-iso3/${option.id}.svg`}
                 alt={`${option.label} Flag`}
                 sx={{ width: 24, height: 24 }}
               />
@@ -119,7 +119,12 @@ const SingleCountrySelect = ({ label = '', selectedCountry = {}, onChange = () =
               startAdornment: (
                 <>
                   {loading && <CircularProgress size={20} sx={{ mr: 2 }} />} {/* Loader when loading */}
-                  {params.InputProps.startAdornment}
+                  {selectedValue?.id && (
+                    <Avatar
+                      src={`https://orbitco.ca/flags-iso3/${selectedValue?.id}.svg`}
+                      sx={{ width: 24, height: 24, marginRight: 1 }} // Flag icon
+                    />
+                  )}
                 </>
               )
             }}

@@ -125,16 +125,11 @@ const DocumentTypeLabelSelect = ({
             <li
               key={key}
               {...otherProps}
+              style={{ padding: '2px', paddingLeft: '8px' }}
               className={`flex items-center mb-1 cursor-pointer ${
                 selectedValue?.id === option.id ? 'bg-gray-200' : ''
               }`} // Apply gray background if selected
             >
-              <Avatar
-                className='me-2 ml-2'
-                src={''} // Optionally, replace with an image if needed
-                alt={`${option.label} Icon`} // Update for document type
-                sx={{ width: 24, height: 24 }} // Adjust size as needed
-              />
               {option.label}
               {selectedValue?.id === option.id && ( // Show tick only on selected document type
                 <i style={{ color: 'blue', marginLeft: 'auto' }} className='ri-check-line mr-1'></i>
