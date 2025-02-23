@@ -71,34 +71,6 @@ const TransactionFilters = ({
   }
   return (
     <Grid container spacing={1} sx={{ p: 2 }}>
-      {transactionType == TransactionTypeEnum.SEND_BANK_TRANSFER && (
-        <Grid item xs={12} sm={2} md={2}>
-          <SendMoneySingleTransactionTypeDropdown
-            isMandatory={false}
-            label='Transaction Type'
-            selectedState={trasactionTypeState}
-            onChange={newItem => {
-              if (newItem) {
-                setTransacionTypeState(newItem.text)
-                setFilterSelection(prev => {
-                  return {
-                    ...prev,
-                    transactionType: newItem?.id
-                  }
-                })
-              } else {
-                setTransacionTypeState('')
-                setFilterSelection(prev => {
-                  return {
-                    ...prev,
-                    transactionType: ''
-                  }
-                })
-              }
-            }}
-          />
-        </Grid>
-      )}
       {!transactionType && (
         <Grid item xs={12} sm={2} md={2}>
           <SingleTransactionTypeDropdown

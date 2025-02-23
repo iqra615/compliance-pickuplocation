@@ -19,7 +19,8 @@ const AllTransacationTable = ({ isDashboardView, data, totalRecords, pagination,
 
   const [beneficiaryModal, setBeneficiaryModal] = useState({
     beneficiaryId: null,
-    isOpen: false
+    isOpen: false,
+    type: null
   })
 
   const onCustomerClick = rowData => {
@@ -34,7 +35,8 @@ const AllTransacationTable = ({ isDashboardView, data, totalRecords, pagination,
     if (rowData.beneficiaryId) {
       setBeneficiaryModal({
         isOpen: true,
-        beneficiaryId: rowData.beneficiaryId
+        beneficiaryId: rowData.beneficiaryId,
+        type: rowData.beneficiaryType
       })
     }
   }
@@ -117,10 +119,12 @@ const AllTransacationTable = ({ isDashboardView, data, totalRecords, pagination,
       {beneficiaryModal?.beneficiaryId && beneficiaryModal?.isOpen && (
         <BeneficiaryAllInformationModal
           open={beneficiaryModal.isOpen}
+          type={beneficiaryModal.type}
           handleReset={() => {
             setBeneficiaryModal({
               beneficiaryId: null,
-              isOpen: false
+              isOpen: false,
+              type: null
             })
           }}
           beneficiaryId={beneficiaryModal.beneficiaryId}

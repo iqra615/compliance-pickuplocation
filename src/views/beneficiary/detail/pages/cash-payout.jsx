@@ -40,17 +40,20 @@ const CashPayoutBeneficiaryDetail = ({ onBankPayoutBeneficiryDetail = () => {}, 
     )
 
   const beneficiaryDetail = [
-    { key: 'type', label: 'Beneficiary Type', value: 'Cash Payout' },
-    // { key: 'complianceStatus', label: 'Compliance Status', value: beneficiaryDetailState?.complianceStatus },
+    { key: 'type', label: 'Type', value: 'Cash Payout' },
+    { key: 'complianceStatus', label: 'Compliance Status', value: beneficiaryDetailState?.complianceStatus },
     { key: 'status', label: 'Status', value: beneficiaryDetailState?.status },
     { key: 'firstName', label: 'First Name', value: beneficiaryDetailState?.firstName },
     { key: 'middleName', label: 'Middle Name', value: beneficiaryDetailState?.middleName },
-    { key: 'Last Name', label: 'Last Name', value: beneficiaryDetailState?.lastName },
+    { key: 'lastName', label: 'Last Name', value: beneficiaryDetailState?.lastName },
+    { key: 'nameLocale', label: 'Original Name', value: beneficiaryDetailState?.nameLocale },
+    { key: 'contactNumber', label: 'Contact Number', value: beneficiaryDetailState?.contactNumber },
     { key: 'currency', label: 'Currency', value: beneficiaryDetailState?.currency },
     { key: 'country', label: 'Country', value: beneficiaryDetailState?.country },
     { key: 'nationality', label: 'Nationality', value: beneficiaryDetailState?.nationality },
     { key: 'city', label: 'City', value: beneficiaryDetailState?.city },
     { key: 'state', label: 'State', value: beneficiaryDetailState?.state },
+    { key: 'postalCode', label: 'Postal Code', value: beneficiaryDetailState?.postalCode },
     { key: 'address', label: 'Address', value: beneficiaryDetailState?.address }
   ]
 

@@ -21,7 +21,8 @@ export const TransactionTypeEnum = {
   RECEIVE_CASH: 'RECEIVE_CASH',
   CONVERSION: 'CONVERSION',
   WITHDRAW_PAYMENT: 'WITHDRAW_PAYMENT',
-  TOP_UP_PAYMENT: 'TOP_UP_PAYMENT'
+  TOP_UP_PAYMENT: 'TOP_UP_PAYMENT',
+  SEND_MONEY: 'SEND_MONEY'
 }
 
 export const BeneficiaryType = {

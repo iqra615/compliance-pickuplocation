@@ -41,7 +41,7 @@ const BankPayoutBeneficiaryDetail = ({ onBankPayoutBeneficiryDetail = () => {}, 
     )
 
   const beneficiaryDetail = [
-    { key: 'type', label: 'Beneficiary Type', value: beneficiaryDetailState?.beneficiaryType },
+    { key: 'type', label: 'Type', value: 'Bank Payout' },
     { key: 'complianceStatus', label: 'Compliance Status', value: beneficiaryDetailState?.complianceStatus },
     { key: 'status', label: 'Status', value: beneficiaryDetailState?.status },
     { key: 'nameLocal', label: 'Name', value: beneficiaryDetailState?.name },
