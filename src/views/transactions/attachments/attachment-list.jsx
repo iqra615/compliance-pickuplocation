@@ -94,7 +94,8 @@ const TransactionAttachmentList = ({ transactionId }) => {
                 <div
                   key={i}
                   className='flex items-center gap-4 border p-2 rounded-lg shadow-sm w-full' // Full width
-                  style={{ width: '100%' }} // Ensures full width
+                  style={{ width: '100%', cursor: 'pointer' }} // Ensures full width
+                  onClick={() => window.open(document.link, '_blank')}
                 >
                   <div>
                     <AttachmentIcon width={'25px'} height={'25px'} />
