@@ -42,6 +42,7 @@ const BankPayoutBeneficiaryDetail = ({ onBankPayoutBeneficiryDetail = () => {}, 
 
   const beneficiaryDetail = [
     { key: 'type', label: 'Type', value: 'Bank Payout' },
+    { key: 'beneficiaryType', label: 'Beneficiary Type', value: beneficiaryDetailState?.beneficiaryType },
     { key: 'complianceStatus', label: 'Compliance Status', value: beneficiaryDetailState?.complianceStatus },
     { key: 'status', label: 'Status', value: beneficiaryDetailState?.status },
     { key: 'nameLocal', label: 'Name', value: beneficiaryDetailState?.name },
@@ -72,7 +73,7 @@ const BankPayoutBeneficiaryDetail = ({ onBankPayoutBeneficiryDetail = () => {}, 
       case 'email':
         return 6
       case 'address':
-        return 12
+        return 8
       case 'idDocType':
         return 6
       default:
