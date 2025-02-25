@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import BeneficiaryAttachmentList from './attachment-list'
 import { BeneficiaryTypeEnum } from '@/utils/enums/enums'
+import { BeneficiaryRegionalTypeEnum } from '@/utils/helpers/beneficiary'
 
 const BankPayoutBeneficiaryDetail = ({ onBankPayoutBeneficiryDetail = () => {}, beneficiaryId = null }) => {
   const [beneficiaryDetailState, setBeneficiaryDetailState] = useState(null)
@@ -89,7 +90,8 @@ const BankPayoutBeneficiaryDetail = ({ onBankPayoutBeneficiryDetail = () => {}, 
           title={<Typography variant='h6'>Beneficiary Information</Typography>}
           action={
             <>
-              {beneficiaryDetailState?.beneficiaryType?.toLowerCase() == BeneficiaryTypeEnum.PERSONAL.toLowerCase() && (
+              {beneficiaryDetailState?.beneficiaryType?.toLowerCase() ==
+                BeneficiaryRegionalTypeEnum.PERSONAL.toLowerCase() && (
                 <AMLReportBtn requesterId={beneficiaryId} fileName={beneficiaryDetailState?.nameLocal} />
               )}
             </>

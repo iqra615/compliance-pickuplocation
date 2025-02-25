@@ -10,6 +10,7 @@ import BeneficiaryPayoutDetail from '../pages/beneficiary-payout'
 import { BeneficiaryType } from '@/utils/enums/enums'
 import BankPayoutBeneficiaryDetail from '../pages/bank-payout'
 import CashPayoutBeneficiaryDetail from '../pages/cash-payout'
+import { BeneficiaryTransactionTypeEnum } from '@/utils/helpers/beneficiary'
 
 const BeneficiaryAllInformation = ({ type = '', beneficiaryId, createdBy }) => {
   const [beneficiaryData, setBeneficiaryData] = useState(null)
@@ -22,7 +23,7 @@ const BeneficiaryAllInformation = ({ type = '', beneficiaryId, createdBy }) => {
             <TellerDetail tellerId={createdBy} />
           </Grid>
         )}
-        {type == BeneficiaryType.BANK_PAYOUT && (
+        {type == BeneficiaryTransactionTypeEnum.BANK_PAYOUT && (
           <Grid item xs={12}>
             <BankPayoutBeneficiaryDetail
               beneficiaryId={beneficiaryId}
@@ -32,7 +33,7 @@ const BeneficiaryAllInformation = ({ type = '', beneficiaryId, createdBy }) => {
             />
           </Grid>
         )}
-        {type == BeneficiaryType.CASH_PAYOUT && (
+        {type == BeneficiaryTransactionTypeEnum.CASH_PAYOUT && (
           <Grid item xs={12}>
             <CashPayoutBeneficiaryDetail
               beneficiaryId={beneficiaryId}
@@ -42,7 +43,7 @@ const BeneficiaryAllInformation = ({ type = '', beneficiaryId, createdBy }) => {
             />
           </Grid>
         )}
-        {type != BeneficiaryType.BANK_PAYOUT && type != BeneficiaryType.CASH_PAYOUT && (
+        {type != BeneficiaryTransactionTypeEnum.BANK_PAYOUT && type != BeneficiaryTransactionTypeEnum.CASH_PAYOUT && (
           <Grid item xs={12}>
             <BeneficiaryPayoutDetail
               beneficiaryId={beneficiaryId}

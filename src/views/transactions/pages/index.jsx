@@ -9,9 +9,9 @@ import { useDispatch } from 'react-redux'
 import { format } from 'date-fns'
 import AllTransacationTable from '../table/table'
 import { AllTransactionTypes } from '@/utils/enums/enums'
-import { getAllTransactionAction } from '@/redux/transaction/action'
+import { getAllTransactionAction, getAllTransactionByRequesterAction } from '@/redux/transaction/action'
 
-const AllTransactionStatusPage = ({ isDashboardView = false, transactionType = null }) => {
+const AllTransactionStatusPage = ({ requesterId = null, isDashboardView = false, transactionType = null }) => {
   const dispatch = useDispatch()
   const [searchText, setSearchText] = useState('')
   const [filterSelection, setFilterSelection] = useState({
@@ -69,7 +69,9 @@ const AllTransactionStatusPage = ({ isDashboardView = false, transactionType = n
       delete payload.text
     }
 
-    let response = await dispatch(getAllTransactionAction({ requestObj: payload }))
+    let response = requesterId
+      ? await dispatch(getAllTransactionByRequesterAction({ requestObj: { ...payload, requesterId } }))
+      : await dispatch(getAllTransactionAction({ requestObj: payload }))
 
     if (response?.payload?.status == 200) {
       const { records, totalRecords } = response?.payload?.data

@@ -5,6 +5,11 @@ import { getAllComplianceStatusAction } from '@/redux/lookup/action'
 import { useDispatch } from 'react-redux'
 import { BeneficiaryType, BeneficiaryTypeEnum, Modules } from '@/utils/enums/enums'
 import AMLReportBtn from '@/views/customer/ui/aml-report-btn'
+import {
+  BeneficiaryRegionalTypeEnum,
+  BeneficiaryTransactionTypeEnum,
+  getLabelByBeneficiaryTransactionType
+} from '@/utils/helpers/beneficiary'
 
 const TableColumn = ({ onBeneficiaryClick, onCustomerClick, isDashboardView }) => {
   const [complianceStatusState, setComplianceStatusState] = useState([])
@@ -33,7 +38,7 @@ const TableColumn = ({ onBeneficiaryClick, onCustomerClick, isDashboardView }) =
                     onClick={() => onBeneficiaryClick(row.original)}
                     style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
                   >
-                    {value || ''}
+                    {value || 'N/A'}
                   </Typography>
                 )
               }
@@ -49,9 +54,17 @@ const TableColumn = ({ onBeneficiaryClick, onCustomerClick, isDashboardView }) =
                     onClick={() => onCustomerClick(row.original)}
                     style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
                   >
-                    {value || ''}
+                    {value || 'N/A'}
                   </Typography>
                 )
+              }
+            },
+            {
+              header: 'Type',
+              accessorKey: 'type',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{getLabelByBeneficiaryTransactionType(value) || ''}</Typography>
               }
             },
             {
@@ -59,7 +72,7 @@ const TableColumn = ({ onBeneficiaryClick, onCustomerClick, isDashboardView }) =
               accessorKey: 'contactNumber',
               cell: ({ getValue }) => {
                 const value = getValue()
-                return <Typography>{value || ''}</Typography>
+                return <Typography>{value || 'N/A'}</Typography>
               }
             },
 
@@ -68,7 +81,7 @@ const TableColumn = ({ onBeneficiaryClick, onCustomerClick, isDashboardView }) =
               accessorKey: 'nationality',
               cell: ({ getValue }) => {
                 const value = getValue()
-                return <Typography>{value || ''}</Typography>
+                return <Typography>{value || 'N/A'}</Typography>
               }
             },
             {
@@ -76,7 +89,7 @@ const TableColumn = ({ onBeneficiaryClick, onCustomerClick, isDashboardView }) =
               accessorKey: 'country',
               cell: ({ getValue }) => {
                 const value = getValue()
-                return <Typography>{value || ''}</Typography>
+                return <Typography>{value || 'N/A'}</Typography>
               }
             },
             {
@@ -84,7 +97,7 @@ const TableColumn = ({ onBeneficiaryClick, onCustomerClick, isDashboardView }) =
               accessorKey: 'currency',
               cell: ({ getValue }) => {
                 const value = getValue()
-                return <Typography>{value || ''}</Typography>
+                return <Typography>{value || 'N/A'}</Typography>
               }
             },
 
@@ -93,7 +106,7 @@ const TableColumn = ({ onBeneficiaryClick, onCustomerClick, isDashboardView }) =
               accessorKey: 'status',
               cell: ({ getValue }) => {
                 const value = getValue()
-                return <Typography>{value || ''}</Typography>
+                return <Typography>{value || 'N/A'}</Typography>
               }
             },
             {
@@ -115,8 +128,8 @@ const TableColumn = ({ onBeneficiaryClick, onCustomerClick, isDashboardView }) =
                 const rowId = row.original.id
                 const fileName = row.original?.name
                 const isShowAml =
-                  row.original?.beneficiaryType?.toLowerCase() == BeneficiaryTypeEnum.PERSONAL.toLowerCase() ||
-                  row?.original?.type == BeneficiaryType.CASH_PAYOUT
+                  row.original?.beneficiaryType?.toLowerCase() == BeneficiaryRegionalTypeEnum.PERSONAL.toLowerCase() ||
+                  row?.original?.type == BeneficiaryTransactionTypeEnum.CASH_PAYOUT
                 return isShowAml ? <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} /> : <></>
               }
             }
@@ -173,8 +186,8 @@ const TableColumn = ({ onBeneficiaryClick, onCustomerClick, isDashboardView }) =
                 const rowId = row.original.id
                 const fileName = row.original?.name
                 const isShowAml =
-                  row.original?.beneficiaryType?.toLowerCase() == BeneficiaryTypeEnum.PERSONAL.toLowerCase() ||
-                  row?.original?.type == BeneficiaryType.CASH_PAYOUT
+                  row.original?.beneficiaryType?.toLowerCase() == BeneficiaryRegionalTypeEnum.PERSONAL.toLowerCase() ||
+                  row?.original?.type == BeneficiaryTransactionTypeEnum.CASH_PAYOUT
                 return isShowAml ? <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} /> : <></>
               }
             }

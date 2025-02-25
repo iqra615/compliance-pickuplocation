@@ -24,6 +24,7 @@ import { Modules } from '@/utils/enums/enums'
 import AttachmentList from '@/views/shared/attachments/list'
 import AMLReportBtn from '../../ui/aml-report-btn'
 import TellerDetail from '@/views/shared/otherDetails/teller-detail'
+import RequesterTransactionHistoryBtn from '@/views/transactions/requester-history/history-btn'
 const CustomerAllInformationDetail = ({ createdBy = null, customerId }) => {
   const dispatch = useDispatch()
   const [isCustomerLoading, setIsCustomerLoading] = useState(false)
@@ -127,7 +128,10 @@ const CustomerAllInformationDetail = ({ createdBy = null, customerId }) => {
                 title={<Typography variant='h6'>Customer Information</Typography>}
                 action={
                   <>
-                    <AMLReportBtn requesterId={customerId} fileName={customerData?.firstName} />
+                    <div className='flex gap-2'>
+                      <RequesterTransactionHistoryBtn key={customerId} requesterId={customerId} />
+                      <AMLReportBtn requesterId={customerId} fileName={customerData?.firstName} />
+                    </div>
                   </>
                 }
               />

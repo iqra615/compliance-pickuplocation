@@ -6,6 +6,7 @@ import { getAllComplianceStatusAction } from '@/redux/lookup/action'
 import { useDispatch } from 'react-redux'
 import { Modules } from '@/utils/enums/enums'
 import AMLReportBtn from '../ui/aml-report-btn'
+import RequesterTransactionHistoryBtn from '@/views/transactions/requester-history/history-btn'
 
 const TableColumn = ({ onCustomerClick, isDashboardView }) => {
   const dispatch = useDispatch()
@@ -149,6 +150,14 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
                 const rowId = row.original.id
                 const fileName = row.original?.firstName + '_' + row.original?.accountNumber
                 return <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
+              }
+            },
+            {
+              header: 'Transaction History',
+              accessorKey: '',
+              cell: ({ row }) => {
+                const rowId = row.original.id
+                return <RequesterTransactionHistoryBtn key={rowId} requesterId={rowId} />
               }
             }
           ]
