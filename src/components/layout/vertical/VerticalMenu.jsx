@@ -218,7 +218,7 @@ const VerticalMenu = ({ scrollMenu }) => {
               marginLeft: '5px'
             }}
           >
-            {'Withdrawal'}
+            {'Withdraw'}
           </MenuItem>
         </SubMenu>
 

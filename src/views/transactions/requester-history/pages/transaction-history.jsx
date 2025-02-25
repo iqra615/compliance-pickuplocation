@@ -1,7 +1,7 @@
 import AllTranscationPage from '../..'
 
-const RequesterTransactionHistory = ({ requesterId = null }) => {
-  return <AllTranscationPage requesterId={requesterId} />
+const RequesterTransactionHistory = ({ title = '', requesterId = null }) => {
+  return <AllTranscationPage title={title} requesterId={requesterId} />
 }
 
 export default RequesterTransactionHistory

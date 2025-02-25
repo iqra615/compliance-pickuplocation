@@ -4,7 +4,7 @@ import { useState } from 'react'
 import TransactionHistory from '@assets/icons/svgs/transaction-history.svg'
 import RequesterTransactionHistoryModal from './modal'
 
-const RequesterTransactionHistoryBtn = ({ requesterId }) => {
+const RequesterTransactionHistoryBtn = ({ requesterId, title = '' }) => {
   const [isHistoryOpen, setIsHistoryOpen] = useState(false)
   return (
     <>
@@ -20,11 +20,16 @@ const RequesterTransactionHistoryBtn = ({ requesterId }) => {
         size='small'
         variant='outlined'
       >
-        Transaction History
+        Transactions
       </Button>
 
       {isHistoryOpen && (
-        <RequesterTransactionHistoryModal open={isHistoryOpen} setOpen={setIsHistoryOpen} requesterId={requesterId} />
+        <RequesterTransactionHistoryModal
+          open={isHistoryOpen}
+          setOpen={setIsHistoryOpen}
+          requesterId={requesterId}
+          title={title}
+        />
       )}
     </>
   )

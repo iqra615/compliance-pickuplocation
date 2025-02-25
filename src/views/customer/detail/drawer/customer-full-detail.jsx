@@ -129,7 +129,11 @@ const CustomerAllInformationDetail = ({ createdBy = null, customerId }) => {
                 action={
                   <>
                     <div className='flex gap-2'>
-                      <RequesterTransactionHistoryBtn key={customerId} requesterId={customerId} />
+                      <RequesterTransactionHistoryBtn
+                        key={customerId}
+                        requesterId={customerId}
+                        title={customerData?.firstName + ' -'}
+                      />
                       <AMLReportBtn requesterId={customerId} fileName={customerData?.firstName} />
                     </div>
                   </>

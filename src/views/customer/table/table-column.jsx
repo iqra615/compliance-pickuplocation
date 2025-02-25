@@ -55,7 +55,7 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
               }
             },
             {
-              header: 'Customer',
+              header: 'First Name',
               accessorKey: 'firstName',
               cell: ({ getValue }) => {
                 const value = getValue()
@@ -157,7 +157,8 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
               accessorKey: '',
               cell: ({ row }) => {
                 const rowId = row.original.id
-                return <RequesterTransactionHistoryBtn key={rowId} requesterId={rowId} />
+                const fileName = row.original?.accountNumber + ' ' + row.original?.firstName + ' -'
+                return <RequesterTransactionHistoryBtn key={rowId} requesterId={rowId} title={fileName} />
               }
             }
           ]

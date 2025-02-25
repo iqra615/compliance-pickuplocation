@@ -5,14 +5,14 @@ import { useRouter } from 'next/navigation'
 import BackIcon from '@assets/icons/svgs/back.svg'
 import AllTransactionStatusPage from './pages'
 
-const AllTranscationPage = ({ requesterId = null, transactionType = null }) => {
+const AllTranscationPage = ({ title = '', requesterId = null, transactionType = null }) => {
   const router = useRouter()
   return (
     <Grid container spacing={6}>
       <Grid item xs={12} sm={12}>
         <Box sx={{ borderLeft: '4px solid red', pl: 2 }}>
           <Typography variant='h5' sx={{ textAlign: 'left' }}>
-            {'All Transactions'}
+            {title ? title : 'All'} Transactions
           </Typography>
         </Box>
       </Grid>

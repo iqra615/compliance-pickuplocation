@@ -3,7 +3,7 @@ import { Dialog, DialogTitle, IconButton, Grid, Box, Typography, Drawer, Divider
 import CloseIcon from '@assets/icons/svgs/close.svg'
 import RequesterTransactionHistory from './pages/transaction-history'
 
-const RequesterTransactionHistoryModal = ({ open, setOpen, requesterId = null }) => {
+const RequesterTransactionHistoryModal = ({ title = '', open, setOpen, requesterId = null }) => {
   const handleClose = () => {
     setOpen(false)
   }
@@ -23,7 +23,9 @@ const RequesterTransactionHistoryModal = ({ open, setOpen, requesterId = null })
         </IconButton>
       </div>
       <Divider />
-      <RequesterTransactionHistory requesterId={requesterId} />
+      <div className='mt-3'>
+        <RequesterTransactionHistory title={title} requesterId={requesterId} />
+      </div>
     </Drawer>
   )
   // return (
