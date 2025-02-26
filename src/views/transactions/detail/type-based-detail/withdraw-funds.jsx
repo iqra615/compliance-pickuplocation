@@ -4,6 +4,7 @@ import { getComplianceStatusColor, getStatusColor } from '@/utils/helpers'
 import { Card, CardContent, CardHeader, CircularProgress, Divider, Grid, Typography } from '@mui/material'
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
+import TransactionAttachmentList from '../../attachments/attachment-list'
 
 const WithdrawFundsTransactionDetailComponent = ({ transactionId }) => {
   const [isTransactionLoading, setIsTransactionLoading] = useState(false)
@@ -91,7 +92,7 @@ const WithdrawFundsTransactionDetailComponent = ({ transactionId }) => {
               }
             />
             <Divider />
-            {isTransactionLoading && (
+            {isTransactionLoading ? (
               <CardContent>
                 <Grid container spacing={2}>
                   <Grid
@@ -104,31 +105,35 @@ const WithdrawFundsTransactionDetailComponent = ({ transactionId }) => {
                   </Grid>
                 </Grid>{' '}
               </CardContent>
-            )}
-            <CardContent>
-              <Grid container spacing={2}>
-                <Grid item xs={12} sm={12} md={12}>
-                  <div className='card mb-1 rounded-xl'>
-                    <div className='card-body'>
-                      <div className='grid grid-cols-3 gap-4 dark:divide-gray-700'>
-                        {transactionDetail.map((stat, index) => (
-                          <div className='flex items-center space-x-3 p-4' key={index}>
-                            <div className='flex-grow text-left'>
-                              <span className='block text-sm text-gray-500 dark:text-gray-400'>{stat.label}</span>
-                              <div className='flex items-center'>
-                                <span style={{ color: stat?.color ? stat?.color : 'black', fontWeight: 'bold' }}>
-                                  {stat.value || 'N/A'}
-                                </span>
+            ) : (
+              <CardContent>
+                <Grid container spacing={2}>
+                  <Grid item xs={12} sm={12} md={12}>
+                    <div className='card mb-1 rounded-xl'>
+                      <div className='card-body'>
+                        <div className='grid grid-cols-3 gap-4 dark:divide-gray-700'>
+                          {transactionDetail.map((stat, index) => (
+                            <div className='flex items-center space-x-3 p-4' key={index}>
+                              <div className='flex-grow text-left'>
+                                <span className='block text-sm text-gray-500 dark:text-gray-400'>{stat.label}</span>
+                                <div className='flex items-center'>
+                                  <span style={{ color: stat?.color ? stat?.color : 'black', fontWeight: 'bold' }}>
+                                    {stat.value || 'N/A'}
+                                  </span>
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        ))}
+                          ))}
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  </Grid>
+                  <Grid item xs={12} sm={12} md={12}>
+                    <TransactionAttachmentList transactionId={transactionId} />
+                  </Grid>
                 </Grid>
-              </Grid>
-            </CardContent>
+              </CardContent>
+            )}
           </Card>
         </Grid>
       </Grid>

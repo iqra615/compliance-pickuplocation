@@ -26,6 +26,9 @@ import ReceiveMoneyTransactionDetail from '../type-based-detail/receive-money'
 import ConversionTransactionDetailComponent from '../type-based-detail/conversion'
 import IncomingFundsTransactionDetailComponent from '../type-based-detail/incoming-funds'
 import WithdrawFundsTransactionDetailComponent from '../type-based-detail/withdraw-funds'
+import CustomerAllInformationDetail from '@/views/customer/detail/drawer/customer-full-detail'
+import BusinessFullDetailPage from '@/views/business/detail/pages'
+import BeneficiaryAllInformation from '@/views/beneficiary/detail/drawer/beneficiary-full-detail'
 
 const AllTransactionSummary = ({ data }) => {
   const dispatch = useDispatch()
@@ -200,21 +203,21 @@ const AllTransactionSummary = ({ data }) => {
         )}
         {data?.customerId && (
           <Grid item xs={12} sm={12}>
-            <CustomerDetailForTransaction customerId={data.customerId} />
+            <CustomerAllInformationDetail customerId={data.customerId} />
           </Grid>
         )}
 
         {data?.businessId && (
           <Grid item xs={12} sm={12}>
-            <BusinessDetailforTransaction businessId={data.businessId} />
+            <BusinessFullDetailPage businessData={{ id: data.businessId }} />
           </Grid>
         )}
         {data?.beneficiaryId && (
           <Grid item xs={12} sm={12}>
-            <BeneficiaryDetailforTransaction beneficiaryId={data.beneficiaryId} />
+            <BeneficiaryAllInformation type={data.beneficiaryType} beneficiaryId={data.beneficiaryId} />
           </Grid>
         )}
-        <Grid
+        {/* <Grid
           item
           xs={12}
           sm={12}
@@ -223,7 +226,7 @@ const AllTransactionSummary = ({ data }) => {
           }}
         >
           <TransactionAttachmentList transactionId={data?.id} />
-        </Grid>
+        </Grid> */}
         {/* <Grid item xs={12} sm={12}>
           <Grid container spacing={2} className='mt-3'>
             <AllReceiptFormat transactionId={data?.id} />

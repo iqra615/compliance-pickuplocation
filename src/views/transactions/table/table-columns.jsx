@@ -11,6 +11,7 @@ const TableColumn = ({
   onTransactionClick = () => {},
   onCustomerClick = () => {},
   onBeneficiaryClick = () => {},
+  onBusinessClick = () => {},
   isDashboardView
 }) => {
   const [complianceStatusState, setComplianceStatusState] = useState([])
@@ -45,19 +46,34 @@ const TableColumn = ({
               }
             },
             {
-              header: 'Customer',
-              accessorKey: 'customer',
+              header: 'Customer/Business',
+              accessorKey: '',
               cell: ({ row }) => {
-                const value = row.original.customer
-                return (
-                  <Typography
-                    component='a'
-                    onClick={() => onCustomerClick(row.original)}
-                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
-                  >
-                    {value || ''}
-                  </Typography>
-                )
+                const customer = row.original.customer
+                const business = row.original.business
+                if (customer) {
+                  return (
+                    <Typography
+                      component='a'
+                      onClick={() => onCustomerClick(row.original)}
+                      style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                    >
+                      {customer || 'N/A'}
+                    </Typography>
+                  )
+                } else if (business) {
+                  return (
+                    <Typography
+                      component='a'
+                      onClick={() => onBusinessClick(row.original)}
+                      style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                    >
+                      {business || 'N/A'}
+                    </Typography>
+                  )
+                } else {
+                  return <Typography>{'N/A'}</Typography>
+                }
               }
             },
             {
@@ -173,19 +189,34 @@ const TableColumn = ({
               }
             },
             {
-              header: 'Customer',
-              accessorKey: 'customer',
+              header: 'Customer/Business',
+              accessorKey: '',
               cell: ({ row }) => {
-                const value = row.original.customer
-                return (
-                  <Typography
-                    component='a'
-                    onClick={() => onCustomerClick(row.original)}
-                    style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
-                  >
-                    {value || ''}
-                  </Typography>
-                )
+                const customer = row.original.customer
+                const business = row.original.business
+                if (customer) {
+                  return (
+                    <Typography
+                      component='a'
+                      onClick={() => onCustomerClick(row.original)}
+                      style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                    >
+                      {customer || 'N/A'}
+                    </Typography>
+                  )
+                } else if (business) {
+                  return (
+                    <Typography
+                      component='a'
+                      onClick={() => onBusinessClick(row.original)}
+                      style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
+                    >
+                      {business || 'N/A'}
+                    </Typography>
+                  )
+                } else {
+                  return <Typography>{'N/A'}</Typography>
+                }
               }
             },
             {

@@ -5,11 +5,17 @@ import { useEffect, useState } from 'react'
 import CustomerAllInformationModal from '@/views/customer/detail/drawer'
 import BeneficiaryAllInformationModal from '@/views/beneficiary/detail/drawer'
 import AllTransactionSummaryDrawer from '../detail/drawer'
+import BusinessFullDetailDrawer from '@/views/business/detail/drawer'
 
 const AllTransacationTable = ({ isDashboardView, data, totalRecords, pagination, onPagination }) => {
   const [customerModal, setCustomerModal] = useState({
     customerId: null,
     isOpen: false
+  })
+
+  const [businessFullDetailModal, setBusinessFullDetailModal] = useState({
+    isOpen: false,
+    detail: false
   })
 
   const [isTransacationDetailModal, setIsTransactionDetailModal] = useState({
@@ -50,10 +56,20 @@ const AllTransacationTable = ({ isDashboardView, data, totalRecords, pagination,
     }
   }
 
+  const onBusinessClick = rowData => {
+    setBusinessFullDetailModal({
+      isOpen: true,
+      detail: {
+        id: rowData.businessId
+      }
+    })
+  }
+
   const columns = TableColumn({
     onTransactionClick,
     onCustomerClick,
     onBeneficiaryClick,
+    onBusinessClick,
     isDashboardView
   })
   const handleChangePage = newPage => {
@@ -128,6 +144,18 @@ const AllTransacationTable = ({ isDashboardView, data, totalRecords, pagination,
             })
           }}
           beneficiaryId={beneficiaryModal.beneficiaryId}
+        />
+      )}
+      {businessFullDetailModal.isOpen && businessFullDetailModal.detail && (
+        <BusinessFullDetailDrawer
+          businessData={businessFullDetailModal.detail}
+          open={businessFullDetailModal.isOpen}
+          handleReset={() => {
+            setBusinessFullDetailModal({
+              isOpen: false,
+              detail: null
+            })
+          }}
         />
       )}
     </>
