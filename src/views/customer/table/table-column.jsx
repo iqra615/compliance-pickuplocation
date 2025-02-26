@@ -153,7 +153,7 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
               }
             },
             {
-              header: 'Transaction History',
+              header: 'Transaction',
               accessorKey: '',
               cell: ({ row }) => {
                 const rowId = row.original.id
@@ -222,6 +222,15 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
                 const rowId = row.original.id
                 const fileName = row.original?.firstName + '_' + row.original?.accountNumber
                 return <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
+              }
+            },
+            {
+              header: 'Transaction',
+              accessorKey: '',
+              cell: ({ row }) => {
+                const rowId = row.original.id
+                const fileName = row.original?.accountNumber + ' ' + row.original?.firstName + ' -'
+                return <RequesterTransactionHistoryBtn key={rowId} requesterId={rowId} title={fileName} />
               }
             }
           ],
