@@ -2,6 +2,7 @@
 
 // Hook Imports
 import useVerticalNav from '@menu/hooks/useVerticalNav'
+import MenuIcon from '@assets/icons/svgs/menu.svg'
 
 const NavToggle = () => {
   // Hooks
@@ -15,7 +16,7 @@ const NavToggle = () => {
     <>
       {/* <i className='ri-menu-line text-xl cursor-pointer' onClick={handleClick} /> */}
       {/* Comment following code and uncomment above code in order to toggle menu on desktop screens as well */}
-      {isBreakpointReached && <i className='ri-menu-line text-xl cursor-pointer' onClick={handleClick} />}
+      {isBreakpointReached && <MenuIcon className='cursor-pointer' onClick={handleClick} />}
     </>
   )
 }

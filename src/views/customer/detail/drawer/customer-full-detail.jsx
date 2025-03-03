@@ -25,6 +25,7 @@ import AttachmentList from '@/views/shared/attachments/list'
 import AMLReportBtn from '../../ui/aml-report-btn'
 import TellerDetail from '@/views/shared/otherDetails/teller-detail'
 import RequesterTransactionHistoryBtn from '@/views/transactions/requester-history/history-btn'
+import NoteComponent from '@/views/note-comments'
 const CustomerAllInformationDetail = ({ createdBy = null, customerId }) => {
   const dispatch = useDispatch()
   const [isCustomerLoading, setIsCustomerLoading] = useState(false)
@@ -243,6 +244,9 @@ const CustomerAllInformationDetail = ({ createdBy = null, customerId }) => {
                 </Grid>
               </CardContent>
             </Card>
+          </Grid>
+          <Grid item xs={12} sm={12}>
+            <NoteComponent />
           </Grid>
         </Grid>
       </div>
