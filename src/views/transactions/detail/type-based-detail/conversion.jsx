@@ -6,6 +6,8 @@ import { Card, CardContent, CardHeader, CircularProgress, Divider, Grid, Typogra
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import TransactionAttachmentList from '../../attachments/attachment-list'
+import NoteComponent from '@/views/note-comments'
+import { Modules } from '@/utils/enums/enums'
 
 const ConversionTransactionDetailComponent = ({ transactionId }) => {
   const [isTransactionLoading, setIsTransactionLoading] = useState(false)

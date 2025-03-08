@@ -1,9 +1,12 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import {
+  createCustomerResourceNote,
   customerCompliaceDecision,
+  deleteCustomerResourceNote,
   getAllCustomer,
   getAMLDocumentId,
   getCustomerAttachments,
+  getCustomerResourceNoteById,
   getfullCustomerById,
   getMinimalCustomById,
   updateOtherDocumentByCustomerId
@@ -127,6 +130,61 @@ export const getCustomerAttachmentsAction = createAsyncThunk(
   async (id, { dispatch, getState, rejectWithValue }) => {
     const res = await getCustomerAttachments(id)
     if (res.status === STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const createCustomerResourceNoteAction = createAsyncThunk(
+  'Customer/createCustomerResourceNote',
+  async (payload, { dispatch, getState, rejectWithValue }) => {
+    const res = await createCustomerResourceNote(payload)
+    if (res.status === 201) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const getCustomerResourceNoteByIdAction = createAsyncThunk(
+  'Customer/getCustomerResourceNoteById',
+  async (id, { dispatch, getState, rejectWithValue }) => {
+    const res = await getCustomerResourceNoteById(id)
+    if (res.status === STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const deleteCustomerResourceNoteAction = createAsyncThunk(
+  'Customer/deleteCustomerResourceNote',
+  async (payload, { dispatch, getState, rejectWithValue }) => {
+    const res = await deleteCustomerResourceNote(payload)
+    if (res.status === STATUSCODE.SUCCESS) {
+      toast.success('Note Deleted Successfully!')
       return { data: res.data, status: res.status }
     } else {
       if (res && res.data && res.data?.message) {

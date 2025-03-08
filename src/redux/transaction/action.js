@@ -1,6 +1,8 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import {
   addTransactionDocument,
+  createTransactionResourceNote,
+  deleteTransactionResourceNote,
   getAllAttachments,
   getAllTransaction,
   getAllTransactionByRequester,
@@ -12,6 +14,7 @@ import {
   getReportById,
   getSendMoneyTransacton,
   getTopUpPayment,
+  getTransactionResourceNoteById,
   getWithdrawlPayment,
   transactionCompliaceDecision
 } from './service'
@@ -280,6 +283,61 @@ export const getTopUpPaymentAction = createAsyncThunk(
   async (data, { dispatch, getState, rejectWithValue }) => {
     const res = await getTopUpPayment(data)
     if (res.status == STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const createTransactionResourceNoteAction = createAsyncThunk(
+  'Transactions/createTransactionResourceNote',
+  async (payload, { dispatch, getState, rejectWithValue }) => {
+    const res = await createTransactionResourceNote(payload)
+    if (res.status === 201) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const getTransactionResourceNoteByIdAction = createAsyncThunk(
+  'Transactions/getTransactionResourceNoteById',
+  async (id, { dispatch, getState, rejectWithValue }) => {
+    const res = await getTransactionResourceNoteById(id)
+    if (res.status === STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const deleteTransactionResourceNoteAction = createAsyncThunk(
+  'Transactions/deleteTransactionResourceNote',
+  async (payload, { dispatch, getState, rejectWithValue }) => {
+    const res = await deleteTransactionResourceNote(payload)
+    if (res.status === STATUSCODE.SUCCESS) {
+      toast.success('Note Deleted Successfully!')
       return { data: res.data, status: res.status }
     } else {
       if (res && res.data && res.data?.message) {

@@ -246,7 +246,7 @@ const CustomerAllInformationDetail = ({ createdBy = null, customerId }) => {
             </Card>
           </Grid>
           <Grid item xs={12} sm={12}>
-            <NoteComponent />
+            <NoteComponent module={Modules.CUSTOMER} resourceId={customerId} />
           </Grid>
         </Grid>
       </div>

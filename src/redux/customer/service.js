@@ -79,3 +79,36 @@ export const getCustomerAttachments = id => {
       return err?.response
     })
 }
+
+export const createCustomerResourceNote = payload => {
+  return axiosInstance
+    .post(`customer/api/notes`, payload)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getCustomerResourceNoteById = id => {
+  return axiosInstance
+    .get(`customer/api/notes/findByResourceId/${id}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const deleteCustomerResourceNote = payload => {
+  return axiosInstance
+    .delete(`customer/api/notes`, { data: payload })
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

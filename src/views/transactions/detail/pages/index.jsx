@@ -20,7 +20,7 @@ import BusinessDetailforTransaction from '@/views/shared/otherDetails/business-d
 import BeneficiaryDetailforTransaction from '@/views/shared/otherDetails/beneficiary-detail'
 import TransactionAttachmentList from '../../attachments/attachment-list'
 import TellerDetail from '@/views/shared/otherDetails/teller-detail'
-import { TransactionTypeEnum } from '@/utils/enums/enums'
+import { Modules, TransactionTypeEnum } from '@/utils/enums/enums'
 import SendMoneyTransactionDetail from '../type-based-detail/send-meney'
 import ReceiveMoneyTransactionDetail from '../type-based-detail/receive-money'
 import ConversionTransactionDetailComponent from '../type-based-detail/conversion'
@@ -29,6 +29,7 @@ import WithdrawFundsTransactionDetailComponent from '../type-based-detail/withdr
 import CustomerAllInformationDetail from '@/views/customer/detail/drawer/customer-full-detail'
 import BusinessFullDetailPage from '@/views/business/detail/pages'
 import BeneficiaryAllInformation from '@/views/beneficiary/detail/drawer/beneficiary-full-detail'
+import NoteComponent from '@/views/note-comments'
 
 const AllTransactionSummary = ({ data }) => {
   const dispatch = useDispatch()
@@ -196,6 +197,9 @@ const AllTransactionSummary = ({ data }) => {
         {data?.type == TransactionTypeEnum.WITHDRAW_PAYMENT && (
           <WithdrawFundsTransactionDetailComponent transactionId={data.id} />
         )}
+        <Grid item xs={12} sm={12}>
+          <NoteComponent module={Modules.TRANSACTION} resourceId={data.id} />
+        </Grid>
         {data?.createdBy && (
           <Grid item xs={12} sm={12}>
             <TellerDetail tellerId={data?.createdBy} />

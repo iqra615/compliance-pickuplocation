@@ -7,10 +7,11 @@ import { useDispatch } from 'react-redux'
 import { getFullBeneficiaryDetailByIdAction } from '@/redux/beneficiary/action'
 import TellerDetail from '@/views/shared/otherDetails/teller-detail'
 import BeneficiaryPayoutDetail from '../pages/beneficiary-payout'
-import { BeneficiaryType } from '@/utils/enums/enums'
+import { BeneficiaryType, Modules } from '@/utils/enums/enums'
 import BankPayoutBeneficiaryDetail from '../pages/bank-payout'
 import CashPayoutBeneficiaryDetail from '../pages/cash-payout'
 import { BeneficiaryTransactionTypeEnum } from '@/utils/helpers/beneficiary'
+import NoteComponent from '@/views/note-comments'
 
 const BeneficiaryAllInformation = ({ type = '', beneficiaryId, createdBy }) => {
   const [beneficiaryData, setBeneficiaryData] = useState(null)
@@ -53,6 +54,9 @@ const BeneficiaryAllInformation = ({ type = '', beneficiaryId, createdBy }) => {
             />
           </Grid>
         )}
+        <Grid item xs={12} sm={12}>
+          <NoteComponent module={Modules.BENEFICIARY} resourceId={beneficiaryId} />
+        </Grid>
       </Grid>
     </div>
   )

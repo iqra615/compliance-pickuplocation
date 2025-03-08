@@ -168,3 +168,36 @@ export const getWithdrawlPayment = id => {
       return err?.response
     })
 }
+
+export const createTransactionResourceNote = payload => {
+  return axiosInstance
+    .post(`transaction/api/notes`, payload)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getTransactionResourceNoteById = id => {
+  return axiosInstance
+    .get(`transaction/api/notes/findByTransactionId/${id}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const deleteTransactionResourceNote = payload => {
+  return axiosInstance
+    .delete(`transaction/api/notes`, { data: payload })
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
