@@ -2,9 +2,12 @@ import { createAsyncThunk } from '@reduxjs/toolkit'
 import {
   addDocumentByBeneficiaryId,
   beneficiaryCompliaceDecision,
+  createBeneficiaryResourceNote,
+  deleteBeneficiaryResourceNote,
   getAllBeneficiaries,
   getAllBeneficiaryAttachments,
   getBankPayoutByBeneficiaryId,
+  getBeneficiaryResourceNoteById,
   getCashPayoutByBeneficiaryId,
   getFullBeneficiaryDetailById
 } from './service'
@@ -140,6 +143,61 @@ export const getAllBeneficiaryAttachmentsAction = createAsyncThunk(
           toast.error('Something Went Wrong!')
           return rejectWithValue('Something Went Wrong!')
         }
+      }
+    }
+  }
+)
+
+export const createBeneficiaryResourceNoteAction = createAsyncThunk(
+  'Beneficiary/createBeneficiaryResourceNote',
+  async (payload, { dispatch, getState, rejectWithValue }) => {
+    const res = await createBeneficiaryResourceNote(payload)
+    if (res.status === 201) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const getBeneficiaryResourceNoteByIdAction = createAsyncThunk(
+  'Beneficiary/getBeneficiaryResourceNoteById',
+  async (id, { dispatch, getState, rejectWithValue }) => {
+    const res = await getBeneficiaryResourceNoteById(id)
+    if (res.status === STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const deleteBeneficiaryResourceNoteAction = createAsyncThunk(
+  'Beneficiary/deleteBeneficiaryResourceNote',
+  async (payload, { dispatch, getState, rejectWithValue }) => {
+    const res = await deleteBeneficiaryResourceNote(payload)
+    if (res.status === STATUSCODE.SUCCESS) {
+      toast.success('Note Deleted Successfully!')
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
       }
     }
   }

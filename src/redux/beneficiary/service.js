@@ -79,3 +79,36 @@ export const getAllBeneficiaryAttachments = id => {
       return err?.response
     })
 }
+
+export const createBeneficiaryResourceNote = payload => {
+  return axiosInstance
+    .post(`customer/api/beneficiary/createNote`, payload)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getBeneficiaryResourceNoteById = id => {
+  return axiosInstance
+    .get(`customer/api/beneficiary/findNotesById/${id}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const deleteBeneficiaryResourceNote = payload => {
+  return axiosInstance
+    .delete(`customer/api/beneficiary/note`, { data: payload })
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

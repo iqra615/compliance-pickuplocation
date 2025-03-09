@@ -30,6 +30,17 @@ import {
   getTransactionResourceNoteByIdAction
 } from '@/redux/transaction/action'
 import { useSelector } from 'react-redux'
+import {
+  createBeneficiaryResourceNoteAction,
+  deleteBeneficiaryResourceNoteAction,
+  getBeneficiaryResourceNoteByIdAction
+} from '@/redux/beneficiary/action'
+
+import {
+  createBusinessResourceNoteAction,
+  deleteBusinessResourceNoteAction,
+  getBusinessResourceNoteByIdAction
+} from '@/redux/business/action'
 // import SendIcon from '@mui/icons-material/Send'
 
 const NoteComponent = ({ module = '', resourceId = null }) => {
@@ -48,12 +59,37 @@ const NoteComponent = ({ module = '', resourceId = null }) => {
   const createNote = () => {
     if (note.trim() !== '') {
       setIsSubmiting(true)
-      if (module === Modules.CUSTOMER || module == Modules.BUSINESS || Modules.BENEFICIARY == module) {
+
+      if (module === Modules.CUSTOMER) {
         const newNote = {
-          resourceId: resourceId,
+          customerId: resourceId,
           note: note
         }
         dispatch(createCustomerResourceNoteAction(newNote)).then(res => {
+          if (res?.payload?.status === 201) {
+            getResourceNotes()
+            setNote('')
+          }
+          setIsSubmiting(false)
+        })
+      } else if (module === Modules.BUSINESS) {
+        const newNote = {
+          businessId: resourceId,
+          note: note
+        }
+        dispatch(createBusinessResourceNoteAction(newNote)).then(res => {
+          if (res?.payload?.status === 201) {
+            getResourceNotes()
+            setNote('')
+          }
+          setIsSubmiting(false)
+        })
+      } else if (module === Modules.BENEFICIARY) {
+        const newNote = {
+          beneficiaryId: resourceId,
+          note: note
+        }
+        dispatch(createBeneficiaryResourceNoteAction(newNote)).then(res => {
           if (res?.payload?.status === 201) {
             getResourceNotes()
             setNote('')
@@ -77,8 +113,22 @@ const NoteComponent = ({ module = '', resourceId = null }) => {
   }
 
   const getResourceNotes = () => {
-    if (module === Modules.CUSTOMER || module == Modules.BUSINESS || Modules.BENEFICIARY == module) {
+    if (module === Modules.CUSTOMER) {
       dispatch(getCustomerResourceNoteByIdAction(resourceId)).then(res => {
+        if (res?.payload?.status === 200) {
+          const data = res?.payload?.data
+          setNotes(data)
+        }
+      })
+    } else if (module === Modules.BUSINESS) {
+      dispatch(getBusinessResourceNoteByIdAction(resourceId)).then(res => {
+        if (res?.payload?.status === 200) {
+          const data = res?.payload?.data
+          setNotes(data)
+        }
+      })
+    } else if (module == Modules.BENEFICIARY) {
+      dispatch(getBeneficiaryResourceNoteByIdAction(resourceId)).then(res => {
         if (res?.payload?.status === 200) {
           const data = res?.payload?.data
           setNotes(data)
@@ -96,8 +146,22 @@ const NoteComponent = ({ module = '', resourceId = null }) => {
 
   const deleteResourceNote = noteId => {
     setDeletingId(noteId)
-    if (module === Modules.CUSTOMER || module == Modules.BUSINESS || Modules.BENEFICIARY == module) {
+    if (module === Modules.CUSTOMER) {
       dispatch(deleteCustomerResourceNoteAction(noteId)).then(res => {
+        if (res?.payload?.status === 200) {
+          setNotes(prevNotes => prevNotes.filter(note => note.id !== noteId))
+        }
+        setDeletingId(null)
+      })
+    } else if (module === Modules.BUSINESS) {
+      dispatch(deleteBusinessResourceNoteAction(noteId)).then(res => {
+        if (res?.payload?.status === 200) {
+          setNotes(prevNotes => prevNotes.filter(note => note.id !== noteId))
+        }
+        setDeletingId(null)
+      })
+    } else if (module === Modules.BENEFICIARY) {
+      dispatch(deleteBeneficiaryResourceNoteAction(noteId)).then(res => {
         if (res?.payload?.status === 200) {
           setNotes(prevNotes => prevNotes.filter(note => note.id !== noteId))
         }
@@ -180,7 +244,7 @@ const NoteComponent = ({ module = '', resourceId = null }) => {
                     <Box sx={{ display: 'flex', gap: '4px' }}>
                       <Avatar sx={{ width: 20, height: 20 }} />
                       <Typography variant='body1' sx={{ fontWeight: 'bold', marginTop: '2px', fontSize: '0.7rem' }}>
-                        {userInfo.title}
+                        {note?.createdBy}
                       </Typography>
                     </Box>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

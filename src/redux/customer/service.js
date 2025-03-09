@@ -82,7 +82,7 @@ export const getCustomerAttachments = id => {
 
 export const createCustomerResourceNote = payload => {
   return axiosInstance
-    .post(`customer/api/notes`, payload)
+    .post(`customer/api/createNote`, payload)
     .then(res => {
       return res
     })
@@ -93,7 +93,7 @@ export const createCustomerResourceNote = payload => {
 
 export const getCustomerResourceNoteById = id => {
   return axiosInstance
-    .get(`customer/api/notes/findByResourceId/${id}`)
+    .get(`customer/api/findNotesById/${id}`)
     .then(res => {
       return res
     })
@@ -104,7 +104,7 @@ export const getCustomerResourceNoteById = id => {
 
 export const deleteCustomerResourceNote = payload => {
   return axiosInstance
-    .delete(`customer/api/notes`, { data: payload })
+    .delete(`customer/api/note`, { data: payload })
     .then(res => {
       return res
     })

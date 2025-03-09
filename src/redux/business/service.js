@@ -69,3 +69,36 @@ export const updateOtherDocumentofBusinessDirectors = ({ id, payload }) => {
       return err?.response
     })
 }
+
+export const createBusinessResourceNote = payload => {
+  return axiosInstance
+    .post(`customer/api/business/createNote`, payload)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getBusinessResourceNoteById = id => {
+  return axiosInstance
+    .get(`customer/api/business/findNotesById/${id}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const deleteBusinessResourceNote = payload => {
+  return axiosInstance
+    .delete(`customer/api/business/note`, { data: payload })
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
