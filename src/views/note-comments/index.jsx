@@ -244,7 +244,7 @@ const NoteComponent = ({ module = '', resourceId = null }) => {
                     <Box sx={{ display: 'flex', gap: '4px' }}>
                       <Avatar sx={{ width: 20, height: 20 }} />
                       <Typography variant='body1' sx={{ fontWeight: 'bold', marginTop: '2px', fontSize: '0.7rem' }}>
-                        {note?.createdBy}
+                        {note?.createBy || note?.createdBy}
                       </Typography>
                     </Box>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -257,7 +257,7 @@ const NoteComponent = ({ module = '', resourceId = null }) => {
                       <Typography variant='body1' sx={{ marginLeft: '8px', fontSize: '0.7rem' }}>
                         {note.date}
                       </Typography>
-                      <span
+                      {/* <span
                         style={{
                           cursor: 'pointer',
                           display: 'flex',
@@ -266,7 +266,7 @@ const NoteComponent = ({ module = '', resourceId = null }) => {
                         onClick={() => deleteResourceNote(note.id)}
                       >
                         {isDelete ? <CircularProgress size={15} /> : <DeleteTrashIcon width='15px' />}
-                      </span>
+                      </span> */}
                     </Box>
                   </Paper>
                 )
