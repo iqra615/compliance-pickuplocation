@@ -13,7 +13,7 @@ import CashPayoutBeneficiaryDetail from '../pages/cash-payout'
 import { BeneficiaryTransactionTypeEnum } from '@/utils/helpers/beneficiary'
 import NoteComponent from '@/views/note-comments'
 
-const BeneficiaryAllInformation = ({ type = '', beneficiaryId, createdBy }) => {
+const BeneficiaryAllInformation = ({ isShowNotes = true, type = '', beneficiaryId, createdBy }) => {
   const [beneficiaryData, setBeneficiaryData] = useState(null)
 
   return (
@@ -27,6 +27,7 @@ const BeneficiaryAllInformation = ({ type = '', beneficiaryId, createdBy }) => {
         {type == BeneficiaryTransactionTypeEnum.BANK_PAYOUT && (
           <Grid item xs={12}>
             <BankPayoutBeneficiaryDetail
+              isShowNotes={!isShowNotes}
               beneficiaryId={beneficiaryId}
               onBankPayoutBeneficiryDetail={data => {
                 setBeneficiaryData(data)
@@ -37,6 +38,7 @@ const BeneficiaryAllInformation = ({ type = '', beneficiaryId, createdBy }) => {
         {type == BeneficiaryTransactionTypeEnum.CASH_PAYOUT && (
           <Grid item xs={12}>
             <CashPayoutBeneficiaryDetail
+              isShowNotes={!isShowNotes}
               beneficiaryId={beneficiaryId}
               onBankPayoutBeneficiryDetail={data => {
                 setBeneficiaryData(data)
@@ -47,6 +49,7 @@ const BeneficiaryAllInformation = ({ type = '', beneficiaryId, createdBy }) => {
         {type != BeneficiaryTransactionTypeEnum.BANK_PAYOUT && type != BeneficiaryTransactionTypeEnum.CASH_PAYOUT && (
           <Grid item xs={12}>
             <BeneficiaryPayoutDetail
+              isShowNotes={!isShowNotes}
               beneficiaryId={beneficiaryId}
               onBankPayoutBeneficiryDetail={data => {
                 setBeneficiaryData(data)
@@ -54,9 +57,11 @@ const BeneficiaryAllInformation = ({ type = '', beneficiaryId, createdBy }) => {
             />
           </Grid>
         )}
-        <Grid item xs={12} sm={12}>
-          <NoteComponent module={Modules.BENEFICIARY} resourceId={beneficiaryId} />
-        </Grid>
+        {isShowNotes && (
+          <Grid item xs={12} sm={12}>
+            <NoteComponent module={Modules.BENEFICIARY} resourceId={beneficiaryId} />
+          </Grid>
+        )}
       </Grid>
     </div>
   )

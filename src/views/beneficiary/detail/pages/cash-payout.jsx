@@ -4,8 +4,14 @@ import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import BeneficiaryAttachmentList from './attachment-list'
 import AMLReportBtn from '@/views/customer/ui/aml-report-btn'
+import NoteComponent from '@/views/note-comments'
+import { Modules } from '@/utils/enums/enums'
 
-const CashPayoutBeneficiaryDetail = ({ onBankPayoutBeneficiryDetail = () => {}, beneficiaryId = null }) => {
+const CashPayoutBeneficiaryDetail = ({
+  isShowNotes = true,
+  onBankPayoutBeneficiryDetail = () => {},
+  beneficiaryId = null
+}) => {
   const [beneficiaryDetailState, setBeneficiaryDetailState] = useState(null)
   const dispatch = useDispatch()
 
@@ -112,6 +118,11 @@ const CashPayoutBeneficiaryDetail = ({ onBankPayoutBeneficiryDetail = () => {}, 
               ))}
             </Grid>
             <BeneficiaryAttachmentList beneficiaryId={beneficiaryId} />
+            {isShowNotes && (
+              <Grid item xs={12} sm={12}>
+                <NoteComponent module={Modules.BENEFICIARY} resourceId={beneficiaryId} />
+              </Grid>
+            )}
           </Grid>
         </CardContent>
       </Card>

@@ -177,6 +177,18 @@ const NoteComponent = ({ module = '', resourceId = null }) => {
     }
   }
 
+  const getTitle = () => {
+    switch (module) {
+      case Modules.CUSTOMER:
+        return 'Customer'
+      case Modules.BENEFICIARY:
+        return 'Beneficiary'
+      case Modules.TRANSACTION:
+        return 'Transaction'
+      case Modules.BUSINESS:
+        return 'Business'
+    }
+  }
   useEffect(() => {
     if (module && resourceId) {
       getResourceNotes()
@@ -189,7 +201,7 @@ const NoteComponent = ({ module = '', resourceId = null }) => {
         sx={{ padding: '8px', backgroundColor: '#F3F4F6' }}
         title={
           <Typography variant='h6' sx={{ color: 'black' }}>
-            Notes/Comments
+            {getTitle()} Notes/Comments
           </Typography>
         }
       />

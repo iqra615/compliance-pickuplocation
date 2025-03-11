@@ -207,18 +207,22 @@ const AllTransactionSummary = ({ data }) => {
         )}
         {data?.customerId && (
           <Grid item xs={12} sm={12}>
-            <CustomerAllInformationDetail customerId={data.customerId} />
+            <CustomerAllInformationDetail isShowNotes={false} customerId={data.customerId} />
           </Grid>
         )}
 
         {data?.businessId && (
           <Grid item xs={12} sm={12}>
-            <BusinessFullDetailPage businessData={{ id: data.businessId }} />
+            <BusinessFullDetailPage isShowNotes={false} businessData={{ id: data.businessId }} />
           </Grid>
         )}
         {data?.beneficiaryId && (
           <Grid item xs={12} sm={12}>
-            <BeneficiaryAllInformation type={data.beneficiaryType} beneficiaryId={data.beneficiaryId} />
+            <BeneficiaryAllInformation
+              isShowNotes={false}
+              type={data.beneficiaryType}
+              beneficiaryId={data.beneficiaryId}
+            />
           </Grid>
         )}
         {/* <Grid

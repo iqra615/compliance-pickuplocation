@@ -23,7 +23,7 @@ import AttachmentList from '@/views/shared/attachments/list'
 import { Modules } from '@/utils/enums/enums'
 import NoteComponent from '@/views/note-comments'
 
-const BusinessFullDetailPage = ({ businessData }) => {
+const BusinessFullDetailPage = ({ isShowNotes = true, businessData }) => {
   const [businessDetailState, setbusinessDetailState] = useState(null)
   const [businessDocumentsState, setBusinessDocumentState] = useState(null)
   const [businesDirectorsState, setBusinessDirectorsState] = useState(null)
@@ -146,13 +146,20 @@ const BusinessFullDetailPage = ({ businessData }) => {
                     module={Modules.BUSINESS}
                     requeserId={businessDetailState?.id}
                   />
+                  {!isShowNotes && (
+                    <Grid item xs={12} sm={12}>
+                      <NoteComponent module={Modules.BUSINESS} resourceId={businessData?.id} />
+                    </Grid>
+                  )}
                 </Grid>
               </CardContent>
             </Card>
           </Grid>
-          <Grid item xs={12} sm={12}>
-            <NoteComponent module={Modules.BUSINESS} resourceId={businessData?.id} />
-          </Grid>
+          {isShowNotes && (
+            <Grid item xs={12} sm={12}>
+              <NoteComponent module={Modules.BUSINESS} resourceId={businessData?.id} />
+            </Grid>
+          )}
         </Grid>
       </div>
     </>

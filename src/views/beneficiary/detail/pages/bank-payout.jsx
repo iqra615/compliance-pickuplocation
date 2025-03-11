@@ -4,10 +4,15 @@ import { Card, CardContent, CardHeader, CircularProgress, Divider, Grid, Typogra
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import BeneficiaryAttachmentList from './attachment-list'
-import { BeneficiaryTypeEnum } from '@/utils/enums/enums'
+import { BeneficiaryTypeEnum, Modules } from '@/utils/enums/enums'
 import { BeneficiaryRegionalTypeEnum } from '@/utils/helpers/beneficiary'
+import NoteComponent from '@/views/note-comments'
 
-const BankPayoutBeneficiaryDetail = ({ onBankPayoutBeneficiryDetail = () => {}, beneficiaryId = null }) => {
+const BankPayoutBeneficiaryDetail = ({
+  isShowNotes = true,
+  onBankPayoutBeneficiryDetail = () => {},
+  beneficiaryId = null
+}) => {
   const [beneficiaryDetailState, setBeneficiaryDetailState] = useState(null)
   const [isBeneficiaryLoading, setIsBeneficiaryLoading] = useState(false)
 
@@ -127,6 +132,11 @@ const BankPayoutBeneficiaryDetail = ({ onBankPayoutBeneficiryDetail = () => {}, 
               ))}
             </Grid>
             <BeneficiaryAttachmentList beneficiaryId={beneficiaryId} />
+            {isShowNotes && (
+              <Grid item xs={12} sm={12}>
+                <NoteComponent module={Modules.BENEFICIARY} resourceId={beneficiaryId} />
+              </Grid>
+            )}
           </Grid>
         </CardContent>
       </Card>

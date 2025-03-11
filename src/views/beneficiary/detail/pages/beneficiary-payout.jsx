@@ -16,8 +16,10 @@ import {
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import BeneficiaryAttachmentList from './attachment-list'
+import NoteComponent from '@/views/note-comments'
+import { Modules } from '@/utils/enums/enums'
 
-const BeneficiaryPayoutDetail = ({ onBankPayoutBeneficiryDetail = () => {}, beneficiaryId }) => {
+const BeneficiaryPayoutDetail = ({ onBankPayoutBeneficiryDetail = () => {}, beneficiaryId, isShowNotes = true }) => {
   const [beneficiaryDetailState, setBeneficiaryDetailState] = useState(null)
   const [isBeneficiaryLoading, setIsBeneficiaryLoading] = useState(false)
   const dispatch = useDispatch()
@@ -120,6 +122,11 @@ const BeneficiaryPayoutDetail = ({ onBankPayoutBeneficiryDetail = () => {}, bene
               ))}
             </Grid>
             <BeneficiaryAttachmentList beneficiaryId={beneficiaryId} />
+            {isShowNotes && (
+              <Grid item xs={12} sm={12}>
+                <NoteComponent module={Modules.BENEFICIARY} resourceId={beneficiaryId} />
+              </Grid>
+            )}
           </Grid>
         </CardContent>
       </Card>
