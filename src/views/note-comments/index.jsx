@@ -244,7 +244,7 @@ const NoteComponent = ({ module = '', resourceId = null }) => {
                     <Box sx={{ display: 'flex', gap: '4px' }}>
                       <Avatar sx={{ width: 20, height: 20 }} />
                       <Typography variant='body1' sx={{ fontWeight: 'bold', marginTop: '2px', fontSize: '0.7rem' }}>
-                        {note?.createBy || note?.createdBy}
+                        {note?.createdBy}
                       </Typography>
                     </Box>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
