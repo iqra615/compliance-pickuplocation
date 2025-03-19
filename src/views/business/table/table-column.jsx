@@ -6,6 +6,7 @@ import { getAllComplianceStatusAction } from '@/redux/lookup/action'
 import { useDispatch } from 'react-redux'
 import { Modules } from '@/utils/enums/enums'
 import AMLReportBtn from '@/views/customer/ui/aml-report-btn'
+import RequesterTransactionHistoryBtn from '@/views/transactions/requester-history/history-btn'
 
 const TableColumn = ({ onBusinessClick, onCustomerClick, isDashboardView }) => {
   const dispatch = useDispatch()
@@ -132,6 +133,15 @@ const TableColumn = ({ onBusinessClick, onCustomerClick, isDashboardView }) => {
                   <ComplianceStatusDropDown module={Modules.BUSINESS} key={rowId} id={rowId} defaultvalue={value} />
                 )
               }
+            },
+            {
+              header: 'Transaction',
+              accessorKey: '',
+              cell: ({ row }) => {
+                const rowId = row.original.id
+                const fileName = row.original?.accountNumber + ' ' + row.original?.title + ' -'
+                return <RequesterTransactionHistoryBtn key={rowId} requesterId={rowId} title={fileName} />
+              }
             }
           ]
         : [
@@ -246,6 +256,15 @@ const TableColumn = ({ onBusinessClick, onCustomerClick, isDashboardView }) => {
                 return (
                   <ComplianceStatusDropDown module={Modules.BUSINESS} key={rowId} id={rowId} defaultvalue={value} />
                 )
+              }
+            },
+            {
+              header: 'Transaction',
+              accessorKey: '',
+              cell: ({ row }) => {
+                const rowId = row.original.id
+                const fileName = row.original?.accountNumber + ' ' + row.original?.title + ' -'
+                return <RequesterTransactionHistoryBtn key={rowId} requesterId={rowId} title={fileName} />
               }
             }
           ],

@@ -1,5 +1,12 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
-import { getAllComplianceStatus, getAllCountry, getAllDocumentTypes, getAllDocumentTypesByCountry } from './service'
+import {
+  getAllBusinessDocumentByCountryCode,
+  getAllComplianceStatus,
+  getAllCountry,
+  getAllDocumentTypes,
+  getAllDocumentTypesByCountry,
+  getAllStatesByCountry
+} from './service'
 import toast from 'react-hot-toast'
 import { STATUSCODE } from '@/utils/status-codes'
 
@@ -61,6 +68,43 @@ export const getAllDocumentTypesAction = createAsyncThunk(
     } else {
       toast.error(res?.data?.message || 'Something went wrong')
       return rejectWithValue(res)
+    }
+  }
+)
+
+export const getAllStatesByCountryAction = createAsyncThunk(
+  'Lookups/getAllStatesByCountry',
+  async (code, { dispatch, getState, rejectWithValue }) => {
+    const res = await getAllStatesByCountry(code)
+    if (res.status == STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const getAllBusinessDocumentByCountryCodeAction = createAsyncThunk(
+  'Lookups/getAllBusinessDocumentByCountryCode',
+  async (country, { dispatch, getState, rejectWithValue }) => {
+    const res = await getAllBusinessDocumentByCountryCode(country)
+    console.log(res, '===response===')
+    if (res.status == STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
     }
   }
 )

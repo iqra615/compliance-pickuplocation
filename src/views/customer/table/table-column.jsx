@@ -160,6 +160,15 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
                 const fileName = row.original?.accountNumber + ' ' + row.original?.firstName + ' -'
                 return <RequesterTransactionHistoryBtn key={rowId} requesterId={rowId} title={fileName} />
               }
+            },
+            {
+              header: 'Transaction',
+              accessorKey: '',
+              cell: ({ row }) => {
+                const rowId = row.original.id
+                const fileName = row.original?.accountNumber + ' ' + row.original?.firstName + ' -'
+                return <RequesterTransactionHistoryBtn key={rowId} requesterId={rowId} title={fileName} />
+              }
             }
           ]
         : [

@@ -43,3 +43,25 @@ export const getAllDocumentTypes = () => {
       return err?.response
     })
 }
+
+export const getAllStatesByCountry = code => {
+  return axiosInstance
+    .get(`lookup/api/state/${code}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getAllBusinessDocumentByCountryCode = country => {
+  return axiosInstance
+    .get(`lookup/api/businessDocument/${country}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

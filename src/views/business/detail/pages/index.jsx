@@ -22,6 +22,7 @@ import BusinessDirectors from './directors'
 import AttachmentList from '@/views/shared/attachments/list'
 import { Modules } from '@/utils/enums/enums'
 import NoteComponent from '@/views/note-comments'
+import RequesterTransactionHistoryBtn from '@/views/transactions/requester-history/history-btn'
 
 const BusinessFullDetailPage = ({ isShowNotes = true, businessData }) => {
   const [businessDetailState, setbusinessDetailState] = useState(null)
@@ -98,6 +99,15 @@ const BusinessFullDetailPage = ({ isShowNotes = true, businessData }) => {
               <CardHeader
                 sx={{ padding: '8px', backgroundColor: '#F3F4F6' }}
                 title={<Typography variant='h6'>Business Information</Typography>}
+                action={
+                  <>
+                    <RequesterTransactionHistoryBtn
+                      key={businessData?.id}
+                      requesterId={businessData?.id}
+                      title={businessDetailState?.accountNumber + ' ' + businessDetailState?.title + ' -'}
+                    />
+                  </>
+                }
               />
               <Divider />
 
