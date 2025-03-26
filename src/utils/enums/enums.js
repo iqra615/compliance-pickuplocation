@@ -29,3 +29,11 @@ export const BeneficiaryType = {
   CASH_PAYOUT: 'CASH_PAYOUT',
   BANK_PAYOUT: 'BANK_PAYOUT'
 }
+
+export const ComplianceStatusEnum = {
+  Pending: 'Pending',
+  Rejected: 'Rejected',
+  OnHold: 'OnHold',
+  Approved: 'Approved',
+  Reviewing: 'Reviewing'
+}

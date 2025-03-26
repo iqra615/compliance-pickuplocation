@@ -5,21 +5,24 @@ import { useDispatch } from 'react-redux'
 import ArrowDownIcon from '@assets/icons/svgs/arrow-down-small.svg'
 import { useSelector } from 'react-redux'
 import ComplianceDecisionModal from '@/views/shared/compliance-decision/modal'
-import { Modules } from '@/utils/enums/enums'
+import { ComplianceStatusEnum, Modules } from '@/utils/enums/enums'
 import { transactionCompliaceDecisionAction } from '@/redux/transaction/action'
 import { customerCompliaceDecisionAction } from '@/redux/customer/action'
 import { beneficiaryCompliaceDecisionAction } from '@/redux/beneficiary/action'
 import { businessCompliaceDecisionAction } from '@/redux/business/action'
 
 const ComplianceStatusDropDown = ({ id, module, defaultvalue = '' }) => {
+  const prevComplianceStatus =
+    defaultvalue == ComplianceStatusEnum.Reviewing ? ComplianceStatusEnum.OnHold : defaultvalue
   const { complianceStatus } = useSelector(state => state.LookupSlice)
-  const [selectedValue, setSelectedValue] = useState(defaultvalue)
+  const [selectedValue, setSelectedValue] = useState(prevComplianceStatus)
   const [openCompliaceModal, setOpenCompliaceModal] = useState(false)
   const [isFinalSubmiting, setIsFinalSubmiting] = useState(false)
   const [newStatus, setnewStatus] = useState('')
   const dispatch = useDispatch()
 
-  const isDisabled = module == Modules.TRANSACTION && (defaultvalue == 'Approved' || selectedValue == 'Approved')
+  const isDisabled =
+    module == Modules.TRANSACTION && (prevComplianceStatus == 'Approved' || selectedValue == 'Approved')
   const handleChange = e => {
     const newValue = e.target.value
     setnewStatus(newValue)
@@ -115,7 +118,7 @@ const ComplianceStatusDropDown = ({ id, module, defaultvalue = '' }) => {
     <>
       <Select
         value={selectedValue}
-        defaultValue={defaultvalue}
+        defaultValue={prevComplianceStatus}
         disabled={isDisabled}
         onChange={handleChange}
         size='small'
@@ -145,7 +148,7 @@ const ComplianceStatusDropDown = ({ id, module, defaultvalue = '' }) => {
           onFinish={onFinalSubmit}
           open={openCompliaceModal}
           setOpen={setOpenCompliaceModal}
-          data={{ prevStatus: defaultvalue, newStatus: newStatus }}
+          data={{ prevStatus: prevComplianceStatus, newStatus: newStatus }}
         />
       )}
     </>
