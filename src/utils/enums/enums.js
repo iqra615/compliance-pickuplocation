@@ -37,3 +37,16 @@ export const ComplianceStatusEnum = {
   Approved: 'Approved',
   Reviewing: 'Reviewing'
 }
+
+export const FeatureEnums = {
+  CUSTOMER: 1,
+  BUSINESS: 2,
+  ADDFUNDSTOWALLET: 3,
+  WITHDRAWFUNDSFROMWALLET: 4,
+  EMPLOYEE: 5,
+  BENEFICIARY: 6,
+  EXPRESSCONVERSION: 7,
+  CONVERTMONEY: 8,
+  SENDMONEY: 9,
+  TRANSACTIONS: 10
+}

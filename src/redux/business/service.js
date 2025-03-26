@@ -102,3 +102,25 @@ export const deleteBusinessResourceNote = payload => {
       return err?.response
     })
 }
+
+export const findAllBusinessAttachmentByBusinessId = businessId => {
+  return axiosInstance
+    .get(`customer/api/business/fetchAllAttachment/${businessId}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const addBusinessDocumnentByBusinessId = ({ businessId, payload }) => {
+  return axiosInstance
+    .patch(`customer/api/business/${businessId}/document`, payload)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

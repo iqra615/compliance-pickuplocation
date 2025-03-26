@@ -24,7 +24,7 @@ const BusinessDocumentTypeDropdown = ({
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedValue, setSelectedValue] = useState(null)
   useEffect(() => {
-    dispatch(getAllBusinessDocumentByCountryCodeAction())
+    dispatch(getAllBusinessDocumentByCountryCodeAction(country))
       .then(response => {
         if (response?.payload?.status == 200) {
           setDocumentTypesData(response?.payload?.data)
@@ -38,30 +38,29 @@ const BusinessDocumentTypeDropdown = ({
   }, [country, dispatch])
 
   useEffect(() => {
-    if (documentTypesData.length) {
+    if (documentTypesData) {
       const filteredDocumentTypes = documentTypesData.filter(docType =>
-        docType.label.toLowerCase().includes(searchQuery.toLowerCase())
+        docType.type.toLowerCase().includes(searchQuery.toLowerCase())
       )
 
-      const startIndex = (page - 1) * 20
-      const newDocumentTypes = filteredDocumentTypes.slice(0, startIndex + 20)
+      const newDocumentTypes = filteredDocumentTypes ? filteredDocumentTypes : documentTypesData
       setDisplayedDocumentTypes(newDocumentTypes)
     }
   }, [page, searchQuery, documentTypesData])
 
   useEffect(() => {
-    if (selectedDocumentType && documentTypesData.length) {
-      const curVal = documentTypesData.filter(type => type.label.toLowerCase() == selectedDocumentType.toLowerCase())
+    if (selectedDocumentType && documentTypesData) {
+      const curVal = documentTypesData.filter(item => item.type.toLowerCase() == selectedDocumentType.toLowerCase())
       setSelectedValue(curVal.length > 0 ? curVal[0] : null)
-
-      const filterdData = documentTypesData.filter(type => !curVal.some(selected => selected.label === type.label))
-
+      const filterdData = documentTypesData.filter(item => !curVal.some(selected => selected.type === item.type))
       const newData = curVal.length > 0 ? [curVal[0], ...filterdData] : filterdData
-      setDisplayedDocumentTypes(newData.slice(0, page * 20))
+      setDisplayedDocumentTypes(newData)
     } else {
       setSelectedValue(null)
     }
-  }, [selectedDocumentType, documentTypesData, page])
+  }, [selectedDocumentType, documentTypesData])
+
+  console.log(selectedDocumentType, documentTypesData, displayedDocumentTypes, 'sfsdfsdf')
 
   return (
     <div>
@@ -75,7 +74,7 @@ const BusinessDocumentTypeDropdown = ({
         onClose={() => setOpen(false)}
         size='small'
         options={displayedDocumentTypes}
-        getOptionLabel={option => option.label}
+        getOptionLabel={option => option.type}
         value={selectedValue}
         onChange={(event, newValue) => {
           setSelectedValue(newValue)
@@ -96,18 +95,13 @@ const BusinessDocumentTypeDropdown = ({
             <li
               key={key}
               {...otherProps}
+              style={{ padding: '2px', paddingLeft: '8px' }}
               className={`flex items-center mb-1 cursor-pointer ${
-                selectedValue?.id === option.id ? 'bg-gray-200' : ''
+                selectedValue?.type === option.type ? 'bg-gray-200' : ''
               }`} // Apply gray background if selected
             >
-              <Avatar
-                className='me-2 ml-2'
-                src={'v'} // Optionally, replace with an image if needed
-                alt={`${option.label}`} // Update for document type
-                sx={{ width: 24, height: 24 }} // Adjust size as needed
-              />
-              {option.label}
-              {selectedValue?.id === option.id && ( // Show tick only on selected document type
+              {option.type}
+              {selectedValue?.type === option.type && ( // Show tick only on selected document type
                 <i style={{ color: 'blue', marginLeft: 'auto' }} className='ri-check-line mr-1'></i>
               )}
             </li>

@@ -1,8 +1,10 @@
 import { STATUSCODE } from '@/utils/status-codes'
 import {
+  addBusinessDocumnentByBusinessId,
   businessCompliaceDecision,
   createBusinessResourceNote,
   deleteBusinessResourceNote,
+  findAllBusinessAttachmentByBusinessId,
   findFullBusinessDetailByBusinessId,
   getAllBusiness,
   getBusinessDocuments,
@@ -164,6 +166,43 @@ export const deleteBusinessResourceNoteAction = createAsyncThunk(
     const res = await deleteBusinessResourceNote(payload)
     if (res.status === STATUSCODE.SUCCESS) {
       toast.success('Note Deleted Successfully!')
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const addBusinessDocumnentByBusinessIdAction = createAsyncThunk(
+  'BuseinssAccounts/addBusinessDocumnentByBusinessId',
+  async (payload, { dispatch, getState, rejectWithValue }) => {
+    const res = await addBusinessDocumnentByBusinessId(payload)
+    if (res.status === 200) {
+      toast.success('Business document added successfully.')
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const findAllBusinessAttachmentByBusinessIdAction = createAsyncThunk(
+  'BuseinssAccounts/findAllBusinessAttachmentByBusinessId',
+  async (businessId, { dispatch, getState, rejectWithValue }) => {
+    const res = await findAllBusinessAttachmentByBusinessId(businessId)
+    if (res.status === 200) {
       return { data: res.data, status: res.status }
     } else {
       if (res && res.data && res.data?.message) {

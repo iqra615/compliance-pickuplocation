@@ -20,9 +20,10 @@ import { useDispatch } from 'react-redux'
 import AMLReportBtn from '@/views/customer/ui/aml-report-btn'
 import BusinessDirectors from './directors'
 import AttachmentList from '@/views/shared/attachments/list'
-import { Modules } from '@/utils/enums/enums'
+import { FeatureEnums, Modules } from '@/utils/enums/enums'
 import NoteComponent from '@/views/note-comments'
 import RequesterTransactionHistoryBtn from '@/views/transactions/requester-history/history-btn'
+import DocumentAttachmentListAndUpload from '@/views/shared/documentsV1/attachments/list'
 
 const BusinessFullDetailPage = ({ isShowNotes = true, businessData }) => {
   const [businessDetailState, setbusinessDetailState] = useState(null)
@@ -147,7 +148,8 @@ const BusinessFullDetailPage = ({ isShowNotes = true, businessData }) => {
                   <Grid item xs={12}>
                     <Divider />
                   </Grid>
-                  <AttachmentList
+
+                  {/* <AttachmentList
                     allowAddNewDocument={false}
                     onFinalFinish={() => {
                       fetchDocuments()
@@ -155,7 +157,7 @@ const BusinessFullDetailPage = ({ isShowNotes = true, businessData }) => {
                     documents={businessDocumentsState}
                     module={Modules.BUSINESS}
                     requeserId={businessDetailState?.id}
-                  />
+                  /> */}
                   {!isShowNotes && (
                     <Grid item xs={12} sm={12}>
                       <NoteComponent module={Modules.BUSINESS} resourceId={businessData?.id} />
@@ -164,6 +166,16 @@ const BusinessFullDetailPage = ({ isShowNotes = true, businessData }) => {
                 </Grid>
               </CardContent>
             </Card>
+          </Grid>
+
+          <Grid item xs={12} sm={12}>
+            <DocumentAttachmentListAndUpload
+              initialAttachments={businessDocumentsState}
+              cardTitle='Busines Document'
+              id={businessDetailState?.id}
+              isCardView={true}
+              feature={FeatureEnums.BUSINESS}
+            />
           </Grid>
           {isShowNotes && (
             <Grid item xs={12} sm={12}>
