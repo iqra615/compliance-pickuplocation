@@ -7,7 +7,6 @@ import ArrowDown from '@assets/icons/svgs/arrow-down.svg'
 import { getAllBusinessDocumentByCountryCodeAction } from '@/redux/lookup/action'
 
 const BusinessDocumentTypeDropdown = ({
-  country = '',
   label = '',
   selectedDocumentType = '',
   onChange = () => {},
@@ -24,7 +23,7 @@ const BusinessDocumentTypeDropdown = ({
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedValue, setSelectedValue] = useState(null)
   useEffect(() => {
-    dispatch(getAllBusinessDocumentByCountryCodeAction(country))
+    dispatch(getAllBusinessDocumentByCountryCodeAction())
       .then(response => {
         if (response?.payload?.status == 200) {
           setDocumentTypesData(response?.payload?.data)
@@ -35,7 +34,7 @@ const BusinessDocumentTypeDropdown = ({
         console.error('Error fetching document types:', error)
         setLoading(false)
       })
-  }, [country, dispatch])
+  }, [dispatch])
 
   useEffect(() => {
     if (documentTypesData) {

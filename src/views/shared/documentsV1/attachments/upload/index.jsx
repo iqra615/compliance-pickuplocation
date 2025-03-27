@@ -28,7 +28,7 @@ const DocumentAttachmentFileds = ({
   })
 
   const { userInfo } = useSelector(state => state.authUser)
-  const { teller } = userInfo
+
   const [isFormSubmmiting, setIsFormSubmmiting] = useState(false)
 
   const initialValues = isDescriptionAllowed
@@ -179,7 +179,6 @@ const DocumentAttachmentFileds = ({
               onRemoveAttachment={handleRemoveAttachment}
               attachmentErrors={attachmentErrors}
               firstRemoveAllow={false}
-              country={teller?.country}
               module={module}
               isDescriptionAllowed={isDescriptionAllowed}
             />

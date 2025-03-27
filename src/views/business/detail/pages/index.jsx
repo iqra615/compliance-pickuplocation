@@ -171,7 +171,7 @@ const BusinessFullDetailPage = ({ isShowNotes = true, businessData }) => {
           <Grid item xs={12} sm={12}>
             <DocumentAttachmentListAndUpload
               initialAttachments={businessDocumentsState}
-              cardTitle='Busines Document'
+              cardTitle='Business Document'
               id={businessDetailState?.id}
               isCardView={true}
               feature={FeatureEnums.BUSINESS}

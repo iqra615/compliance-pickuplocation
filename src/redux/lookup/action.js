@@ -92,8 +92,8 @@ export const getAllStatesByCountryAction = createAsyncThunk(
 
 export const getAllBusinessDocumentByCountryCodeAction = createAsyncThunk(
   'Lookups/getAllBusinessDocumentByCountryCode',
-  async (country, { dispatch, getState, rejectWithValue }) => {
-    const res = await getAllBusinessDocumentByCountryCode(country)
+  async (_, { dispatch, getState, rejectWithValue }) => {
+    const res = await getAllBusinessDocumentByCountryCode()
     console.log(res, '===response===')
     if (res.status == STATUSCODE.SUCCESS) {
       return { data: res.data, status: res.status }

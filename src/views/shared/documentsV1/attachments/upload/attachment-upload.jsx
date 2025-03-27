@@ -24,7 +24,6 @@ import TransactionsDocumentTypeLabelSelect from '@/components/shared/transaction
 import BusinessDocumentTypeDropdown from '@/components/shared/dropdowns/business-document-type'
 const UploadDocumentComponent = ({
   isMultipleAttachmentUploadAllowed = true,
-  country = '',
   attachments,
   onAttachmentChange,
   onAddAttachment,
@@ -96,7 +95,6 @@ const UploadDocumentComponent = ({
                   ) : (
                     <TransactionsDocumentTypeLabelSelect
                       isMandatory={isMandatory}
-                      country={country}
                       label='Document Type'
                       selectedDocumentType={attachment.type}
                       onChange={newItem => {
@@ -118,7 +116,6 @@ const UploadDocumentComponent = ({
                 <Grid item xs={12} md={getMdSize()}>
                   <DocumentTypeLabelSelect
                     isMandatory={isMandatory}
-                    country={country}
                     label='Document Type'
                     selectedDocumentType={attachment.type}
                     onChange={newItem => {
@@ -139,7 +136,6 @@ const UploadDocumentComponent = ({
                 <Grid item xs={12} md={getMdSize()}>
                   <BusinessDocumentTypeDropdown
                     isMandatory={isMandatory}
-                    country={country}
                     label='Document Type'
                     selectedDocumentType={attachment.type}
                     onChange={newItem => {

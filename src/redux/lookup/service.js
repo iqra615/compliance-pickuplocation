@@ -55,9 +55,9 @@ export const getAllStatesByCountry = code => {
     })
 }
 
-export const getAllBusinessDocumentByCountryCode = country => {
+export const getAllBusinessDocumentByCountryCode = () => {
   return axiosInstance
-    .get(`lookup/api/businessDocument/${country}`)
+    .get(`lookup/api/businessDocument`)
     .then(res => {
       return res
     })
