@@ -72,7 +72,7 @@ const TableColumnV2 = ({
         { header: 'Date', accessorKey: 'date', cell: renderDate },
         { header: 'Type', accessorKey: 'typeText', cell: renderText },
         { header: 'Status', accessorKey: 'status', cell: renderText },
-        { header: 'Compliance Reasons', accessorKey: 'complianceReasons', cell: renderText },
+        // { header: 'Compliance Reasons', accessorKey: 'complianceReasons', cell: renderText },
         { header: 'Report', accessorKey: 'reference', cell: renderReportButton }
       ]
     } else if (isDashboardView) {

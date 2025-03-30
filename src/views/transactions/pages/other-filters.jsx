@@ -26,7 +26,8 @@ const TransactionFilters = ({
   onRefreshClicked,
   isSearchLoading,
   onSeachClick,
-  transactionType
+  transactionType,
+  isReportableTransaction = false
 }) => {
   const [searchText, setSearchText] = useState('')
   const [trasactionTypeState, setTransacionTypeState] = useState(transactionType)
@@ -125,32 +126,34 @@ const TransactionFilters = ({
           }}
         />
       </Grid> */}
-      <Grid item xs={12} sm={2} md={2}>
-        <SingleTransactionComplianceStatusDropDown
-          label='Compliance Status'
-          isMandatory={false}
-          selectedState={transactionComplianceStatus}
-          onChange={newItem => {
-            if (newItem) {
-              setTransactionComplianceStatus(newItem.text)
-              setFilterSelection(prev => {
-                return {
-                  ...prev,
-                  complianceStatus: newItem?.id
-                }
-              })
-            } else {
-              setTransactionComplianceStatus('')
-              setFilterSelection(prev => {
-                return {
-                  ...prev,
-                  complianceStatus: ''
-                }
-              })
-            }
-          }}
-        />
-      </Grid>
+      {!isReportableTransaction && (
+        <Grid item xs={12} sm={2} md={2}>
+          <SingleTransactionComplianceStatusDropDown
+            label='Compliance Status'
+            isMandatory={false}
+            selectedState={transactionComplianceStatus}
+            onChange={newItem => {
+              if (newItem) {
+                setTransactionComplianceStatus(newItem.text)
+                setFilterSelection(prev => {
+                  return {
+                    ...prev,
+                    complianceStatus: newItem?.id
+                  }
+                })
+              } else {
+                setTransactionComplianceStatus('')
+                setFilterSelection(prev => {
+                  return {
+                    ...prev,
+                    complianceStatus: ''
+                  }
+                })
+              }
+            }}
+          />
+        </Grid>
+      )}
       <Grid item xs={12} sm={3} md={2}>
         <Typography variant='body2' sx={{ mb: 1, color: 'black' }}>
           From Date

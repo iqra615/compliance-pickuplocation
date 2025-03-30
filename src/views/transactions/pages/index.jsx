@@ -14,6 +14,8 @@ import {
   getAllTransactionAction,
   getAllTransactionByRequesterAction
 } from '@/redux/transaction/action'
+import TransactionOtherFilters from './search-filter'
+import { exportToExcel } from '@/utils/generate-report'
 
 const AllTransactionStatusPage = ({
   isReportableTransaction = false,
@@ -23,6 +25,14 @@ const AllTransactionStatusPage = ({
 }) => {
   const dispatch = useDispatch()
   const [searchText, setSearchText] = useState('')
+
+  const [appliedFilters, setAppliedFilters] = useState({})
+
+  const [isGenratingReport, setIsGenratingReport] = useState({
+    isPdf: false,
+    isCsv: false
+  })
+
   const [filterSelection, setFilterSelection] = useState({
     fromDate: null,
     toDate: null,
@@ -93,9 +103,80 @@ const AllTransactionStatusPage = ({
     setIsSearchLoading(false)
   }
 
+  const fetchDataForReport = async (text = '', printType) => {
+    const {
+      fromDate = null,
+      toDate = null,
+      transactionType,
+      transactionStatus = '',
+      complianceStatus = ''
+    } = appliedFilters
+
+    const payload = {
+      page: 1,
+      pageSize: totalRecords,
+      text,
+      fromDate: fromDate ? format(filterSelection.fromDate, 'yyyy-MM-dd') : null,
+      toDate: toDate ? format(filterSelection.toDate, 'yyyy-MM-dd') : null,
+      transactionStatus,
+      complianceStatus,
+      transactionType
+    }
+
+    if (!payload.transactionStatus) {
+      delete payload.transactionStatus
+    }
+    if (!payload.complianceStatus) {
+      delete payload.complianceStatus
+    }
+    if (!payload.transactionType) {
+      delete payload.transactionType
+    }
+
+    if (payload.toDate == null) {
+      delete payload.toDate
+    }
+    if (payload.fromDate == null) {
+      delete payload.fromDate
+    }
+
+    if (!payload.text) {
+      delete payload.text
+    }
+
+    let response = isReportableTransaction
+      ? await dispatch(findAllReportableAction({ requestObj: payload }))
+      : requesterId
+        ? await dispatch(getAllTransactionByRequesterAction({ requestObj: { ...payload, requesterId } }))
+        : await dispatch(getAllTransactionAction({ requestObj: payload }))
+
+    if (response?.payload?.status == 200) {
+      const { records, totalRecords } = response.payload.data
+      if (printType == 'pdf') {
+      } else {
+        const tableData = records.map(record => ({
+          Transaction: record.reference,
+          'Customer/Business': record.customer || record.business,
+          Beneficiary: record.beneficiary,
+          Amount: record.amount,
+          Currency: record.currency,
+          Date: record.date,
+          Type: record.typeText,
+          Satus: record.status
+        }))
+        exportToExcel(tableData, 'Reportable_Transactions')
+      }
+    }
+    setIsGenratingReport({
+      isCsv: false,
+      isPdf: false
+    })
+  }
+
   const handleRefresh = () => {
     setTransactionData([])
     setTotalRecords(0)
+    setAppliedFilters({})
     setFilterSelection({
       toDate: null,
       fromDate: null,
@@ -115,7 +196,7 @@ const AllTransactionStatusPage = ({
     setIsSearchLoading(true)
     setSearchText(text)
     setTransactionData([])
-
+    setAppliedFilters(filterSelection)
     setPagination({
       pageNumber: 1,
       pageSize: 10
@@ -128,6 +209,14 @@ const AllTransactionStatusPage = ({
 
   const onPagination = paging => {
     setPagination(paging)
+  }
+
+  const onCSVBtnClicked = () => {
+    setIsGenratingReport({
+      isCsv: true,
+      isPdf: false
+    })
+    fetchDataForReport(searchText, filterSelection, 'csv')
   }
 
   return (
@@ -158,6 +247,9 @@ const AllTransactionStatusPage = ({
               setFilterSelection={setFilterSelection}
               isReportableTransaction={isReportableTransaction}
             />
+          )}
+          {!isDashboardView && isReportableTransaction && (
+            <TransactionOtherFilters onCSVBtnClicked={onCSVBtnClicked} isGenratingReport={isGenratingReport} />
           )}
 
           <Grid item xs={12} sm={12}>
