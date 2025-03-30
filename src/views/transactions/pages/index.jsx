@@ -9,9 +9,18 @@ import { useDispatch } from 'react-redux'
 import { format } from 'date-fns'
 import AllTransacationTable from '../table/table'
 import { AllTransactionTypes } from '@/utils/enums/enums'
-import { getAllTransactionAction, getAllTransactionByRequesterAction } from '@/redux/transaction/action'
+import {
+  findAllReportableAction,
+  getAllTransactionAction,
+  getAllTransactionByRequesterAction
+} from '@/redux/transaction/action'
 
-const AllTransactionStatusPage = ({ requesterId = null, isDashboardView = false, transactionType = null }) => {
+const AllTransactionStatusPage = ({
+  isReportableTransaction = false,
+  requesterId = null,
+  isDashboardView = false,
+  transactionType = null
+}) => {
   const dispatch = useDispatch()
   const [searchText, setSearchText] = useState('')
   const [filterSelection, setFilterSelection] = useState({
@@ -69,9 +78,11 @@ const AllTransactionStatusPage = ({ requesterId = null, isDashboardView = false,
       delete payload.text
     }
 
-    let response = requesterId
-      ? await dispatch(getAllTransactionByRequesterAction({ requestObj: { ...payload, requesterId } }))
-      : await dispatch(getAllTransactionAction({ requestObj: payload }))
+    let response = isReportableTransaction
+      ? await dispatch(findAllReportableAction({ requestObj: payload }))
+      : requesterId
+        ? await dispatch(getAllTransactionByRequesterAction({ requestObj: { ...payload, requesterId } }))
+        : await dispatch(getAllTransactionAction({ requestObj: payload }))
 
     if (response?.payload?.status == 200) {
       const { records, totalRecords } = response?.payload?.data
@@ -145,6 +156,7 @@ const AllTransactionStatusPage = ({ requesterId = null, isDashboardView = false,
               onSeachClick={handleSearch}
               filterSelection={filterSelection}
               setFilterSelection={setFilterSelection}
+              isReportableTransaction={isReportableTransaction}
             />
           )}
 
@@ -155,6 +167,8 @@ const AllTransactionStatusPage = ({ requesterId = null, isDashboardView = false,
               pagination={pagination}
               onPagination={onPagination}
               data={transactionData}
+              isReportableTransaction={isReportableTransaction}
+              transactionType={transactionType}
             />
           </Grid>
         </Grid>

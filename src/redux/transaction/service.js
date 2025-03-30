@@ -13,6 +13,19 @@ export const getAllTransaction = data => {
     })
 }
 
+export const findAllReportable = data => {
+  const { requestObj } = data
+  const queryParams = new URLSearchParams(requestObj).toString()
+  return axiosInstance
+    .get(`transaction/api/transaction/findAllReportable?${queryParams}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
 export const getAllTransactionByRequester = data => {
   const { requestObj } = data
   const queryParams = new URLSearchParams(requestObj).toString()

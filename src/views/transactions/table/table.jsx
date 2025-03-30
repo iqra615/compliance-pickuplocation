@@ -6,8 +6,17 @@ import CustomerAllInformationModal from '@/views/customer/detail/drawer'
 import BeneficiaryAllInformationModal from '@/views/beneficiary/detail/drawer'
 import AllTransactionSummaryDrawer from '../detail/drawer'
 import BusinessFullDetailDrawer from '@/views/business/detail/drawer'
+import TableColumnV2 from './table-columnsV2'
 
-const AllTransacationTable = ({ isDashboardView, data, totalRecords, pagination, onPagination }) => {
+const AllTransacationTable = ({
+  transactionType,
+  isReportableTransaction,
+  isDashboardView,
+  data,
+  totalRecords,
+  pagination,
+  onPagination
+}) => {
   const [customerModal, setCustomerModal] = useState({
     customerId: null,
     isOpen: false
@@ -65,12 +74,14 @@ const AllTransacationTable = ({ isDashboardView, data, totalRecords, pagination,
     })
   }
 
-  const columns = TableColumn({
+  const columns = TableColumnV2({
     onTransactionClick,
     onCustomerClick,
     onBeneficiaryClick,
     onBusinessClick,
-    isDashboardView
+    isDashboardView,
+    transactionType,
+    isReportableTransaction
   })
   const handleChangePage = newPage => {
     const newPag = {

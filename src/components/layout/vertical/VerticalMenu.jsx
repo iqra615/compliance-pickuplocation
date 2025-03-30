@@ -220,6 +220,21 @@ const VerticalMenu = ({ scrollMenu }) => {
           >
             {'Withdraw'}
           </MenuItem>
+          <MenuItem
+            href='/transactions/reportable'
+            activeUrl='/transactions/reportable'
+            icon={<DashboardIcon />}
+            blackIcon={<TransactionWhiteIcon />}
+            whiteIcon={<TransactionRedIcon />}
+            style={{
+              // fontSize: '0.75rem',
+              paddingTop: '4px',
+              paddingBottom: '4px',
+              marginLeft: '5px'
+            }}
+          >
+            {'Reportable'}
+          </MenuItem>
         </SubMenu>
 
         <MenuItem

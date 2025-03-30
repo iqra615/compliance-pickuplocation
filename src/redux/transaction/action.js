@@ -3,6 +3,7 @@ import {
   addTransactionDocument,
   createTransactionResourceNote,
   deleteTransactionResourceNote,
+  findAllReportable,
   getAllAttachments,
   getAllTransaction,
   getAllTransactionByRequester,
@@ -25,6 +26,24 @@ export const getAllTransactionAction = createAsyncThunk(
   'Transactions/getAllTransaction',
   async (data, { dispatch, getState, rejectWithValue }) => {
     const res = await getAllTransaction(data)
+    if (res.status == STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const findAllReportableAction = createAsyncThunk(
+  'Transactions/findAllReportable',
+  async (data, { dispatch, getState, rejectWithValue }) => {
+    const res = await findAllReportable(data)
     if (res.status == STATUSCODE.SUCCESS) {
       return { data: res.data, status: res.status }
     } else {
