@@ -4,6 +4,7 @@ import TableColumn from './table-columns'
 import { useEffect, useState } from 'react'
 import CustomerAllInformationModal from '@/views/customer/detail/drawer'
 import BeneficiaryAllInformationModal from '../detail/drawer'
+import BusinessFullDetailDrawer from '@/views/business/detail/drawer'
 
 const AllBeneficiariesTable = ({ isDashboardView, data, totalRecords, pagination, onPagination }) => {
   const [customerModal, setCustomerModal] = useState({
@@ -11,6 +12,10 @@ const AllBeneficiariesTable = ({ isDashboardView, data, totalRecords, pagination
     isOpen: false
   })
 
+  const [businessFullDetailModal, setBusinessFullDetailModal] = useState({
+    isOpen: false,
+    detail: false
+  })
   const [beneficiaryDetail, setBeneficiaryDetail] = useState({
     isOPen: false,
     beneficiaryId: null,
@@ -47,6 +52,14 @@ const AllBeneficiariesTable = ({ isDashboardView, data, totalRecords, pagination
       })
     }
   }
+  const onBusinessClick = rowData => {
+    setBusinessFullDetailModal({
+      isOpen: true,
+      detail: {
+        id: rowData.businessId
+      }
+    })
+  }
 
   const onBeneficiaryClick = rowData => {
     if (rowData.id) {
@@ -59,7 +72,7 @@ const AllBeneficiariesTable = ({ isDashboardView, data, totalRecords, pagination
     }
   }
 
-  const columns = TableColumn({ onBeneficiaryClick, onCustomerClick, isDashboardView })
+  const columns = TableColumn({ onBusinessClick, onBeneficiaryClick, onCustomerClick, isDashboardView })
 
   return (
     <>
@@ -99,6 +112,18 @@ const AllBeneficiariesTable = ({ isDashboardView, data, totalRecords, pagination
             })
           }}
           beneficiaryId={beneficiaryDetail.beneficiaryId}
+        />
+      )}
+      {businessFullDetailModal.isOpen && businessFullDetailModal.detail && (
+        <BusinessFullDetailDrawer
+          businessData={businessFullDetailModal.detail}
+          open={businessFullDetailModal.isOpen}
+          handleReset={() => {
+            setBusinessFullDetailModal({
+              isOpen: false,
+              detail: null
+            })
+          }}
         />
       )}
     </>
