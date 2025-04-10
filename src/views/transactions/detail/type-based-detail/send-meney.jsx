@@ -120,7 +120,7 @@ const SendMoneyTransactionDetail = ({ transactionId }) => {
               value: data?.byExpress ? 'Yes' : 'No'
             },
             {
-              label: 'Service Provider Id',
+              label: 'Service Provider Internal Id',
               value: data?.spInternalId || 'N/A'
             },
             {
