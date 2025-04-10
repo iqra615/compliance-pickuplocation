@@ -49,6 +49,7 @@ const SendMoneyTransactionDetail = ({ transactionId }) => {
               label: 'Reference Number',
               value: data?.spReference || 'N/A'
             },
+
             {
               label: 'Amount',
               value: formatNumber(data?.amount) || 'N/A'
@@ -117,6 +118,14 @@ const SendMoneyTransactionDetail = ({ transactionId }) => {
             {
               label: 'By Express',
               value: data?.byExpress ? 'Yes' : 'No'
+            },
+            {
+              label: 'Service Provider Id',
+              value: data?.spInternalId || 'N/A'
+            },
+            {
+              label: 'Service Provider Status',
+              value: data?.serviceProviderStatus || 'N/A'
             }
           ]
           setTransactionDetail(otherData)
