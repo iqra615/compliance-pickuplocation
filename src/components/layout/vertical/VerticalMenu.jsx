@@ -40,6 +40,8 @@ import SuspiciousActivityWhiteIcon from '@assets/icons/navbar/white/suspicious-r
 import SuspiciousActivityRedIcon from '@assets/icons/navbar/red/suspicious-report.svg'
 
 import RightArrowIcon from '@assets/icons/svgs/ri-arrow-right-line.svg'
+import useUserPermissionByFeatureEnum from '@/custom-hooks/feature-permission'
+import { featurePermissionEnum } from '@/utils/permisionEnums'
 
 const RenderExpandIcon = ({ open, transitionDuration }) => (
   <StyledVerticalNavExpandIcon open={open} transitionDuration={transitionDuration}>
@@ -55,6 +57,12 @@ const VerticalMenu = ({ scrollMenu }) => {
   // Vars
   const { isBreakpointReached, transitionDuration } = verticalNavOptions
   const ScrollWrapper = isBreakpointReached ? 'div' : PerfectScrollbar
+
+  const hasCustomerPermissionPermission = useUserPermissionByFeatureEnum(featurePermissionEnum.CUSTOMER)
+  const hasBeneficiaryPermissionPermission = useUserPermissionByFeatureEnum(featurePermissionEnum.BENEFICIARY)
+  const hasBusinessPermissionPermission = useUserPermissionByFeatureEnum(featurePermissionEnum.BUSINESS)
+  const hasTransactionStatusPermission = useUserPermissionByFeatureEnum(featurePermissionEnum.TRANSACTION_STATUS)
+  const hasSuspeciousReportPermission = useUserPermissionByFeatureEnum(featurePermissionEnum.SUSPICIOUS_REPORT)
 
   return (
     // eslint-disable-next-line lines-around-comment
@@ -88,33 +96,39 @@ const VerticalMenu = ({ scrollMenu }) => {
         >
           Dashboard
         </MenuItem>
-        <MenuItem
-          href='/customers'
-          activeUrl='/customers'
-          icon={<DashboardIcon />}
-          blackIcon={<CustomerWhiteIcon />}
-          whiteIcon={<CustomerRedIcon />}
-        >
-          Customer
-        </MenuItem>
-        <MenuItem
-          href='/business'
-          activeUrl='/business'
-          icon={<DashboardIcon />}
-          blackIcon={<BusinessWhiteIcon />}
-          whiteIcon={<BusinessRedIcon />}
-        >
-          Business
-        </MenuItem>
-        <MenuItem
-          href='/beneficiary'
-          activeUrl='/beneficiary'
-          icon={<DashboardIcon />}
-          blackIcon={<BeneficiaryWhiteIcon />}
-          whiteIcon={<BeneficiaryRedIcon />}
-        >
-          Beneficiary
-        </MenuItem>
+        {hasCustomerPermissionPermission && (
+          <MenuItem
+            href='/customers'
+            activeUrl='/customers'
+            icon={<DashboardIcon />}
+            blackIcon={<CustomerWhiteIcon />}
+            whiteIcon={<CustomerRedIcon />}
+          >
+            Customer
+          </MenuItem>
+        )}
+        {hasBusinessPermissionPermission && (
+          <MenuItem
+            href='/business'
+            activeUrl='/business'
+            icon={<DashboardIcon />}
+            blackIcon={<BusinessWhiteIcon />}
+            whiteIcon={<BusinessRedIcon />}
+          >
+            Business
+          </MenuItem>
+        )}
+        {hasBeneficiaryPermissionPermission && (
+          <MenuItem
+            href='/beneficiary'
+            activeUrl='/beneficiary'
+            icon={<DashboardIcon />}
+            blackIcon={<BeneficiaryWhiteIcon />}
+            whiteIcon={<BeneficiaryRedIcon />}
+          >
+            Beneficiary
+          </MenuItem>
+        )}
         {/* <MenuItem
           href='/transactions'
           icon={<DashboardIcon />}
@@ -124,127 +138,131 @@ const VerticalMenu = ({ scrollMenu }) => {
           Transaction
         </MenuItem> */}
 
-        <SubMenu
-          label={'Transactions Status'}
-          icon={<DashboardIcon />}
-          blackIcon={<TransactionWhiteIcon />}
-          whiteIcon={<TransactionRedIcon />}
-        >
-          <MenuItem
-            href='/transactions/all'
-            activeUrl='/transactions/all'
-            style={{
-              // fontSize: '0.75rem',
-              paddingTop: '4px',
-              paddingBottom: '4px',
-              marginLeft: '5px'
-            }}
+        {hasTransactionStatusPermission && (
+          <SubMenu
+            label={'Transactions Status'}
             icon={<DashboardIcon />}
             blackIcon={<TransactionWhiteIcon />}
             whiteIcon={<TransactionRedIcon />}
           >
-            {'All Transactions'}
-          </MenuItem>
-          <MenuItem
-            href='/transactions/sendmoneytransaction'
-            activeUrl='/transactions/sendmoneytransaction'
-            style={{
-              // fontSize: '0.75rem',
-              paddingTop: '4px',
-              paddingBottom: '4px',
-              marginLeft: '5px'
-            }}
-            icon={<DashboardIcon />}
-            blackIcon={<TransactionWhiteIcon />}
-            whiteIcon={<TransactionRedIcon />}
-          >
-            {'Send Money'}
-          </MenuItem>
-          <MenuItem
-            href='/transactions/receivemoneytransaction'
-            activeUrl='/transactions/receivemoneytransaction'
-            style={{
-              // fontSize: '0.75rem',
-              paddingTop: '4px',
-              paddingBottom: '4px',
-              marginLeft: '5px'
-            }}
-            icon={<DashboardIcon />}
-            blackIcon={<TransactionWhiteIcon />}
-            whiteIcon={<TransactionRedIcon />}
-          >
-            {'Receive Money'}
-          </MenuItem>
-          <MenuItem
-            href='/transactions/conversion-transaction'
-            activeUrl='/transactions/conversion-transaction'
-            style={{
-              // fontSize: '0.75rem',
-              paddingTop: '4px',
-              paddingBottom: '4px',
-              marginLeft: '5px'
-            }}
-            icon={<DashboardIcon />}
-            blackIcon={<TransactionWhiteIcon />}
-            whiteIcon={<TransactionRedIcon />}
-          >
-            Conversion
-          </MenuItem>
-          <MenuItem
-            href='/transactions/topup-transaction'
-            activeUrl='/transactions/topup-transaction'
-            icon={<DashboardIcon />}
-            blackIcon={<TransactionWhiteIcon />}
-            whiteIcon={<TransactionRedIcon />}
-            style={{
-              // fontSize: '0.75rem',
-              paddingTop: '4px',
-              paddingBottom: '4px',
-              marginLeft: '5px'
-            }}
-          >
-            {'Topup'}
-          </MenuItem>
-          <MenuItem
-            href='/transactions/withdrawl-transaction'
-            activeUrl='/transactions/withdrawl-transaction'
-            icon={<DashboardIcon />}
-            blackIcon={<TransactionWhiteIcon />}
-            whiteIcon={<TransactionRedIcon />}
-            style={{
-              // fontSize: '0.75rem',
-              paddingTop: '4px',
-              paddingBottom: '4px',
-              marginLeft: '5px'
-            }}
-          >
-            {'Withdraw'}
-          </MenuItem>
-          <MenuItem
-            href='/transactions/reportable'
-            activeUrl='/transactions/reportable'
-            icon={<DashboardIcon />}
-            blackIcon={<TransactionWhiteIcon />}
-            whiteIcon={<TransactionRedIcon />}
-            style={{
-              // fontSize: '0.75rem',
-              paddingTop: '4px',
-              paddingBottom: '4px',
-              marginLeft: '5px'
-            }}
-          >
-            {'Reportable'}
-          </MenuItem>
-        </SubMenu>
+            <MenuItem
+              href='/transactions/all'
+              activeUrl='/transactions/all'
+              style={{
+                // fontSize: '0.75rem',
+                paddingTop: '4px',
+                paddingBottom: '4px',
+                marginLeft: '5px'
+              }}
+              icon={<DashboardIcon />}
+              blackIcon={<TransactionWhiteIcon />}
+              whiteIcon={<TransactionRedIcon />}
+            >
+              {'All Transactions'}
+            </MenuItem>
+            <MenuItem
+              href='/transactions/sendmoneytransaction'
+              activeUrl='/transactions/sendmoneytransaction'
+              style={{
+                // fontSize: '0.75rem',
+                paddingTop: '4px',
+                paddingBottom: '4px',
+                marginLeft: '5px'
+              }}
+              icon={<DashboardIcon />}
+              blackIcon={<TransactionWhiteIcon />}
+              whiteIcon={<TransactionRedIcon />}
+            >
+              {'Send Money'}
+            </MenuItem>
+            <MenuItem
+              href='/transactions/receivemoneytransaction'
+              activeUrl='/transactions/receivemoneytransaction'
+              style={{
+                // fontSize: '0.75rem',
+                paddingTop: '4px',
+                paddingBottom: '4px',
+                marginLeft: '5px'
+              }}
+              icon={<DashboardIcon />}
+              blackIcon={<TransactionWhiteIcon />}
+              whiteIcon={<TransactionRedIcon />}
+            >
+              {'Receive Money'}
+            </MenuItem>
+            <MenuItem
+              href='/transactions/conversion-transaction'
+              activeUrl='/transactions/conversion-transaction'
+              style={{
+                // fontSize: '0.75rem',
+                paddingTop: '4px',
+                paddingBottom: '4px',
+                marginLeft: '5px'
+              }}
+              icon={<DashboardIcon />}
+              blackIcon={<TransactionWhiteIcon />}
+              whiteIcon={<TransactionRedIcon />}
+            >
+              Conversion
+            </MenuItem>
+            <MenuItem
+              href='/transactions/topup-transaction'
+              activeUrl='/transactions/topup-transaction'
+              icon={<DashboardIcon />}
+              blackIcon={<TransactionWhiteIcon />}
+              whiteIcon={<TransactionRedIcon />}
+              style={{
+                // fontSize: '0.75rem',
+                paddingTop: '4px',
+                paddingBottom: '4px',
+                marginLeft: '5px'
+              }}
+            >
+              {'Topup'}
+            </MenuItem>
+            <MenuItem
+              href='/transactions/withdrawl-transaction'
+              activeUrl='/transactions/withdrawl-transaction'
+              icon={<DashboardIcon />}
+              blackIcon={<TransactionWhiteIcon />}
+              whiteIcon={<TransactionRedIcon />}
+              style={{
+                // fontSize: '0.75rem',
+                paddingTop: '4px',
+                paddingBottom: '4px',
+                marginLeft: '5px'
+              }}
+            >
+              {'Withdraw'}
+            </MenuItem>
+            <MenuItem
+              href='/transactions/reportable'
+              activeUrl='/transactions/reportable'
+              icon={<DashboardIcon />}
+              blackIcon={<TransactionWhiteIcon />}
+              whiteIcon={<TransactionRedIcon />}
+              style={{
+                // fontSize: '0.75rem',
+                paddingTop: '4px',
+                paddingBottom: '4px',
+                marginLeft: '5px'
+              }}
+            >
+              {'Reportable'}
+            </MenuItem>
+          </SubMenu>
+        )}
 
-        <MenuItem
-          href='/teller-suspicious-reports'
-          icon={<DashboardIcon />}
-          blackIcon={<SuspiciousActivityWhiteIcon />}
-          whiteIcon={<SuspiciousActivityRedIcon />}
-        >
-          Suspicious Reports
-        </MenuItem>
+        {hasSuspeciousReportPermission && (
+          <MenuItem
+            href='/teller-suspicious-reports'
+            icon={<DashboardIcon />}
+            blackIcon={<SuspiciousActivityWhiteIcon />}
+            whiteIcon={<SuspiciousActivityRedIcon />}
+          >
+            Suspicious Reports
+          </MenuItem>
+        )}
 
         {/* <MenuItem href='/contacts' icon={<i className='ri-information-line' />}>
           Contacts

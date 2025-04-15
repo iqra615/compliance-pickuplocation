@@ -19,3 +19,7 @@ export const allowedFileTypes = [
 ]
 export const allowedMbSize = '10 MB'
 export const maxFileSize = 10 * 1024 * 1024
+
+export const cleanRoute = route => {
+  return route.replace(/\/[a-f0-9\-]{36}$/, '')
+}

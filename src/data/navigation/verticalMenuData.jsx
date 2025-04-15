@@ -1,14 +1,67 @@
-const verticalMenuData = () => [
-  {
-    label: 'Home',
-    href: '/home',
-    icon: 'ri-home-smile-line'
+import { featurePermissionEnum } from '@/utils/permisionEnums'
+
+export const VerticalMenuRoutes = {
+  LOGIN: {
+    ROOT: '/login'
   },
-  {
-    label: 'About',
-    href: '/about',
-    icon: 'ri-information-line'
+  DASHBOARD: {
+    HOME: '/home'
+  },
+  CUSTOMER: {
+    ROOT: '/customers'
+  },
+  BUSINESS: {
+    ROOT: '/business'
+  },
+  BENEFICIARY: { ROOT: '/beneficiary' },
+  TRANSACTION_STATUS: {
+    ALL: '/transactions/all',
+    SENDMONEY: '/transactions/sendmoneytransaction',
+    RECEIVE_MONEY: '/transactions/receivemoneytransaction',
+    CONVERSION: '/transactions/conversion-transaction',
+    TOPUP: '/transactions/topup-transaction',
+    WITHDRAW: '/transactions/withdrawl-transaction',
+    REPORTABLE: '/transactions/reportable'
+  },
+  SUSPICIOUS_REPORT: { ROOT: '/teller-suspicious-reports' },
+  OTHERS: {
+    NOT_FOUND: '/not-found',
+    GET_SUPPORT: '/get-support',
+    UNAUTH: '/unauthorized'
   }
+}
+
+// Dashboard Routes
+const dasbhoardRoutes = [VerticalMenuRoutes.DASHBOARD.HOME]
+
+// Customer Routes
+const customerRoutes = [VerticalMenuRoutes.CUSTOMER.ROOT]
+
+//Business Routes
+const businessRoutes = [VerticalMenuRoutes.BUSINESS.ROOT]
+
+// Beneficiary Routes
+const beneficiaryRoutes = [VerticalMenuRoutes.BENEFICIARY.ROOT]
+
+// Transaction Status Routes
+const transactionStatusRoutes = [
+  VerticalMenuRoutes.TRANSACTION_STATUS.ALL,
+  VerticalMenuRoutes.TRANSACTION_STATUS.SENDMONEY,
+  VerticalMenuRoutes.TRANSACTION_STATUS.RECEIVE_MONEY,
+  VerticalMenuRoutes.TRANSACTION_STATUS.CONVERSION,
+  VerticalMenuRoutes.TRANSACTION_STATUS.TOPUP,
+  VerticalMenuRoutes.TRANSACTION_STATUS.WITHDRAW,
+  VerticalMenuRoutes.TRANSACTION_STATUS.REPORTABLE
 ]
 
-export default verticalMenuData
+const suspiciousReportRoutes = [VerticalMenuRoutes.SUSPICIOUS_REPORT.ROOT]
+
+export const categoryControlledRoutes = {
+  [featurePermissionEnum.CUSTOMER]: customerRoutes,
+  [featurePermissionEnum.BUSINESS]: businessRoutes,
+  [featurePermissionEnum.BENEFICIARY]: beneficiaryRoutes,
+  [featurePermissionEnum.TRANSACTION_STATUS]: transactionStatusRoutes,
+  [featurePermissionEnum.SUSPICIOUS_REPORT]: suspiciousReportRoutes
+}
+
+export const publicRoutes = [VerticalMenuRoutes.DASHBOARD.HOME]
