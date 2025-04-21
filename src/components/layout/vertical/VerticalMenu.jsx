@@ -235,20 +235,75 @@ const VerticalMenu = ({ scrollMenu }) => {
             >
               {'Withdraw'}
             </MenuItem>
+          </SubMenu>
+        )}
+
+        {hasTransactionStatusPermission && (
+          <SubMenu
+            label={'Reportable Transactions '}
+            icon={<DashboardIcon />}
+            blackIcon={<TransactionWhiteIcon />}
+            whiteIcon={<TransactionRedIcon />}
+          >
             <MenuItem
-              href='/transactions/reportable'
-              activeUrl='/transactions/reportable'
-              icon={<DashboardIcon />}
-              blackIcon={<TransactionWhiteIcon />}
-              whiteIcon={<TransactionRedIcon />}
+              href='/reportable-transactions/all'
+              activeUrl='/reportable-transactions/all'
               style={{
                 // fontSize: '0.75rem',
                 paddingTop: '4px',
                 paddingBottom: '4px',
                 marginLeft: '5px'
               }}
+              icon={<DashboardIcon />}
+              blackIcon={<TransactionWhiteIcon />}
+              whiteIcon={<TransactionRedIcon />}
             >
-              {'Reportable'}
+              {'All Transactions'}
+            </MenuItem>
+            <MenuItem
+              href='/reportable-transactions/sendmoneytransaction'
+              activeUrl='/reportable-transactions/sendmoneytransaction'
+              style={{
+                // fontSize: '0.75rem',
+                paddingTop: '4px',
+                paddingBottom: '4px',
+                marginLeft: '5px'
+              }}
+              icon={<DashboardIcon />}
+              blackIcon={<TransactionWhiteIcon />}
+              whiteIcon={<TransactionRedIcon />}
+            >
+              {'Send Money'}
+            </MenuItem>
+            <MenuItem
+              href='/reportable-transactions/receivemoneytransaction'
+              activeUrl='/reportable-transactions/receivemoneytransaction'
+              style={{
+                // fontSize: '0.75rem',
+                paddingTop: '4px',
+                paddingBottom: '4px',
+                marginLeft: '5px'
+              }}
+              icon={<DashboardIcon />}
+              blackIcon={<TransactionWhiteIcon />}
+              whiteIcon={<TransactionRedIcon />}
+            >
+              {'Receive Money'}
+            </MenuItem>
+            <MenuItem
+              href='/reportable-transactions/conversion-transaction'
+              activeUrl='/reportable-transactions/conversion-transaction'
+              style={{
+                // fontSize: '0.75rem',
+                paddingTop: '4px',
+                paddingBottom: '4px',
+                marginLeft: '5px'
+              }}
+              icon={<DashboardIcon />}
+              blackIcon={<TransactionWhiteIcon />}
+              whiteIcon={<TransactionRedIcon />}
+            >
+              Conversion
             </MenuItem>
           </SubMenu>
         )}

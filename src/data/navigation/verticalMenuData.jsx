@@ -23,6 +23,12 @@ export const VerticalMenuRoutes = {
     WITHDRAW: '/transactions/withdrawl-transaction',
     REPORTABLE: '/transactions/reportable'
   },
+  REPORTABLE_TRANSACTION: {
+    ALL: '/reportable-transactions/all',
+    SENDMONEY: '/reportable-transactions/sendmoneytransaction',
+    RECEIVE_MONEY: '/reportable-transactions/receivemoneytransaction',
+    CONVERSION: '/reportable-transactions/conversion-transaction'
+  },
   SUSPICIOUS_REPORT: { ROOT: '/teller-suspicious-reports' },
   OTHERS: {
     NOT_FOUND: '/not-found',
@@ -54,13 +60,20 @@ const transactionStatusRoutes = [
   VerticalMenuRoutes.TRANSACTION_STATUS.REPORTABLE
 ]
 
+const reportableTransactionRoutes = [
+  VerticalMenuRoutes.REPORTABLE_TRANSACTION.ALL,
+  VerticalMenuRoutes.REPORTABLE_TRANSACTION.SENDMONEY,
+  VerticalMenuRoutes.REPORTABLE_TRANSACTION.RECEIVE_MONEY,
+  VerticalMenuRoutes.REPORTABLE_TRANSACTION.CONVERSION
+]
+
 const suspiciousReportRoutes = [VerticalMenuRoutes.SUSPICIOUS_REPORT.ROOT]
 
 export const categoryControlledRoutes = {
   [featurePermissionEnum.CUSTOMER]: customerRoutes,
   [featurePermissionEnum.BUSINESS]: businessRoutes,
   [featurePermissionEnum.BENEFICIARY]: beneficiaryRoutes,
-  [featurePermissionEnum.TRANSACTION_STATUS]: transactionStatusRoutes,
+  [featurePermissionEnum.TRANSACTION_STATUS]: [...transactionStatusRoutes, ...reportableTransactionRoutes],
   [featurePermissionEnum.SUSPICIOUS_REPORT]: suspiciousReportRoutes
 }
 

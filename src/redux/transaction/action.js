@@ -5,6 +5,10 @@ import {
   deleteTransactionResourceNote,
   findAllReportable,
   getAllAttachments,
+  getAllReportableConversionTransaction,
+  getAllReportableReceiveMoneyTransaction,
+  getAllReportableSendMoneyTransaction,
+  getAllReportableTransaction,
   getAllTransaction,
   getAllTransactionByRequester,
   getAllTransactionsDocumentTypes,
@@ -357,6 +361,78 @@ export const deleteTransactionResourceNoteAction = createAsyncThunk(
     const res = await deleteTransactionResourceNote(payload)
     if (res.status === STATUSCODE.SUCCESS) {
       toast.success('Note Deleted Successfully!')
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const getAllReportableTransactionAction = createAsyncThunk(
+  'Transactions/getAllReportableTransaction',
+  async (payload, { dispatch, getState, rejectWithValue }) => {
+    const res = await getAllReportableTransaction(payload)
+    if (res.status === STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const getAllReportableSendMoneyTransactionAction = createAsyncThunk(
+  'Transactions/getAllReportableSendMoneyTransaction',
+  async (payload, { dispatch, getState, rejectWithValue }) => {
+    const res = await getAllReportableSendMoneyTransaction(payload)
+    if (res.status === STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const getAllReportableReceiveMoneyTransactionAction = createAsyncThunk(
+  'Transactions/getAllReportableReceiveMoneyTransaction',
+  async (payload, { dispatch, getState, rejectWithValue }) => {
+    const res = await getAllReportableReceiveMoneyTransaction(payload)
+    if (res.status === STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const getAllReportableConversionTransactionAction = createAsyncThunk(
+  'Transactions/getAllReportableConversionTransaction',
+  async (payload, { dispatch, getState, rejectWithValue }) => {
+    const res = await getAllReportableConversionTransaction(payload)
+    if (res.status === STATUSCODE.SUCCESS) {
       return { data: res.data, status: res.status }
     } else {
       if (res && res.data && res.data?.message) {

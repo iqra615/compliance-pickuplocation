@@ -214,3 +214,54 @@ export const deleteTransactionResourceNote = payload => {
       return err?.response
     })
 }
+
+export const getAllReportableTransaction = data => {
+  const { requestObj } = data
+  const queryParams = new URLSearchParams(requestObj).toString()
+  return axiosInstance
+    .get(`transaction/api/transaction/reportable/listAll?${queryParams}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+export const getAllReportableSendMoneyTransaction = data => {
+  const { requestObj } = data
+  const queryParams = new URLSearchParams(requestObj).toString()
+  return axiosInstance
+    .get(`transaction/api/transaction/reportable/listSendMoney?${queryParams}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getAllReportableReceiveMoneyTransaction = data => {
+  const { requestObj } = data
+  const queryParams = new URLSearchParams(requestObj).toString()
+  return axiosInstance
+    .get(`transaction/api/transaction/reportable/listReceiveMoney?${queryParams}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
+
+export const getAllReportableConversionTransaction = data => {
+  const { requestObj } = data
+  const queryParams = new URLSearchParams(requestObj).toString()
+  return axiosInstance
+    .get(`transaction/api/transaction/reportable/listConversion?${queryParams}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

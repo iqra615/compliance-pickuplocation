@@ -72,7 +72,7 @@ const TransactionFilters = ({
   }
   return (
     <Grid container spacing={1} sx={{ p: 2 }}>
-      {!transactionType && (
+      {!transactionType && !isReportableTransaction && (
         <Grid item xs={12} sm={2} md={2}>
           <SingleTransactionTypeDropdown
             isMandatory={false}

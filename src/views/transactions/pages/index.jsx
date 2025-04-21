@@ -8,9 +8,13 @@ import { useDispatch } from 'react-redux'
 
 import { format } from 'date-fns'
 import AllTransacationTable from '../table/table'
-import { AllTransactionTypes } from '@/utils/enums/enums'
+import { AllTransactionTypes, TransactionTypeEnum } from '@/utils/enums/enums'
 import {
   findAllReportableAction,
+  getAllReportableConversionTransactionAction,
+  getAllReportableReceiveMoneyTransactionAction,
+  getAllReportableSendMoneyTransactionAction,
+  getAllReportableTransactionAction,
   getAllTransactionAction,
   getAllTransactionByRequesterAction
 } from '@/redux/transaction/action'
@@ -88,11 +92,24 @@ const AllTransactionStatusPage = ({
       delete payload.text
     }
 
-    let response = isReportableTransaction
-      ? await dispatch(findAllReportableAction({ requestObj: payload }))
-      : requesterId
+    let response = null
+    if (isReportableTransaction) {
+      const reportablePayload = payload
+      delete reportablePayload.transactionType
+      if (transactionType == TransactionTypeEnum.CONVERSION) {
+        response = await dispatch(getAllReportableConversionTransactionAction({ requestObj: reportablePayload }))
+      } else if (transactionType == TransactionTypeEnum.SEND_MONEY) {
+        response = await dispatch(getAllReportableSendMoneyTransactionAction({ requestObj: reportablePayload }))
+      } else if (transactionType == TransactionTypeEnum.RECEIVE_CASH) {
+        response = await dispatch(getAllReportableReceiveMoneyTransactionAction({ requestObj: reportablePayload }))
+      } else {
+        response = await dispatch(getAllReportableTransactionAction({ requestObj: reportablePayload }))
+      }
+    } else {
+      response = requesterId
         ? await dispatch(getAllTransactionByRequesterAction({ requestObj: { ...payload, requesterId } }))
         : await dispatch(getAllTransactionAction({ requestObj: payload }))
+    }
 
     if (response?.payload?.status == 200) {
       const { records, totalRecords } = response?.payload?.data
@@ -144,11 +161,24 @@ const AllTransactionStatusPage = ({
       delete payload.text
     }
 
-    let response = isReportableTransaction
-      ? await dispatch(findAllReportableAction({ requestObj: payload }))
-      : requesterId
+    let response = null
+    if (isReportableTransaction) {
+      const reportablePayload = payload
+      delete reportablePayload.transactionType
+      if (transactionType == TransactionTypeEnum.CONVERSION) {
+        response = await dispatch(getAllReportableConversionTransactionAction({ requestObj: reportablePayload }))
+      } else if (transactionType == TransactionTypeEnum.SEND_MONEY) {
+        response = await dispatch(getAllReportableSendMoneyTransactionAction({ requestObj: reportablePayload }))
+      } else if (transactionType == TransactionTypeEnum.RECEIVE_CASH) {
+        response = await dispatch(getAllReportableReceiveMoneyTransactionAction({ requestObj: reportablePayload }))
+      } else {
+        response = await dispatch(getAllReportableTransactionAction({ requestObj: reportablePayload }))
+      }
+    } else {
+      response = requesterId
         ? await dispatch(getAllTransactionByRequesterAction({ requestObj: { ...payload, requesterId } }))
         : await dispatch(getAllTransactionAction({ requestObj: payload }))
+    }
 
     if (response?.payload?.status == 200) {
       const { records, totalRecords } = response.payload.data

@@ -28,6 +28,19 @@ const TableColumnV2 = ({
     })
   }, [])
 
+  const getComplianceColumns = () => {
+    if (isReportableTransaction) return []
+    return [
+      { header: 'Compliance Reasons', accessorKey: 'complianceReasons', cell: renderText },
+      { header: 'Compliance Status', accessorKey: 'complianceStatus', cell: renderComplianceStatus }
+    ]
+  }
+
+  const getComissionColumns = () => {
+    if (isReportableTransaction) return []
+    return [{ header: 'Commission', accessorKey: 'commission', cell: renderCommission }]
+  }
+
   const getColumns = () => {
     if (transactionType === TransactionTypeEnum.SEND_MONEY || transactionType === TransactionTypeEnum.RECEIVE_CASH) {
       return [
@@ -36,12 +49,11 @@ const TableColumnV2 = ({
         { header: 'Beneficiary', accessorKey: 'beneficiary', cell: renderBeneficiaryLink },
         { header: 'Amount', accessorKey: 'amount', cell: renderAmount },
         { header: 'Currency', accessorKey: 'currency', cell: renderCurrency },
-        { header: 'Commission', accessorKey: 'commission', cell: renderCommission },
+        ...getComissionColumns(),
         { header: 'Date', accessorKey: 'date', cell: renderDate },
         { header: 'Type', accessorKey: 'typeText', cell: renderText },
         { header: 'Status', accessorKey: 'status', cell: renderText },
-        { header: 'Compliance Reasons', accessorKey: 'complianceReasons', cell: renderText },
-        { header: 'Compliance Status', accessorKey: 'complianceStatus', cell: renderComplianceStatus },
+        ...getComplianceColumns(),
         { header: 'Report', accessorKey: 'reference', cell: renderReportButton }
       ]
     } else if (
@@ -53,12 +65,11 @@ const TableColumnV2 = ({
         { header: 'Transaction#', accessorKey: 'reference', cell: renderTransactionLink },
         { header: 'Amount', accessorKey: 'amount', cell: renderAmount },
         { header: 'Currency', accessorKey: 'currency', cell: renderCurrency },
-        { header: 'Commission', accessorKey: 'commission', cell: renderCommission },
+        ...getComissionColumns(),
         { header: 'Date', accessorKey: 'date', cell: renderDate },
         { header: 'Type', accessorKey: 'typeText', cell: renderText },
         { header: 'Status', accessorKey: 'status', cell: renderText },
-        { header: 'Compliance Reasons', accessorKey: 'complianceReasons', cell: renderText },
-        { header: 'Compliance Status', accessorKey: 'complianceStatus', cell: renderComplianceStatus },
+        ...getComplianceColumns(),
         { header: 'Report', accessorKey: 'reference', cell: renderReportButton }
       ]
     } else if (isReportableTransaction) {
