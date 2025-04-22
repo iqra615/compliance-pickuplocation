@@ -178,7 +178,8 @@ const AllTransactionSummary = ({ data }) => {
           </Card>
         </Grid> */}
         {(data?.type == TransactionTypeEnum.SEND_BANK_TRANSFER ||
-          data?.type == TransactionTypeEnum.SEND_CASH_PICKUP) && (
+          data?.type == TransactionTypeEnum.SEND_CASH_PICKUP ||
+          data?.type == TransactionTypeEnum.SEND_MOBILE_PICKUP) && (
           <Grid item xs={12} sm={12}>
             <SendMoneyTransactionDetail transactionId={data.id} />
           </Grid>
