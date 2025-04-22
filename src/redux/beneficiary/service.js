@@ -112,3 +112,14 @@ export const deleteBeneficiaryResourceNote = payload => {
       return err?.response
     })
 }
+
+export const getMobilePayoutByBeneficiaryId = id => {
+  return axiosInstance
+    .get(`customer/api/beneficiary/${id}/mobilePayout`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

@@ -144,7 +144,8 @@ const TableColumn = ({ onBusinessClick, onBeneficiaryClick, onCustomerClick, isD
                 const fileName = row.original?.name
                 const isShowAml =
                   row.original?.beneficiaryType?.toLowerCase() == BeneficiaryRegionalTypeEnum.PERSONAL.toLowerCase() ||
-                  row?.original?.type == BeneficiaryTransactionTypeEnum.CASH_PAYOUT
+                  row?.original?.type == BeneficiaryTransactionTypeEnum.CASH_PAYOUT ||
+                  row?.original?.type == BeneficiaryTransactionTypeEnum.MOBILE_PAYOUT
                 return isShowAml ? <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} /> : <></>
               }
             }
@@ -217,7 +218,8 @@ const TableColumn = ({ onBusinessClick, onBeneficiaryClick, onCustomerClick, isD
                 const fileName = row.original?.name
                 const isShowAml =
                   row.original?.beneficiaryType?.toLowerCase() == BeneficiaryRegionalTypeEnum.PERSONAL.toLowerCase() ||
-                  row?.original?.type == BeneficiaryTransactionTypeEnum.CASH_PAYOUT
+                  row?.original?.type == BeneficiaryTransactionTypeEnum.CASH_PAYOUT ||
+                  row?.original?.type == BeneficiaryTransactionTypeEnum.MOBILE_PAYOUT
                 return isShowAml ? <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} /> : <></>
               }
             }

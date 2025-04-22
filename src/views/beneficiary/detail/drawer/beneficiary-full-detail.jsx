@@ -12,6 +12,7 @@ import BankPayoutBeneficiaryDetail from '../pages/bank-payout'
 import CashPayoutBeneficiaryDetail from '../pages/cash-payout'
 import { BeneficiaryTransactionTypeEnum } from '@/utils/helpers/beneficiary'
 import NoteComponent from '@/views/note-comments'
+import MobilePayoutBeneficiaryDetail from '../pages/mobile-payout'
 
 const BeneficiaryAllInformation = ({ isShowNotes = true, type = '', beneficiaryId, createdBy }) => {
   const [beneficiaryData, setBeneficiaryData] = useState(null)
@@ -46,9 +47,10 @@ const BeneficiaryAllInformation = ({ isShowNotes = true, type = '', beneficiaryI
             />
           </Grid>
         )}
-        {type != BeneficiaryTransactionTypeEnum.BANK_PAYOUT && type != BeneficiaryTransactionTypeEnum.CASH_PAYOUT && (
+
+        {type == BeneficiaryTransactionTypeEnum.MOBILE_PAYOUT && (
           <Grid item xs={12}>
-            <BeneficiaryPayoutDetail
+            <MobilePayoutBeneficiaryDetail
               isShowNotes={!isShowNotes}
               beneficiaryId={beneficiaryId}
               onBankPayoutBeneficiryDetail={data => {
@@ -57,6 +59,20 @@ const BeneficiaryAllInformation = ({ isShowNotes = true, type = '', beneficiaryI
             />
           </Grid>
         )}
+
+        {type != BeneficiaryTransactionTypeEnum.BANK_PAYOUT &&
+          type != BeneficiaryTransactionTypeEnum.MOBILE_PAYOUT &&
+          type != BeneficiaryTransactionTypeEnum.CASH_PAYOUT && (
+            <Grid item xs={12}>
+              <BeneficiaryPayoutDetail
+                isShowNotes={!isShowNotes}
+                beneficiaryId={beneficiaryId}
+                onBankPayoutBeneficiryDetail={data => {
+                  setBeneficiaryData(data)
+                }}
+              />
+            </Grid>
+          )}
         {isShowNotes && (
           <Grid item xs={12} sm={12}>
             <NoteComponent module={Modules.BENEFICIARY} resourceId={beneficiaryId} />

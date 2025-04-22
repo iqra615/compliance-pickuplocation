@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CircularProgress, Divider, Grid, Typogra
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import TransactionAttachmentList from '../../attachments/attachment-list'
+import ReportBtn from '@/components/shared/reportbtn'
 
 const WithdrawFundsTransactionDetailComponent = ({ transactionId }) => {
   const [isTransactionLoading, setIsTransactionLoading] = useState(false)
@@ -89,6 +90,11 @@ const WithdrawFundsTransactionDetailComponent = ({ transactionId }) => {
                 <Typography variant='h6' sx={{ color: 'black' }}>
                   Transaction Detail
                 </Typography>
+              }
+              action={
+                <>
+                  <ReportBtn reportId={transactionId} fileName={transactionData?.reference} />
+                </>
               }
             />
             <Divider />

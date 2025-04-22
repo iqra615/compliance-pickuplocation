@@ -213,6 +213,7 @@ const TransactionFilters = ({
               setSearchText('')
               setTransacionTypeState('')
               setTransactionStatus('')
+              setTransactionComplianceStatus('')
               onRefreshClicked()
             }}
             sx={{ marginLeft: '15px' }}

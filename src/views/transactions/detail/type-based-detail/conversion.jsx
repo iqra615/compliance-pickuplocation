@@ -8,6 +8,7 @@ import { useDispatch } from 'react-redux'
 import TransactionAttachmentList from '../../attachments/attachment-list'
 import NoteComponent from '@/views/note-comments'
 import { Modules } from '@/utils/enums/enums'
+import ReportBtn from '@/components/shared/reportbtn'
 
 const ConversionTransactionDetailComponent = ({ transactionId }) => {
   const [isTransactionLoading, setIsTransactionLoading] = useState(false)
@@ -94,6 +95,11 @@ const ConversionTransactionDetailComponent = ({ transactionId }) => {
                 <Typography variant='h6' sx={{ color: 'black' }}>
                   Transaction Detail
                 </Typography>
+              }
+              action={
+                <>
+                  <ReportBtn reportId={transactionId} fileName={transactionData?.reference} />
+                </>
               }
             />
             <Divider />

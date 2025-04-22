@@ -212,7 +212,7 @@ const AllTransactionStatusPage = ({
       fromDate: null,
       text: '',
       complianceStatus: '',
-      transactionType: '',
+      transactionType: transactionType,
       transactionStatus: ''
     })
     setSearchText('')
