@@ -21,6 +21,13 @@ export const getFullTellerDetail = id => {
     .catch(err => err?.response)
 }
 
+export const getBasicTellerDetail = id => {
+  return axiosInstance
+    .get(`teller/api/basicDetail/${id}`)
+    .then(res => res)
+    .catch(err => err?.response)
+}
+
 export const getSuspiciousReportById = id => {
   return axiosInstance
     .get(`teller/api/suspiciousReport/${id}`)

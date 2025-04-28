@@ -277,6 +277,14 @@ const TableColumn = ({
               }
             },
             {
+              header: 'Payment Method',
+              accessorKey: 'paymentMethod',
+              cell: ({ getValue }) => {
+                const value = getValue()
+                return <Typography>{value || 'N/A'}</Typography>
+              }
+            },
+            {
               header: 'Status',
               accessorKey: 'status',
               cell: ({ getValue }) => {

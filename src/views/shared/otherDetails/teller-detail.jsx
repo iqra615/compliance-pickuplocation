@@ -1,7 +1,7 @@
 'use client'
 import { getFullBeneficiaryDetailByIdAction } from '@/redux/beneficiary/action'
 import { getMinimalCustomByIdAction } from '@/redux/customer/action'
-import { getFullTellerDetailAction } from '@/redux/teller/action'
+import { getBasicTellerDetailAction, getFullTellerDetailAction } from '@/redux/teller/action'
 
 import { Card, CardContent, CardHeader, CircularProgress, Divider, Grid, Typography } from '@mui/material'
 import { useEffect, useState } from 'react'
@@ -14,7 +14,7 @@ const TellerDetail = ({ tellerId = null }) => {
   useEffect(() => {
     const fetchData = async () => {
       setIsTellerLoading(true)
-      const res = await dispatch(getFullTellerDetailAction(tellerId))
+      const res = await dispatch(getBasicTellerDetailAction(tellerId))
 
       if (res?.payload?.status == 200) {
         const data = res?.payload?.data
@@ -22,12 +22,31 @@ const TellerDetail = ({ tellerId = null }) => {
         const basicDetailFormating = [
           {
             label: 'Name',
-            value: title
+            value: data.title
           },
-
           {
             label: 'Contact Number',
-            value: contactNumber
+            value: data.contactNumber
+          },
+          {
+            label: 'Currency',
+            value: data.currency
+          },
+          {
+            label: 'Country',
+            value: data.countryTitle
+          },
+          {
+            label: 'Account Number',
+            value: data.accountNumber
+          },
+          {
+            label: 'Address',
+            value: data.address
+          },
+          {
+            label: 'Teller Type',
+            value: data.tellerType
           }
         ]
         setTellerData(basicDetailFormating)

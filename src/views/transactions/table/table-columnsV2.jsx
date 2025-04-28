@@ -52,6 +52,7 @@ const TableColumnV2 = ({
         ...getComissionColumns(),
         { header: 'Date', accessorKey: 'date', cell: renderDate },
         { header: 'Type', accessorKey: 'typeText', cell: renderText },
+        { header: 'Payment Method', accessorKey: 'paymentMethod', cell: renderText },
         { header: 'Status', accessorKey: 'status', cell: renderText },
         ...getComplianceColumns(),
         { header: 'Report', accessorKey: 'reference', cell: renderReportButton }
@@ -69,6 +70,7 @@ const TableColumnV2 = ({
         { header: 'Date', accessorKey: 'date', cell: renderDate },
         { header: 'Type', accessorKey: 'typeText', cell: renderText },
         { header: 'Status', accessorKey: 'status', cell: renderText },
+        { header: 'Payment Method', accessorKey: 'paymentMethod', cell: renderText },
         ...getComplianceColumns(),
         { header: 'Report', accessorKey: 'reference', cell: renderReportButton }
       ]
@@ -83,6 +85,8 @@ const TableColumnV2 = ({
         { header: 'Date', accessorKey: 'date', cell: renderDate },
         { header: 'Type', accessorKey: 'typeText', cell: renderText },
         { header: 'Status', accessorKey: 'status', cell: renderText },
+        { header: 'Payment Method', accessorKey: 'paymentMethod', cell: renderText },
+
         // { header: 'Compliance Reasons', accessorKey: 'complianceReasons', cell: renderText },
         { header: 'Report', accessorKey: 'reference', cell: renderReportButton }
       ]
@@ -96,6 +100,8 @@ const TableColumnV2 = ({
         { header: 'Commission', accessorKey: 'commission', cell: renderCommission },
         { header: 'Date', accessorKey: 'date', cell: renderDate },
         { header: 'Type', accessorKey: 'typeText', cell: renderText },
+        { header: 'Payment Method', accessorKey: 'paymentMethod', cell: renderText },
+
         { header: 'Status', accessorKey: 'status', cell: renderText },
         { header: 'Compliance Reasons', accessorKey: 'complianceReasons', cell: renderText },
         { header: 'Compliance Status', accessorKey: 'complianceStatus', cell: renderComplianceStatus },
@@ -112,6 +118,8 @@ const TableColumnV2 = ({
       { header: 'Date', accessorKey: 'date', cell: renderDate },
       { header: 'Type', accessorKey: 'typeText', cell: renderText },
       { header: 'Status', accessorKey: 'status', cell: renderText },
+      { header: 'Payment Method', accessorKey: 'paymentMethod', cell: renderText },
+
       { header: 'Compliance Reasons', accessorKey: 'complianceReasons', cell: renderText },
       { header: 'Compliance Status', accessorKey: 'complianceStatus', cell: renderComplianceStatus },
       { header: 'Report', accessorKey: 'reference', cell: renderReportButton }

@@ -57,6 +57,10 @@ const ConversionTransactionDetailComponent = ({ transactionId }) => {
               value: data?.targetCurrency
             },
             {
+              label: 'Payment Method',
+              value: data?.paymentMethod
+            },
+            {
               label: 'Source of Funds',
               value: data?.fundSource
             },

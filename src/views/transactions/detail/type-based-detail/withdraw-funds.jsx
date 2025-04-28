@@ -51,6 +51,11 @@ const WithdrawFundsTransactionDetailComponent = ({ transactionId }) => {
               label: 'Currency',
               value: data?.currency
             },
+
+            {
+              label: 'Withdrawal Type',
+              value: data?.withdrawalType
+            },
             {
               label: 'Source of Funds',
               value: data?.foundSource
