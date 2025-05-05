@@ -112,3 +112,14 @@ export const deleteCustomerResourceNote = payload => {
       return err?.response
     })
 }
+
+export const findAmlsById = id => {
+  return axiosInstance
+    .get(`customer/api/aml/findAmlById/${id}`)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

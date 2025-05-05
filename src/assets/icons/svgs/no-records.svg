@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Group 41</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Artboard" transform="translate(-128.000000, -42.000000)">
+            <g id="Group-2" transform="translate(31.500000, 42.533875)">
+                <g id="Group-41" transform="translate(97.423262, 0.000000)">
+                    <path d="M15.2951003,30.5902006 C25.0840082,30.5902006 30.5905647,25.0840082 30.5905647,15.2951003 C30.5905647,5.50628344 25.0840082,0 15.2951003,0 C5.50628344,0 0,5.50628344 0,15.2951003 C0,25.0840082 5.50628344,30.5902006 15.2951003,30.5902006 L15.2951003,30.5902006 Z" id="Vector_2" fill="#EBEBEB"></path>
+                    <g id="Group" transform="translate(7.495162, 7.195040)">
+                        <path d="M10.883784,15.08436 C13.18776,15.08436 14.48376,13.78836 14.48376,11.484372 C14.48376,9.180372 13.18776,7.884372 10.883784,7.884372 C8.579784,7.884372 7.283784,9.180372 7.283784,11.484372 C7.283784,13.78836 8.579784,15.08436 10.883784,15.08436 Z" id="Vector" fill="#FFFFFF" fill-rule="nonzero"></path>
+                        <g id="Group-6077" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2">
+                            <line x1="0" y1="0.6" x2="15.6" y2="0.6" id="Vector_2"></line>
+                            <line x1="0" y1="4.2" x2="15.6" y2="4.2" id="Vector_3"></line>
+                            <line x1="0" y1="7.8" x2="5.4" y2="7.8" id="Vector_4"></line>
+                            <line x1="0" y1="11.4" x2="4.8" y2="11.4" id="Vector_5"></line>
+                        </g>
+                        <path d="M10.883784,15.08436 C13.18776,15.08436 14.48376,13.78836 14.48376,11.484372 C14.48376,9.180372 13.18776,7.884372 10.883784,7.884372 C8.579784,7.884372 7.283784,9.180372 7.283784,11.484372 C7.283784,13.78836 8.579784,15.08436 10.883784,15.08436 Z" id="Vector_6" stroke="#000000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <line x1="15.60024" y1="16.20012" x2="13.5522" y2="14.1522" id="Vector_7" stroke="#000000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></line>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -4,9 +4,10 @@ import { Card, CardContent, CardHeader, CircularProgress, Divider, Grid, Typogra
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import BeneficiaryAttachmentList from './attachment-list'
-import { BeneficiaryTypeEnum, Modules } from '@/utils/enums/enums'
+import { BeneficiaryTypeEnum, FeatureEnums, Modules } from '@/utils/enums/enums'
 import { BeneficiaryRegionalTypeEnum } from '@/utils/helpers/beneficiary'
 import NoteComponent from '@/views/note-comments'
+import AmlReportTableWrapper from '@/views/shared/aml/table'
 
 const BankPayoutBeneficiaryDetail = ({
   isShowNotes = true,
@@ -132,11 +133,16 @@ const BankPayoutBeneficiaryDetail = ({
               ))}
             </Grid>
             <BeneficiaryAttachmentList beneficiaryId={beneficiaryId} />
+
             {isShowNotes && (
               <Grid item xs={12} sm={12}>
                 <NoteComponent module={Modules.BENEFICIARY} resourceId={beneficiaryId} />
               </Grid>
             )}
+
+            <Grid className='mt-3' sm={12} md={12} xs={12}>
+              <AmlReportTableWrapper featureId={FeatureEnums.BENEFICIARY} requesterId={beneficiaryId} />
+            </Grid>
           </Grid>
         </CardContent>
       </Card>

@@ -20,12 +20,13 @@ import { getCustomerAttachmentsAction, getFullCustomerByIdAction } from '@/redux
 import { useDispatch } from 'react-redux'
 import { useSelector } from 'react-redux'
 import AttachmentUploadModal from '@/views/shared/attachments/modal'
-import { Modules } from '@/utils/enums/enums'
+import { FeatureEnums, Modules } from '@/utils/enums/enums'
 import AttachmentList from '@/views/shared/attachments/list'
 import AMLReportBtn from '../../ui/aml-report-btn'
 import TellerDetail from '@/views/shared/otherDetails/teller-detail'
 import RequesterTransactionHistoryBtn from '@/views/transactions/requester-history/history-btn'
 import NoteComponent from '@/views/note-comments'
+import AmlReportTableWrapper from '@/views/shared/aml/table'
 const CustomerAllInformationDetail = ({ isShowNotes = true, createdBy = null, customerId }) => {
   const dispatch = useDispatch()
   const [isCustomerLoading, setIsCustomerLoading] = useState(false)
@@ -246,6 +247,9 @@ const CustomerAllInformationDetail = ({ isShowNotes = true, createdBy = null, cu
                       <NoteComponent module={Modules.CUSTOMER} resourceId={customerId} />
                     </Grid>
                   )}
+                  <Grid className='mt-3' sm={12} md={12} xs={12}>
+                    <AmlReportTableWrapper featureId={FeatureEnums.CUSTOMER} requesterId={customerId} />
+                  </Grid>
                 </Grid>
               </CardContent>
             </Card>

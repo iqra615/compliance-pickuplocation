@@ -5,7 +5,8 @@ import { useDispatch } from 'react-redux'
 import BeneficiaryAttachmentList from './attachment-list'
 import AMLReportBtn from '@/views/customer/ui/aml-report-btn'
 import NoteComponent from '@/views/note-comments'
-import { Modules } from '@/utils/enums/enums'
+import { FeatureEnums, Modules } from '@/utils/enums/enums'
+import AmlReportTableWrapper from '@/views/shared/aml/table'
 
 const CashPayoutBeneficiaryDetail = ({
   isShowNotes = true,
@@ -123,6 +124,9 @@ const CashPayoutBeneficiaryDetail = ({
                 <NoteComponent module={Modules.BENEFICIARY} resourceId={beneficiaryId} />
               </Grid>
             )}
+            <Grid className='mt-3' sm={12} md={12} xs={12}>
+              <AmlReportTableWrapper featureId={FeatureEnums.BENEFICIARY} requesterId={beneficiaryId} />
+            </Grid>
           </Grid>
         </CardContent>
       </Card>
