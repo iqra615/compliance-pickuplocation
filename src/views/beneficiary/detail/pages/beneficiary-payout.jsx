@@ -129,7 +129,11 @@ const BeneficiaryPayoutDetail = ({ onBankPayoutBeneficiryDetail = () => {}, bene
               </Grid>
             )}
             <Grid className='mt-3' sm={12} md={12} xs={12}>
-              <AmlReportTableWrapper featureId={FeatureEnums.BENEFICIARY} requesterId={beneficiaryId} />
+              <AmlReportTableWrapper
+                featureId={FeatureEnums.BENEFICIARY}
+                fileName={beneficiaryDetailState?.nameLocal}
+                requesterId={beneficiaryId}
+              />
             </Grid>
           </Grid>
         </CardContent>

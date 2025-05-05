@@ -6,10 +6,10 @@ import { useDispatch } from 'react-redux'
 import { findAmlsByIdAction } from '@/redux/customer/action'
 import SharedTableWithoutPagination from '@/components/shared/table-without-pagination'
 
-const AmlReportTable = ({ requesterId = null }) => {
+const AmlReportTable = ({ fileName = '', requesterId = null }) => {
   const [amlReportData, setAmlReportData] = useState([])
   const dispatch = useDispatch()
-  const columns = AmlReportTableColumn({})
+  const columns = AmlReportTableColumn({ fileName })
 
   const fetchAmlReport = requesterId => {
     dispatch(findAmlsByIdAction(requesterId)).then(res => {

@@ -248,7 +248,11 @@ const CustomerAllInformationDetail = ({ isShowNotes = true, createdBy = null, cu
                     </Grid>
                   )}
                   <Grid className='mt-3' sm={12} md={12} xs={12}>
-                    <AmlReportTableWrapper featureId={FeatureEnums.CUSTOMER} requesterId={customerId} />
+                    <AmlReportTableWrapper
+                      fileName={customerData?.firstName}
+                      featureId={FeatureEnums.CUSTOMER}
+                      requesterId={customerId}
+                    />
                   </Grid>
                 </Grid>
               </CardContent>

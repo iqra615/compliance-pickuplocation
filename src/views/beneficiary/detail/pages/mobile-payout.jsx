@@ -129,7 +129,11 @@ const MobilePayoutBeneficiaryDetail = ({
               </Grid>
             )}
             <Grid className='mt-3' sm={12} md={12} xs={12}>
-              <AmlReportTableWrapper featureId={FeatureEnums.BENEFICIARY} requesterId={beneficiaryId} />
+              <AmlReportTableWrapper
+                fileName={beneficiaryDetailState?.firstName}
+                featureId={FeatureEnums.BENEFICIARY}
+                requesterId={beneficiaryId}
+              />
             </Grid>
           </Grid>
         </CardContent>

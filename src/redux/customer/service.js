@@ -123,3 +123,14 @@ export const findAmlsById = id => {
       return err?.response
     })
 }
+
+export const findAmlDocumentByAmlId = id => {
+  return axiosInstance
+    .get(`customer/api/aml/${id}`, { responseType: 'blob' })
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

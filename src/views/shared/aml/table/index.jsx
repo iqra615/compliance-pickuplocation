@@ -2,7 +2,7 @@ import { Card, CardHeader, Divider, Typography } from '@mui/material'
 import AmlReportTable from './table'
 import { FeatureEnums } from '@/utils/enums/enums'
 
-const AmlReportTableWrapper = ({ featureId = '', requesterId = null }) => {
+const AmlReportTableWrapper = ({ fileName = '', featureId = '', requesterId = null }) => {
   const getTitleByFeatureId = () => {
     if (featureId == FeatureEnums.CUSTOMER) {
       return 'Customer AML Reports'
@@ -26,7 +26,7 @@ const AmlReportTableWrapper = ({ featureId = '', requesterId = null }) => {
         />
         <Divider />
 
-        <AmlReportTable requesterId={requesterId} />
+        <AmlReportTable requesterId={requesterId} fileName={fileName} />
       </Card>
     </>
   )

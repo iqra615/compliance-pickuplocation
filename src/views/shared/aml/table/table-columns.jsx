@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react'
 import { Typography } from '@mui/material'
+import AMLReportBtn from '@/views/customer/ui/aml-report-btn'
 
-const AmlReportTableColumn = ({ onFinalDelete, onFinalUpdate }) => {
+const AmlReportTableColumn = ({ fileName = '' }) => {
   const columns = useMemo(
     () => [
       {
@@ -13,7 +14,7 @@ const AmlReportTableColumn = ({ onFinalDelete, onFinalUpdate }) => {
         }
       },
       {
-        header: 'Vouch Status',
+        header: 'Match',
         accessorKey: 'vouchStatus',
         cell: ({ getValue }) => {
           const value = getValue()
@@ -21,7 +22,7 @@ const AmlReportTableColumn = ({ onFinalDelete, onFinalUpdate }) => {
         }
       },
       {
-        header: 'Total Hits',
+        header: 'Hits',
         accessorKey: 'totalHits',
         cell: ({ getValue }) => {
           const value = getValue()
@@ -29,11 +30,20 @@ const AmlReportTableColumn = ({ onFinalDelete, onFinalUpdate }) => {
         }
       },
       {
-        header: 'Requested At',
+        header: 'Date',
         accessorKey: 'requestedAt',
         cell: ({ getValue }) => {
           const value = getValue()
           return <Typography>{value || '0'}</Typography>
+        }
+      },
+      {
+        header: 'AML Report',
+        accessorKey: '',
+        cell: ({ row }) => {
+          const rowId = row.original.id
+          // const fileName = row.original?.firstName + '_' + row.original?.accountNumber
+          return <AMLReportBtn byAmlId={true} fileName={fileName} key={rowId} requesterId={rowId} />
         }
       }
     ],
