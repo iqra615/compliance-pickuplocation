@@ -25,6 +25,7 @@ import { useSettings } from '@core/hooks/useSettings'
 import { useDispatch, useSelector } from 'react-redux'
 import { logoutAction } from '@/redux/user/slice'
 import { logoutV1 } from '@/utils/helpers'
+import UpdatePassowrdBtn from './update-password/btn'
 
 // Styled component for badge content
 const BadgeContentSpan = styled('span')({
@@ -118,7 +119,7 @@ const UserDropdown = () => {
                     </div>
                   </div>
                   <Divider className='mlb-1' />
-
+                  <UpdatePassowrdBtn />
                   <div className='flex items-center plb-1.5 pli-4'>
                     <Button
                       fullWidth

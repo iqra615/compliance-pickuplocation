@@ -10,3 +10,14 @@ export const loginApi = payload => {
       return err?.response
     })
 }
+
+export const updatePassword = ({ id, payload }) => {
+  return authAxiosInstance
+    .patch(`validator/api/user/updatePassword/${id}`, payload)
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}
