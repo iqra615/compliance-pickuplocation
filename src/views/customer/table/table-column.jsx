@@ -7,6 +7,7 @@ import { useDispatch } from 'react-redux'
 import { Modules } from '@/utils/enums/enums'
 import AMLReportBtn from '../ui/aml-report-btn'
 import RequesterTransactionHistoryBtn from '@/views/transactions/requester-history/history-btn'
+import CustomerDetailDocumentReportBtn from '../ui/customer-detail-pdf-btn'
 
 const TableColumn = ({ onCustomerClick, isDashboardView }) => {
   const dispatch = useDispatch()
@@ -144,12 +145,12 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
               }
             },
             {
-              header: 'AML Report',
+              header: 'Detail Document',
               accessorKey: '',
               cell: ({ row }) => {
                 const rowId = row.original.id
                 const fileName = row.original?.firstName + '_' + row.original?.accountNumber
-                return <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
+                return <CustomerDetailDocumentReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
               }
             },
             {
@@ -216,12 +217,12 @@ const TableColumn = ({ onCustomerClick, isDashboardView }) => {
               }
             },
             {
-              header: 'AML Report',
+              header: 'Detail Document',
               accessorKey: '',
               cell: ({ row }) => {
                 const rowId = row.original.id
                 const fileName = row.original?.firstName + '_' + row.original?.accountNumber
-                return <AMLReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
+                return <CustomerDetailDocumentReportBtn fileName={fileName} key={rowId} requesterId={rowId} />
               }
             },
             {

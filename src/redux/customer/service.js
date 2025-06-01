@@ -134,3 +134,14 @@ export const findAmlDocumentByAmlId = id => {
       return err?.response
     })
 }
+
+export const finddetailDocumentById = id => {
+  return axiosInstance
+    .get(`customer/api/${id}/detailDocument`, { responseType: 'blob' })
+    .then(res => {
+      return res
+    })
+    .catch(err => {
+      return err?.response
+    })
+}

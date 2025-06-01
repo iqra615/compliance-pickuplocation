@@ -5,6 +5,7 @@ import {
   deleteCustomerResourceNote,
   findAmlDocumentByAmlId,
   findAmlsById,
+  finddetailDocumentById,
   getAllCustomer,
   getAMLDocumentId,
   getCustomerAttachments,
@@ -222,6 +223,24 @@ export const findAmlDocumentByAmlIdAction = createAsyncThunk(
   'Customer/findAmlDocumentByAmlId',
   async (id, { dispatch, getState, rejectWithValue }) => {
     const res = await findAmlDocumentByAmlId(id)
+    if (res.status === STATUSCODE.SUCCESS) {
+      return { data: res.data, status: res.status }
+    } else {
+      if (res && res.data && res.data?.message) {
+        toast.error(res.data.message)
+        return rejectWithValue({ ...res.data.message })
+      } else {
+        toast.error('Something Went Wrong!')
+        return rejectWithValue('Something Went Wrong!')
+      }
+    }
+  }
+)
+
+export const finddetailDocumentByIdAction = createAsyncThunk(
+  'Customer/finddetailDocumentById',
+  async (id, { dispatch, getState, rejectWithValue }) => {
+    const res = await finddetailDocumentById(id)
     if (res.status === STATUSCODE.SUCCESS) {
       return { data: res.data, status: res.status }
     } else {

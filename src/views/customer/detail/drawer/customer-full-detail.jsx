@@ -27,6 +27,7 @@ import TellerDetail from '@/views/shared/otherDetails/teller-detail'
 import RequesterTransactionHistoryBtn from '@/views/transactions/requester-history/history-btn'
 import NoteComponent from '@/views/note-comments'
 import AmlReportTableWrapper from '@/views/shared/aml/table'
+import CustomerDetailDocumentReportBtn from '../../ui/customer-detail-pdf-btn'
 const CustomerAllInformationDetail = ({ isShowNotes = true, createdBy = null, customerId }) => {
   const dispatch = useDispatch()
   const [isCustomerLoading, setIsCustomerLoading] = useState(false)
@@ -136,7 +137,7 @@ const CustomerAllInformationDetail = ({ isShowNotes = true, createdBy = null, cu
                         requesterId={customerId}
                         title={customerData?.firstName + ' -'}
                       />
-                      <AMLReportBtn requesterId={customerId} fileName={customerData?.firstName} />
+                      <CustomerDetailDocumentReportBtn requesterId={customerId} fileName={customerData?.firstName} />
                     </div>
                   </>
                 }
