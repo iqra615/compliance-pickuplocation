@@ -306,19 +306,9 @@ const VerticalMenu = ({ scrollMenu }) => {
             >
               Conversion
             </MenuItem>
-          </SubMenu>
-        )}
-
-        {hasTransactionStatusPermission && (
-          <SubMenu
-            label={'Marketplace'}
-            icon={<DashboardIcon />}
-            blackIcon={<TransactionWhiteIcon />}
-            whiteIcon={<TransactionRedIcon />}
-          >
             <MenuItem
-              href={VerticalMenuRoutes.MARKETPALCE.REPORTABLE.CONVERSION}
-              activeUrl={VerticalMenuRoutes.MARKETPALCE.REPORTABLE.CONVERSION}
+              href={VerticalMenuRoutes.REPORTABLE_TRANSACTION.MARKETPALCE.REPORTABLE.CONVERSION}
+              activeUrl={VerticalMenuRoutes.REPORTABLE_TRANSACTION.MARKETPALCE.REPORTABLE.CONVERSION}
               style={{
                 // fontSize: '0.75rem',
                 paddingTop: '4px',
@@ -329,7 +319,7 @@ const VerticalMenu = ({ scrollMenu }) => {
               blackIcon={<TransactionWhiteIcon />}
               whiteIcon={<TransactionRedIcon />}
             >
-              Conversion
+              Marketplace - Conversion
             </MenuItem>
           </SubMenu>
         )}

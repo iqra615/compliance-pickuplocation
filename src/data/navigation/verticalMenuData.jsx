@@ -27,7 +27,12 @@ export const VerticalMenuRoutes = {
     ALL: '/reportable-transactions/all',
     SENDMONEY: '/reportable-transactions/sendmoneytransaction',
     RECEIVE_MONEY: '/reportable-transactions/receivemoneytransaction',
-    CONVERSION: '/reportable-transactions/conversion-transaction'
+    CONVERSION: '/reportable-transactions/conversion-transaction',
+    MARKETPALCE: {
+      REPORTABLE: {
+        CONVERSION: '/reportable-transactions/marketplace/conversion-transaction'
+      }
+    }
   },
   MARKETPALCE: {
     REPORTABLE: {
@@ -69,7 +74,8 @@ const reportableTransactionRoutes = [
   VerticalMenuRoutes.REPORTABLE_TRANSACTION.ALL,
   VerticalMenuRoutes.REPORTABLE_TRANSACTION.SENDMONEY,
   VerticalMenuRoutes.REPORTABLE_TRANSACTION.RECEIVE_MONEY,
-  VerticalMenuRoutes.REPORTABLE_TRANSACTION.CONVERSION
+  VerticalMenuRoutes.REPORTABLE_TRANSACTION.CONVERSION,
+  VerticalMenuRoutes.REPORTABLE_TRANSACTION.MARKETPALCE.REPORTABLE.CONVERSION
 ]
 
 const marketplaceReportableTransaction = [VerticalMenuRoutes.MARKETPALCE.REPORTABLE.CONVERSION]
