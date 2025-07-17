@@ -42,6 +42,7 @@ import SuspiciousActivityRedIcon from '@assets/icons/navbar/red/suspicious-repor
 import RightArrowIcon from '@assets/icons/svgs/ri-arrow-right-line.svg'
 import useUserPermissionByFeatureEnum from '@/custom-hooks/feature-permission'
 import { featurePermissionEnum } from '@/utils/permisionEnums'
+import { VerticalMenuRoutes } from '@/data/navigation/verticalMenuData'
 
 const RenderExpandIcon = ({ open, transitionDuration }) => (
   <StyledVerticalNavExpandIcon open={open} transitionDuration={transitionDuration}>
@@ -293,6 +294,31 @@ const VerticalMenu = ({ scrollMenu }) => {
             <MenuItem
               href='/reportable-transactions/conversion-transaction'
               activeUrl='/reportable-transactions/conversion-transaction'
+              style={{
+                // fontSize: '0.75rem',
+                paddingTop: '4px',
+                paddingBottom: '4px',
+                marginLeft: '5px'
+              }}
+              icon={<DashboardIcon />}
+              blackIcon={<TransactionWhiteIcon />}
+              whiteIcon={<TransactionRedIcon />}
+            >
+              Conversion
+            </MenuItem>
+          </SubMenu>
+        )}
+
+        {hasTransactionStatusPermission && (
+          <SubMenu
+            label={'Marketplace'}
+            icon={<DashboardIcon />}
+            blackIcon={<TransactionWhiteIcon />}
+            whiteIcon={<TransactionRedIcon />}
+          >
+            <MenuItem
+              href={VerticalMenuRoutes.MARKETPALCE.CONVERSION}
+              activeUrl={VerticalMenuRoutes.MARKETPALCE.CONVERSION}
               style={{
                 // fontSize: '0.75rem',
                 paddingTop: '4px',

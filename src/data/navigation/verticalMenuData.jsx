@@ -29,6 +29,9 @@ export const VerticalMenuRoutes = {
     RECEIVE_MONEY: '/reportable-transactions/receivemoneytransaction',
     CONVERSION: '/reportable-transactions/conversion-transaction'
   },
+  MARKETPALCE: {
+    CONVERSION: '/marketplace/conversion-transaction'
+  },
   SUSPICIOUS_REPORT: { ROOT: '/teller-suspicious-reports' },
   OTHERS: {
     NOT_FOUND: '/not-found',
