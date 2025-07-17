@@ -1,35 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Button, Typography } from '@mui/material'
 import ComplianceStatusDropDown from '@/components/shared/compliance-status-selection'
-import { getAllComplianceStatusAction } from '@/redux/lookup/action'
-import { useDispatch } from 'react-redux'
+
 import { Modules, TransactionTypeEnum } from '@/utils/enums/enums'
 import ReportBtn from '@/components/shared/reportbtn'
 import { formatNumber } from '@/utils/contants/constants'
 
-const TableColumnV2 = ({
-  onTransactionClick = () => {},
-  onCustomerClick = () => {},
-  onBeneficiaryClick = () => {},
-  onBusinessClick = () => {},
-  isDashboardView = false,
-  transactionType = false,
-  isReportableTransaction = false
-}) => {
-  const [complianceStatusState, setComplianceStatusState] = useState([])
-  const dispatch = useDispatch()
-
-  useEffect(() => {
-    dispatch(getAllComplianceStatusAction()).then(res => {
-      if (res?.payload?.status === 200) {
-        const data = res?.payload?.data
-        setComplianceStatusState(data)
-      }
-    })
-  }, [])
-
+const TableColumnV2 = ({}) => {
   const getComplianceColumns = () => {
-    if (isReportableTransaction) return []
     return [
       { header: 'Compliance Reasons', accessorKey: 'complianceReasons', cell: renderText },
       { header: 'Compliance Status', accessorKey: 'complianceStatus', cell: renderComplianceStatus }
@@ -37,92 +15,21 @@ const TableColumnV2 = ({
   }
 
   const getComissionColumns = () => {
-    if (isReportableTransaction) return []
     return [{ header: 'Commission', accessorKey: 'commission', cell: renderCommission }]
   }
 
   const getColumns = () => {
-    if (transactionType === TransactionTypeEnum.SEND_MONEY || transactionType === TransactionTypeEnum.RECEIVE_CASH) {
-      return [
-        { header: 'Transaction#', accessorKey: 'reference', cell: renderTransactionLink },
-        { header: 'Customer/Business', accessorKey: 'customerOrBusiness', cell: renderCustomerOrBusiness },
-        { header: 'Beneficiary', accessorKey: 'beneficiary', cell: renderBeneficiaryLink },
-        { header: 'Amount', accessorKey: 'amount', cell: renderAmount },
-        { header: 'Currency', accessorKey: 'currency', cell: renderCurrency },
-        ...getComissionColumns(),
-        { header: 'Date', accessorKey: 'date', cell: renderDate },
-        { header: 'Type', accessorKey: 'typeText', cell: renderText },
-        { header: 'Payment Method', accessorKey: 'paymentMethod', cell: renderText },
-        { header: 'Status', accessorKey: 'status', cell: renderText },
-        ...getComplianceColumns(),
-        { header: 'Report', accessorKey: 'reference', cell: renderReportButton }
-      ]
-    } else if (
-      transactionType === TransactionTypeEnum.CONVERSION ||
-      transactionType === TransactionTypeEnum.TOP_UP_PAYMENT ||
-      transactionType === TransactionTypeEnum.WITHDRAW_PAYMENT
-    ) {
-      return [
-        { header: 'Transaction#', accessorKey: 'reference', cell: renderTransactionLink },
-        { header: 'Amount', accessorKey: 'amount', cell: renderAmount },
-        { header: 'Currency', accessorKey: 'currency', cell: renderCurrency },
-        ...getComissionColumns(),
-        { header: 'Date', accessorKey: 'date', cell: renderDate },
-        { header: 'Type', accessorKey: 'typeText', cell: renderText },
-        { header: 'Status', accessorKey: 'status', cell: renderText },
-        { header: 'Payment Method', accessorKey: 'paymentMethod', cell: renderText },
-        ...getComplianceColumns(),
-        { header: 'Report', accessorKey: 'reference', cell: renderReportButton }
-      ]
-    } else if (isReportableTransaction) {
-      return [
-        { header: 'Transaction#', accessorKey: 'reference', cell: renderTransactionLink },
-        { header: 'Customer/Business', accessorKey: 'customerOrBusiness', cell: renderCustomerOrBusiness },
-        { header: 'Beneficiary', accessorKey: 'beneficiary', cell: renderBeneficiaryLink },
-        { header: 'Amount', accessorKey: 'amount', cell: renderAmount },
-        { header: 'Currency', accessorKey: 'currency', cell: renderCurrency },
-        // { header: 'Commission', accessorKey: 'commission', cell: renderCommission },
-        { header: 'Date', accessorKey: 'date', cell: renderDate },
-        { header: 'Type', accessorKey: 'typeText', cell: renderText },
-        { header: 'Status', accessorKey: 'status', cell: renderText },
-        { header: 'Payment Method', accessorKey: 'paymentMethod', cell: renderText },
-
-        // { header: 'Compliance Reasons', accessorKey: 'complianceReasons', cell: renderText },
-        { header: 'Report', accessorKey: 'reference', cell: renderReportButton }
-      ]
-    } else if (isDashboardView) {
-      return [
-        { header: 'Transaction#', accessorKey: 'reference', cell: renderTransactionLink },
-        { header: 'Customer/Business', accessorKey: 'customerOrBusiness', cell: renderCustomerOrBusiness },
-        { header: 'Beneficiary', accessorKey: 'beneficiary', cell: renderBeneficiaryLink },
-        { header: 'Amount', accessorKey: 'amount', cell: renderAmount },
-        { header: 'Currency', accessorKey: 'currency', cell: renderCurrency },
-        { header: 'Commission', accessorKey: 'commission', cell: renderCommission },
-        { header: 'Date', accessorKey: 'date', cell: renderDate },
-        { header: 'Type', accessorKey: 'typeText', cell: renderText },
-        { header: 'Payment Method', accessorKey: 'paymentMethod', cell: renderText },
-
-        { header: 'Status', accessorKey: 'status', cell: renderText },
-        { header: 'Compliance Reasons', accessorKey: 'complianceReasons', cell: renderText },
-        { header: 'Compliance Status', accessorKey: 'complianceStatus', cell: renderComplianceStatus },
-        { header: 'Report', accessorKey: 'reference', cell: renderReportButton }
-      ]
-    }
     return [
-      { header: 'Transaction#', accessorKey: 'reference', cell: renderTransactionLink },
-      { header: 'Customer/Business', accessorKey: 'customerOrBusiness', cell: renderCustomerOrBusiness },
-      { header: 'Beneficiary', accessorKey: 'beneficiary', cell: renderBeneficiaryLink },
+      { header: 'Transaction#', accessorKey: 'reference', cell: renderText },
       { header: 'Amount', accessorKey: 'amount', cell: renderAmount },
       { header: 'Currency', accessorKey: 'currency', cell: renderCurrency },
-      { header: 'Commission', accessorKey: 'commission', cell: renderCommission },
+      // ...getComissionColumns(),
       { header: 'Date', accessorKey: 'date', cell: renderDate },
-      { header: 'Type', accessorKey: 'typeText', cell: renderText },
+      // { header: 'Type', accessorKey: 'typeText', cell: renderText },
       { header: 'Status', accessorKey: 'status', cell: renderText },
-      { header: 'Payment Method', accessorKey: 'paymentMethod', cell: renderText },
-
-      { header: 'Compliance Reasons', accessorKey: 'complianceReasons', cell: renderText },
-      { header: 'Compliance Status', accessorKey: 'complianceStatus', cell: renderComplianceStatus },
-      { header: 'Report', accessorKey: 'reference', cell: renderReportButton }
+      { header: 'Payment Method', accessorKey: 'paymentMethod', cell: renderText }
+      // ...getComplianceColumns(),
+      // { header: 'Report', accessorKey: 'reference', cell: renderReportButton }
     ]
   }
 
@@ -132,7 +39,7 @@ const TableColumnV2 = ({
     return (
       <Typography
         component='a'
-        onClick={() => onTransactionClick(row.original)}
+        // onClick={() => onTransactionClick(row.original)}
         style={{ cursor: 'pointer', textDecoration: 'underline', color: 'blue' }}
       >
         {value || ''}
@@ -222,7 +129,7 @@ const TableColumnV2 = ({
     return <ReportBtn fileName={fileName} key={rowId} reportId={rowId} />
   }
 
-  const columns = useMemo(() => getColumns(), [transactionType, isReportableTransaction, isDashboardView])
+  const columns = useMemo(() => getColumns(), [])
 
   return columns
 }

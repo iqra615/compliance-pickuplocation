@@ -1,15 +1,11 @@
-import { useState } from 'react'
+import { getAllMarketplaceReportableConversionListAction } from '@/redux/marketplace/action'
+import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 
-const useTransactionData = ({}) => {
+const useTransactionData = () => {
   const dispatch = useDispatch()
   const [searchText, setSearchText] = useState('')
-
-  const [filterSelection, setFilterSelection] = useState({
-    fromDate: null,
-    toDate: null,
-    text: ''
-  })
+  const [isLoading, setIsLoading] = useState(false)
 
   const [transactionData, setTransactionData] = useState([])
   const [totalRecords, setTotalRecords] = useState(0)
@@ -18,28 +14,31 @@ const useTransactionData = ({}) => {
     pageSize: 10
   })
 
-  const fetchData = async (text = '', filterSelection = {}, pagination) => {
+  const fetchData = async (text = '', pagination) => {
     setIsLoading(true)
     const { pageNumber, pageSize } = pagination
 
     const payload = {
-      page: pageNumber,
+      pageNumber: pageNumber,
       pageSize,
-      text
+      search: text
     }
-
+    if (!payload.search) {
+      delete payload.search
+    }
     let response = null
-    response = requesterId
-      ? await dispatch(getAllTransactionByRequesterAction({ requestObj: { ...payload, requesterId } }))
-      : await dispatch(getAllTransactionAction({ requestObj: payload }))
+    response = await dispatch(getAllMarketplaceReportableConversionListAction({ requestObj: payload }))
     if (response?.payload?.status == 200) {
-      const { records, totalRecords } = response?.payload?.data
-      setTransactionData(prev => [...records])
-      setTotalRecords(totalRecords)
+      const { content, totalElements } = response?.payload?.data
+      setTransactionData(prev => [...content])
+      setTotalRecords(totalElements)
     }
     setIsLoading(false)
-    setIsSearchLoading(false)
   }
+
+  useEffect(() => {
+    fetchData(searchText, pagination)
+  }, [searchText, pagination])
 
   return {
     transactionData,

@@ -1,7 +1,8 @@
 import { Box, Grid, Typography } from '@mui/material'
 import TransactionsPage from './Listing'
+import MarketplaceTransactionsPage from './Listing'
 
-const TransactionMainPage = ({ title = '', transactionType = '' }) => {
+const MarketplaceTransactionMainPage = ({ title = '', transactionType = '' }) => {
   return (
     <Grid container spacing={6}>
       <Grid item xs={12} sm={12}>
@@ -12,9 +13,9 @@ const TransactionMainPage = ({ title = '', transactionType = '' }) => {
         </Box>
       </Grid>
       <Grid item xs={12} md={12}>
-        <TransactionsPage requesterId={requesterId} transactionType={transactionType} />
+        <MarketplaceTransactionsPage />
       </Grid>
     </Grid>
   )
 }
-export default TransactionMainPage
+export default MarketplaceTransactionMainPage

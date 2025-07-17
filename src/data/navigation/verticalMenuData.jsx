@@ -30,7 +30,9 @@ export const VerticalMenuRoutes = {
     CONVERSION: '/reportable-transactions/conversion-transaction'
   },
   MARKETPALCE: {
-    CONVERSION: '/marketplace/conversion-transaction'
+    REPORTABLE: {
+      CONVERSION: '/marketplace/reportable/conversion-transaction'
+    }
   },
   SUSPICIOUS_REPORT: { ROOT: '/teller-suspicious-reports' },
   OTHERS: {
@@ -70,6 +72,7 @@ const reportableTransactionRoutes = [
   VerticalMenuRoutes.REPORTABLE_TRANSACTION.CONVERSION
 ]
 
+const marketplaceReportableTransaction = [VerticalMenuRoutes.MARKETPALCE.REPORTABLE.CONVERSION]
 const suspiciousReportRoutes = [VerticalMenuRoutes.SUSPICIOUS_REPORT.ROOT]
 
 export const categoryControlledRoutes = {
@@ -80,4 +83,4 @@ export const categoryControlledRoutes = {
   [featurePermissionEnum.SUSPICIOUS_REPORT]: suspiciousReportRoutes
 }
 
-export const publicRoutes = [VerticalMenuRoutes.DASHBOARD.HOME]
+export const publicRoutes = [VerticalMenuRoutes.DASHBOARD.HOME, ...marketplaceReportableTransaction]

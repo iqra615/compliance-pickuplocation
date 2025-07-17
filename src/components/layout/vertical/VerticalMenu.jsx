@@ -317,8 +317,8 @@ const VerticalMenu = ({ scrollMenu }) => {
             whiteIcon={<TransactionRedIcon />}
           >
             <MenuItem
-              href={VerticalMenuRoutes.MARKETPALCE.CONVERSION}
-              activeUrl={VerticalMenuRoutes.MARKETPALCE.CONVERSION}
+              href={VerticalMenuRoutes.MARKETPALCE.REPORTABLE.CONVERSION}
+              activeUrl={VerticalMenuRoutes.MARKETPALCE.REPORTABLE.CONVERSION}
               style={{
                 // fontSize: '0.75rem',
                 paddingTop: '4px',
