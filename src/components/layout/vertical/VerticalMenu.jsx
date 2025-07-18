@@ -319,7 +319,7 @@ const VerticalMenu = ({ scrollMenu }) => {
               blackIcon={<TransactionWhiteIcon />}
               whiteIcon={<TransactionRedIcon />}
             >
-              Marketplace - Conversion
+              Conversion (MP)
             </MenuItem>
           </SubMenu>
         )}
