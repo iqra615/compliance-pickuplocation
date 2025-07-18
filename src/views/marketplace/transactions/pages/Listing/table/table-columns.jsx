@@ -3,10 +3,10 @@ import { Button, Typography } from '@mui/material'
 import ComplianceStatusDropDown from '@/components/shared/compliance-status-selection'
 
 import { Modules, TransactionTypeEnum } from '@/utils/enums/enums'
-import ReportBtn from '@/components/shared/reportbtn'
+import ReportBtn from '@/components/shared/MarketplaceReportBtn'
 import { formatNumber } from '@/utils/contants/constants'
 
-const TableColumnV2 = ({}) => {
+const TableColumnV2 = ({ handleDetailsClick }) => {
   const getComplianceColumns = () => {
     return [
       { header: 'Compliance Reasons', accessorKey: 'complianceReasons', cell: renderText },
@@ -20,16 +20,31 @@ const TableColumnV2 = ({}) => {
 
   const getColumns = () => {
     return [
-      { header: 'Transaction#', accessorKey: 'reference', cell: renderText },
+      {
+        header: 'Transaction#',
+        accessorKey: 'reference',
+        cell: ({ row }) => {
+          const value = row.original.reference
+          return (
+            <Typography
+              component='a'
+              onClick={() => handleDetailsClick(row.original)}
+              style={{ cursor: 'pointer', textDecoration: 'underline', color: '#1976d2' }}
+            >
+              {value || ''}
+            </Typography>
+          )
+        }
+      },
       { header: 'Amount', accessorKey: 'amount', cell: renderAmount },
       { header: 'Currency', accessorKey: 'currency', cell: renderCurrency },
       // ...getComissionColumns(),
       { header: 'Date', accessorKey: 'date', cell: renderDate },
       // { header: 'Type', accessorKey: 'typeText', cell: renderText },
       { header: 'Status', accessorKey: 'status', cell: renderText },
-      { header: 'Payment Method', accessorKey: 'paymentMethod', cell: renderText }
+      { header: 'Payment Method', accessorKey: 'paymentMethod', cell: renderText },
       // ...getComplianceColumns(),
-      // { header: 'Report', accessorKey: 'reference', cell: renderReportButton }
+      { header: 'Report', accessorKey: 'reference', cell: renderReportButton }
     ]
   }
 
@@ -126,10 +141,10 @@ const TableColumnV2 = ({}) => {
   const renderReportButton = ({ row }) => {
     const rowId = row.original.id
     const fileName = row.original?.reference
-    return <ReportBtn fileName={fileName} key={rowId} reportId={rowId} />
+    return <ReportBtn fileName={fileName} key={rowId} reportId={fileName} />
   }
 
-  const columns = useMemo(() => getColumns(), [])
+  const columns = useMemo(() => getColumns(), [getColumns])
 
   return columns
 }

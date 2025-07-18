@@ -1,5 +1,5 @@
 import toast from 'react-hot-toast'
-import { getAllMarketplaceReportableConversionList } from './service'
+import { getAllMarketplaceReportableConversionList, downloadTransactionReport } from './service'
 import { createAsyncThunk } from '@reduxjs/toolkit'
 
 export const getAllMarketplaceReportableConversionListAction = createAsyncThunk(
@@ -16,6 +16,19 @@ export const getAllMarketplaceReportableConversionListAction = createAsyncThunk(
         toast.error('Something Went Wrong!')
         return rejectWithValue('Something Went Wrong!')
       }
+    }
+  }
+)
+
+export const downloadTransactionReportAction = createAsyncThunk(
+  'Transaction/downloadTransactionReport',
+  async (id, { rejectWithValue }) => {
+    const res = await downloadTransactionReport(id)
+    if (res.status === 200) {
+      return res.data // Blob object (PDF or CSV file)
+    } else {
+      toast.error(res?.data?.message || 'Something went wrong')
+      return rejectWithValue(res)
     }
   }
 )
