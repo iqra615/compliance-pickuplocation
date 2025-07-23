@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Controller, useForm } from 'react-hook-form'
 import { toast } from 'react-hot-toast'
+import { formatNumber } from '@/utils/contants/constants'
 
 const FONT_SIZE = '1.03rem'
 
@@ -23,9 +24,9 @@ const MarketplaceConversionDrawerStructure = ({ data }) => {
     { label: 'Transaction #', value: data?.reference || 'N/A' },
     { label: 'Customer', value: data?.customerName || 'N/A' },
     { label: 'Account #', value: data?.accountNumber || 'N/A' },
-    { label: 'In Amount', value: data?.amount != null ? data.amount : 'N/A' },
+    { label: 'Amount', value: data?.amount != null ? formatNumber(data.amount) : 'N/A' },
     { label: 'In Currency', value: data?.currency || 'N/A' },
-    { label: 'Out Amount', value: data?.outAmount != null ? data.outAmount : 'N/A' },
+    // { label: 'Out Amount', value: data?.outAmount != null ? formatNumber(data.outAmount) : 'N/A' },
     { label: 'Out Currency', value: data?.currency || 'N/A' },
     { label: 'Currency Rate', value: data?.currentRate || 'N/A' },
     { label: 'Net Rate', value: data?.netRate || 'N/A' }
