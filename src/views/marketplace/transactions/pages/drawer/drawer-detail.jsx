@@ -42,8 +42,11 @@ const MarketplaceConversionDrawerStructure = ({ data }) => {
     ? [
         { label: 'Account #', value: data.buyer.accountNumber || 'N/A', colSpan: 4 },
         { label: 'Customer', value: data.buyer.customerName || 'N/A', colSpan: 4 },
+        { label: 'Registration Number', value: data.buyer.customerRegistrationNumber || 'N/A', colSpan: 4 },
         { label: 'Payment Method', value: data.buyer.paymentMethod || 'N/A', colSpan: 4 },
         { label: 'Customer Contact', value: data.buyer.customerContact || 'N/A', colSpan: 4 },
+        { label: 'Authorized', value: data.buyer.customerAuthorized ? 'Yes' : 'No', colSpan: 4 },
+        { label: 'Postal Code', value: data.buyer.customerPostalCode || 'N/A', colSpan: 4 },
         { label: 'Customer Address', value: data.buyer.address || 'N/A', colSpan: 8 }
       ]
     : []
@@ -53,8 +56,11 @@ const MarketplaceConversionDrawerStructure = ({ data }) => {
     ? [
         { label: 'Account #', value: data.seller.accountNumber || 'N/A', colSpan: 4 },
         { label: 'Customer', value: data.seller.customerName || 'N/A', colSpan: 4 },
+        { label: 'Registration Number', value: data.seller.customerRegistrationNumber || 'N/A', colSpan: 4 },
         { label: 'Payment Method', value: data.seller.paymentMethod || 'N/A', colSpan: 4 },
         { label: 'Customer Contact', value: data.seller.customerContact || 'N/A', colSpan: 4 },
+        { label: 'Authorized', value: data.seller.customerAuthorized ? 'Yes' : 'No', colSpan: 4 },
+        { label: 'Postal Code', value: data.seller.customerPostalCode || 'N/A', colSpan: 4 },
         { label: 'Customer Address', value: data.seller.address || 'N/A', colSpan: 8 }
       ]
     : []
