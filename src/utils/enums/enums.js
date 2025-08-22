@@ -24,6 +24,7 @@ export const TransactionTypeEnum = {
   WITHDRAW_PAYMENT: 'WITHDRAW_PAYMENT',
   TOP_UP_PAYMENT: 'TOP_UP_PAYMENT',
   SEND_MONEY: 'SEND_MONEY'
+
 }
 
 export const BeneficiaryType = {
@@ -49,5 +50,6 @@ export const FeatureEnums = {
   EXPRESSCONVERSION: 7,
   CONVERTMONEY: 8,
   SENDMONEY: 9,
-  TRANSACTIONS: 10
+  TRANSACTIONS: 10,
+  PICKUP_LOCATION: 11,
 }

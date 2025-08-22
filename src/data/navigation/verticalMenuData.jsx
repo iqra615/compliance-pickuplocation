@@ -13,7 +13,12 @@ export const VerticalMenuRoutes = {
   BUSINESS: {
     ROOT: '/business'
   },
-  BENEFICIARY: { ROOT: '/beneficiary' },
+  BENEFICIARY: {
+    ROOT: '/beneficiary'
+  },
+  PICKUP_LOCATION: {
+    ROOT: '/pickuplocation'
+  },
   TRANSACTION_STATUS: {
     ALL: '/transactions/all',
     SENDMONEY: '/transactions/sendmoneytransaction',
@@ -39,7 +44,9 @@ export const VerticalMenuRoutes = {
       CONVERSION: '/marketplace/reportable/conversion-transaction'
     }
   },
-  SUSPICIOUS_REPORT: { ROOT: '/teller-suspicious-reports' },
+  SUSPICIOUS_REPORT: {
+    ROOT: '/teller-suspicious-reports'
+  },
   OTHERS: {
     NOT_FOUND: '/not-found',
     GET_SUPPORT: '/get-support',
@@ -53,11 +60,14 @@ const dasbhoardRoutes = [VerticalMenuRoutes.DASHBOARD.HOME]
 // Customer Routes
 const customerRoutes = [VerticalMenuRoutes.CUSTOMER.ROOT]
 
-//Business Routes
+// Business Routes
 const businessRoutes = [VerticalMenuRoutes.BUSINESS.ROOT]
 
 // Beneficiary Routes
 const beneficiaryRoutes = [VerticalMenuRoutes.BENEFICIARY.ROOT]
+
+// Pickup Location Routes
+const pickupLocationRoutes = [VerticalMenuRoutes.PICKUP_LOCATION.ROOT]
 
 // Transaction Status Routes
 const transactionStatusRoutes = [
@@ -79,14 +89,22 @@ const reportableTransactionRoutes = [
 ]
 
 const marketplaceReportableTransaction = [VerticalMenuRoutes.MARKETPALCE.REPORTABLE.CONVERSION]
+
 const suspiciousReportRoutes = [VerticalMenuRoutes.SUSPICIOUS_REPORT.ROOT]
 
 export const categoryControlledRoutes = {
   [featurePermissionEnum.CUSTOMER]: customerRoutes,
   [featurePermissionEnum.BUSINESS]: businessRoutes,
   [featurePermissionEnum.BENEFICIARY]: beneficiaryRoutes,
-  [featurePermissionEnum.TRANSACTION_STATUS]: [...transactionStatusRoutes, ...reportableTransactionRoutes],
+  [featurePermissionEnum.PICKUP_LOCATION]: pickupLocationRoutes,
+  [featurePermissionEnum.TRANSACTION_STATUS]: [
+    ...transactionStatusRoutes,
+    ...reportableTransactionRoutes
+  ],
   [featurePermissionEnum.SUSPICIOUS_REPORT]: suspiciousReportRoutes
 }
 
-export const publicRoutes = [VerticalMenuRoutes.DASHBOARD.HOME, ...marketplaceReportableTransaction]
+export const publicRoutes = [
+  VerticalMenuRoutes.DASHBOARD.HOME,
+  ...marketplaceReportableTransaction
+]

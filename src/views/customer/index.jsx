@@ -12,7 +12,7 @@ const AllCustomerPage = ({}) => {
       <Grid item xs={12} sm={12}>
         <Box sx={{ borderLeft: '4px solid red', pl: 2 }}>
           <Typography variant='h5' sx={{ textAlign: 'left' }}>
-            {'All Customer'}
+            {'All Customers'}
           </Typography>
         </Box>
       </Grid>

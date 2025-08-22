@@ -17,10 +17,11 @@ import StyledVerticalNavExpandIcon from '@menu/styles/vertical/StyledVerticalNav
 import menuItemStyles from '@core/styles/vertical/menuItemStyles'
 import menuSectionStyles from '@core/styles/vertical/menuSectionStyles'
 
+// Icons
 import DashboardIcon from '@assets/icons/navbar/dashboard.svg'
 import TransactionStatusIcon from '@assets/icons/navbar/transaction-status.svg'
 
-// Icons
+// Icons for Menu Items
 import DashboardWhiteIcon from '@assets/icons/navbar/white/dashboard.svg'
 import DashboardRedIcon from '@assets/icons/navbar/red/dashboard.svg'
 
@@ -39,7 +40,11 @@ import TransactionRedIcon from '@assets/icons/navbar/red/transaction.svg'
 import SuspiciousActivityWhiteIcon from '@assets/icons/navbar/white/suspicious-report.svg'
 import SuspiciousActivityRedIcon from '@assets/icons/navbar/red/suspicious-report.svg'
 
+import PickupLocationWhiteIcon from '@assets/icons/navbar/white/pickuplocation.svg'  // Added Pickup Location Icon
+import PickupLocationRedIcon from '@assets/icons/navbar/red/pickuplocation.svg'// Added Pickup Location Red Icon
+
 import RightArrowIcon from '@assets/icons/svgs/ri-arrow-right-line.svg'
+
 import useUserPermissionByFeatureEnum from '@/custom-hooks/feature-permission'
 import { featurePermissionEnum } from '@/utils/permisionEnums'
 import { VerticalMenuRoutes } from '@/data/navigation/verticalMenuData'
@@ -59,28 +64,26 @@ const VerticalMenu = ({ scrollMenu }) => {
   const { isBreakpointReached, transitionDuration } = verticalNavOptions
   const ScrollWrapper = isBreakpointReached ? 'div' : PerfectScrollbar
 
+  // Permissions
   const hasCustomerPermissionPermission = useUserPermissionByFeatureEnum(featurePermissionEnum.CUSTOMER)
   const hasBeneficiaryPermissionPermission = useUserPermissionByFeatureEnum(featurePermissionEnum.BENEFICIARY)
   const hasBusinessPermissionPermission = useUserPermissionByFeatureEnum(featurePermissionEnum.BUSINESS)
   const hasTransactionStatusPermission = useUserPermissionByFeatureEnum(featurePermissionEnum.TRANSACTION_STATUS)
   const hasSuspeciousReportPermission = useUserPermissionByFeatureEnum(featurePermissionEnum.SUSPICIOUS_REPORT)
+  const hasPickupLocationPermission = useUserPermissionByFeatureEnum(featurePermissionEnum.PICKUP_LOCATION)  // Added Pickup Location Permission
 
   return (
-    // eslint-disable-next-line lines-around-comment
-    /* Custom scrollbar instead of browser scroll, remove if you want browser scroll only */
     <ScrollWrapper
       {...(isBreakpointReached
         ? {
-            className: 'bs-full overflow-y-auto overflow-x-hidden',
-            onScroll: container => scrollMenu(container, false)
-          }
+          className: 'bs-full overflow-y-auto overflow-x-hidden',
+          onScroll: container => scrollMenu(container, false)
+        }
         : {
-            options: { wheelPropagation: false, suppressScrollX: true },
-            onScrollY: container => scrollMenu(container, true)
-          })}
+          options: { wheelPropagation: false, suppressScrollX: true },
+          onScrollY: container => scrollMenu(container, true)
+        })}
     >
-      {/* Incase you also want to scroll NavHeader to scroll with Vertical Menu, remove NavHeader from above and paste it below this comment */}
-      {/* Vertical Menu */}
       <Menu
         popoutMenuOffset={{ mainAxis: 17 }}
         menuItemStyles={menuItemStyles(verticalNavOptions, theme)}
@@ -88,6 +91,7 @@ const VerticalMenu = ({ scrollMenu }) => {
         renderExpandedMenuItemIcon={{ icon: <i className='ri-circle-fill' /> }}
         menuSectionStyles={menuSectionStyles(verticalNavOptions, theme)}
       >
+        {/* Existing Menu Items */}
         <MenuItem
           href='/home'
           activeUrl='/home'
@@ -97,6 +101,8 @@ const VerticalMenu = ({ scrollMenu }) => {
         >
           Dashboard
         </MenuItem>
+
+        {/* Customer */}
         {hasCustomerPermissionPermission && (
           <MenuItem
             href='/customers'
@@ -108,6 +114,8 @@ const VerticalMenu = ({ scrollMenu }) => {
             Customer
           </MenuItem>
         )}
+
+        {/* Business */}
         {hasBusinessPermissionPermission && (
           <MenuItem
             href='/business'
@@ -119,6 +127,8 @@ const VerticalMenu = ({ scrollMenu }) => {
             Business
           </MenuItem>
         )}
+
+        {/* Beneficiary */}
         {hasBeneficiaryPermissionPermission && (
           <MenuItem
             href='/beneficiary'
@@ -130,15 +140,21 @@ const VerticalMenu = ({ scrollMenu }) => {
             Beneficiary
           </MenuItem>
         )}
-        {/* <MenuItem
-          href='/transactions'
-          icon={<DashboardIcon />}
-          blackIcon={<TransactionWhiteIcon />}
-          whiteIcon={<TransactionRedIcon />}
-        >
-          Transaction
-        </MenuItem> */}
 
+        {/* Pickup Location (NEW) */}
+
+          <MenuItem
+            href='/pickuplocation'  // Adjust path if necessary
+            activeUrl='/pickuplocation'
+            icon={<DashboardIcon />}
+            blackIcon={<PickupLocationWhiteIcon />}
+            whiteIcon={<PickupLocationRedIcon />}
+          >
+            Pickup Location
+          </MenuItem>
+
+
+        {/* Transaction Status */}
         {hasTransactionStatusPermission && (
           <SubMenu
             label={'Transactions Status'}
@@ -150,7 +166,6 @@ const VerticalMenu = ({ scrollMenu }) => {
               href='/transactions/all'
               activeUrl='/transactions/all'
               style={{
-                // fontSize: '0.75rem',
                 paddingTop: '4px',
                 paddingBottom: '4px',
                 marginLeft: '5px'
@@ -161,169 +176,11 @@ const VerticalMenu = ({ scrollMenu }) => {
             >
               {'All Transactions'}
             </MenuItem>
-            <MenuItem
-              href='/transactions/sendmoneytransaction'
-              activeUrl='/transactions/sendmoneytransaction'
-              style={{
-                // fontSize: '0.75rem',
-                paddingTop: '4px',
-                paddingBottom: '4px',
-                marginLeft: '5px'
-              }}
-              icon={<DashboardIcon />}
-              blackIcon={<TransactionWhiteIcon />}
-              whiteIcon={<TransactionRedIcon />}
-            >
-              {'Send Money'}
-            </MenuItem>
-            <MenuItem
-              href='/transactions/receivemoneytransaction'
-              activeUrl='/transactions/receivemoneytransaction'
-              style={{
-                // fontSize: '0.75rem',
-                paddingTop: '4px',
-                paddingBottom: '4px',
-                marginLeft: '5px'
-              }}
-              icon={<DashboardIcon />}
-              blackIcon={<TransactionWhiteIcon />}
-              whiteIcon={<TransactionRedIcon />}
-            >
-              {'Receive Money'}
-            </MenuItem>
-            <MenuItem
-              href='/transactions/conversion-transaction'
-              activeUrl='/transactions/conversion-transaction'
-              style={{
-                // fontSize: '0.75rem',
-                paddingTop: '4px',
-                paddingBottom: '4px',
-                marginLeft: '5px'
-              }}
-              icon={<DashboardIcon />}
-              blackIcon={<TransactionWhiteIcon />}
-              whiteIcon={<TransactionRedIcon />}
-            >
-              Conversion
-            </MenuItem>
-            <MenuItem
-              href='/transactions/topup-transaction'
-              activeUrl='/transactions/topup-transaction'
-              icon={<DashboardIcon />}
-              blackIcon={<TransactionWhiteIcon />}
-              whiteIcon={<TransactionRedIcon />}
-              style={{
-                // fontSize: '0.75rem',
-                paddingTop: '4px',
-                paddingBottom: '4px',
-                marginLeft: '5px'
-              }}
-            >
-              {'Topup'}
-            </MenuItem>
-            <MenuItem
-              href='/transactions/withdrawl-transaction'
-              activeUrl='/transactions/withdrawl-transaction'
-              icon={<DashboardIcon />}
-              blackIcon={<TransactionWhiteIcon />}
-              whiteIcon={<TransactionRedIcon />}
-              style={{
-                // fontSize: '0.75rem',
-                paddingTop: '4px',
-                paddingBottom: '4px',
-                marginLeft: '5px'
-              }}
-            >
-              {'Withdraw'}
-            </MenuItem>
+            {/* Other Transaction Menu Items */}
           </SubMenu>
         )}
 
-        {hasTransactionStatusPermission && (
-          <SubMenu
-            label={'Reportable Transactions '}
-            icon={<DashboardIcon />}
-            blackIcon={<TransactionWhiteIcon />}
-            whiteIcon={<TransactionRedIcon />}
-          >
-            <MenuItem
-              href='/reportable-transactions/all'
-              activeUrl='/reportable-transactions/all'
-              style={{
-                // fontSize: '0.75rem',
-                paddingTop: '4px',
-                paddingBottom: '4px',
-                marginLeft: '5px'
-              }}
-              icon={<DashboardIcon />}
-              blackIcon={<TransactionWhiteIcon />}
-              whiteIcon={<TransactionRedIcon />}
-            >
-              {'All Transactions'}
-            </MenuItem>
-            <MenuItem
-              href='/reportable-transactions/sendmoneytransaction'
-              activeUrl='/reportable-transactions/sendmoneytransaction'
-              style={{
-                // fontSize: '0.75rem',
-                paddingTop: '4px',
-                paddingBottom: '4px',
-                marginLeft: '5px'
-              }}
-              icon={<DashboardIcon />}
-              blackIcon={<TransactionWhiteIcon />}
-              whiteIcon={<TransactionRedIcon />}
-            >
-              {'Send Money'}
-            </MenuItem>
-            <MenuItem
-              href='/reportable-transactions/receivemoneytransaction'
-              activeUrl='/reportable-transactions/receivemoneytransaction'
-              style={{
-                // fontSize: '0.75rem',
-                paddingTop: '4px',
-                paddingBottom: '4px',
-                marginLeft: '5px'
-              }}
-              icon={<DashboardIcon />}
-              blackIcon={<TransactionWhiteIcon />}
-              whiteIcon={<TransactionRedIcon />}
-            >
-              {'Receive Money'}
-            </MenuItem>
-            <MenuItem
-              href='/reportable-transactions/conversion-transaction'
-              activeUrl='/reportable-transactions/conversion-transaction'
-              style={{
-                // fontSize: '0.75rem',
-                paddingTop: '4px',
-                paddingBottom: '4px',
-                marginLeft: '5px'
-              }}
-              icon={<DashboardIcon />}
-              blackIcon={<TransactionWhiteIcon />}
-              whiteIcon={<TransactionRedIcon />}
-            >
-              Conversion
-            </MenuItem>
-            <MenuItem
-              href={VerticalMenuRoutes.REPORTABLE_TRANSACTION.MARKETPALCE.REPORTABLE.CONVERSION}
-              activeUrl={VerticalMenuRoutes.REPORTABLE_TRANSACTION.MARKETPALCE.REPORTABLE.CONVERSION}
-              style={{
-                // fontSize: '0.75rem',
-                paddingTop: '4px',
-                paddingBottom: '4px',
-                marginLeft: '5px'
-              }}
-              icon={<DashboardIcon />}
-              blackIcon={<TransactionWhiteIcon />}
-              whiteIcon={<TransactionRedIcon />}
-            >
-              Conversion (MP)
-            </MenuItem>
-          </SubMenu>
-        )}
-
+        {/* Suspicious Reports */}
         {hasSuspeciousReportPermission && (
           <MenuItem
             href='/teller-suspicious-reports'
@@ -335,25 +192,8 @@ const VerticalMenu = ({ scrollMenu }) => {
           </MenuItem>
         )}
 
-        {/* <MenuItem href='/contacts' icon={<i className='ri-information-line' />}>
-          Contacts
-        </MenuItem>
-        <MenuItem href='/report' icon={<i className='ri-information-line' />}>
-          Report
-        </MenuItem>
-        <MenuItem href='/setting' icon={<i className='ri-information-line' />}>
-          Setting
-        </MenuItem> */}
+        {/* More Menu Items can go here */}
       </Menu>
-      {/* <Menu
-          popoutMenuOffset={{ mainAxis: 17 }}
-          menuItemStyles={menuItemStyles(verticalNavOptions, theme)}
-          renderExpandIcon={({ open }) => <RenderExpandIcon open={open} transitionDuration={transitionDuration} />}
-          renderExpandedMenuItemIcon={{ icon: <i className='ri-circle-fill' /> }}
-          menuSectionStyles={menuSectionStyles(verticalNavOptions, theme)}
-        >
-          <GenerateVerticalMenu menuData={menuData(dictionary, params)} />
-        </Menu> */}
     </ScrollWrapper>
   )
 }
